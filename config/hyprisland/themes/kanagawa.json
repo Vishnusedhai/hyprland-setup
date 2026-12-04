@@ -1,0 +1,23 @@
+{
+  "name": "Kanagawa",
+  "mode": "dark",
+  "crust": "#16161d",
+  "mantle": "#1a1a22",
+  "base": "#1f1f28",
+  "surface0": "#2a2a37",
+  "surface1": "#363646",
+  "surface2": "#54546d",
+  "overlay": "#727169",
+  "subtext": "#c8c093",
+  "text": "#dcd7ba",
+  "accent": "#7e9cd8",
+  "accent2": "#e6c384",
+  "accent3": "#d27e99",
+  "red": "#e46876",
+  "green": "#98bb6c",
+  "yellow": "#e6c384",
+  "blue": "#7e9cd8",
+  "magenta": "#957fb8",
+  "cyan": "#7aa89f",
+  "id": "kanagawa"
+}

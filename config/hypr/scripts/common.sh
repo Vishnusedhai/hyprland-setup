@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# Shared helpers for hyprisland scripts. Source me.
+
+CACHE="$HOME/.cache/hyprisland"
+SCRIPTS="$HOME/.config/hypr/scripts"
+SETTINGS="$HOME/.config/hyprisland/settings.env"
+mkdir -p "$CACHE"
+
+# Defaults, then user settings
+UI_FONT="Google Sans Flex"; MONO_FONT="JetBrainsMono Nerd Font"; UI_SIZE=11; MONO_SIZE=12
+WALLPAPER_DIR="$HOME/Pictures/Wallpapers"
+TRANSITION="grow"; TRANSITION_FPS=60; TRANSITION_DURATION=1.4
+THEME_MODE="dark"; SCHEME="scheme-tonal-spot"; THEME="auto"
+# shellcheck disable=SC1090
+[[ -r "$SETTINGS" ]] && source "$SETTINGS"
+
+# Notification → a small toast pill in the island (crisp Material icon, no history clutter).
+# notify "Title" "Body" [icon] [tone]
+#   icon: freedesktop name (dialog-error, input-gaming ...) or an island icon key (wallpaper, palette ...)
+#   tone: normal | ok | error   (dialog-error implies error)
+notify() {
+    local title="$1" body="$2" icon="${3:-dialog-information}" tone="${4:-normal}"
+    [[ $icon == dialog-error ]] && tone=error
+    notify-send -a "hyprisland" -i "$icon" -t 2600 -e \
+        -h "string:x-hyprisland-icon:$icon" -h "string:x-hyprisland-tone:$tone" \
+        -h "string:x-canonical-private-synchronous:hyprisland" \
+        "$title" "$body" 2>/dev/null
+}
+
+# Talk to the island
+island() { qs -c island ipc call island "$@" >/dev/null 2>&1; }
+
+# Update one KEY="value" line in settings.env
+set_setting() {
+    local key="$1" value="$2"
+    mkdir -p "$(dirname "$SETTINGS")"
+    touch "$SETTINGS"
+    if grep -q "^${key}=" "$SETTINGS"; then
+        sed -i "s|^${key}=.*|${key}=\"${value//|/\\|}\"|" "$SETTINGS"
+    else
+        printf '%s="%s"\n' "$key" "$value" >> "$SETTINGS"
+    fi
+}
+
+# Wallpaper daemon binary (awww, the successor of swww; swww as fallback)
+WW="$(command -v awww || command -v swww || true)"
+
+# ImageMagick 7 (magick) or 6 (convert)
+MAGICK="$(command -v magick || command -v convert || true)"
+
+THEMES_DIR="$HOME/.config/hyprisland/themes"
+# Wallpapers that belong to a theme live in $WALLPAPER_DIR/themes/<theme-id>/
+theme_wall_dir() { printf '%s/themes/%s' "$WALLPAPER_DIR" "$1"; }
+
+list_images() { # list_images <dir> [maxdepth]
+    find -L "$1" -maxdepth "${2:-1}" -type f \
+        \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.gif' \) 2>/dev/null | sort
+}
+
+# Wallpapers for the active theme (its own folder), or every wallpaper in Auto mode
+current_walls() {
+    if [[ "$THEME" != auto ]] && [[ -n "$(list_images "$(theme_wall_dir "$THEME")")" ]]; then
+        list_images "$(theme_wall_dir "$THEME")"
+    else
+        list_images "$WALLPAPER_DIR" 3
+    fi
+}
+
+# Name of the "main" monitor (the one whose wallpaper drives Auto colors)
+main_output() { hyprctl monitors -j 2>/dev/null | jq -r 'sort_by(.id) | .[0].name // empty'; }

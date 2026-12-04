@@ -1,0 +1,28 @@
+// Desktop PC bar. The middle is left empty on purpose:
+// the dynamic island lives there.
+{
+    "include": ["~/.config/waybar/modules.jsonc"],
+    "layer": "top",
+    "position": "top",
+    "height": 34,
+    "margin-top": 6,
+    "margin-left": 10,
+    "margin-right": 10,
+    "spacing": 6,
+    "reload_style_on_change": true,
+    "modules-left": ["custom/launcher", "hyprland/workspaces", "hyprland/window"],
+    "modules-center": [],
+    "modules-right": [
+        "custom/cava",
+        "group/toggles",
+        "tray",
+        "custom/updates",
+        "group/hardware",
+        "pulseaudio",
+        "network",
+        "bluetooth",
+        "clock",
+        "custom/notifications",
+        "custom/power"
+    ]
+}

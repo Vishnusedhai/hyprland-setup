@@ -1,0 +1,96 @@
+# ── Hyprland + Hypr ecosystem
+hyprland
+hyprlock
+hypridle
+hyprpicker
+hyprsunset
+hyprpolkitagent
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+qt5-wayland
+qt6-wayland
+# ── Bar, island, launcher, wallpaper
+waybar
+quickshell
+awww
+rofi
+rofi-emoji
+# ── Theming
+matugen
+imagemagick
+adw-gtk-theme
+qt5ct
+qt6ct
+papirus-icon-theme
+nwg-look
+bibata-cursor-theme-bin
+# ── Fonts
+inter-font
+ttf-jetbrains-mono-nerd
+ttf-cascadia-code-nerd
+ttf-firacode-nerd
+ttf-nerd-fonts-symbols
+ttf-nerd-fonts-symbols-mono
+noto-fonts
+noto-fonts-emoji
+noto-fonts-cjk
+ttf-roboto
+# ── Terminals + shell
+kitty
+ghostty
+zsh
+zsh-autosuggestions
+zsh-syntax-highlighting
+zsh-history-substring-search
+starship
+fastfetch
+fzf
+zoxide
+eza
+bat
+ripgrep
+fd
+btop
+cava
+# ── Screenshots, recording, clipboard
+grim
+slurp
+satty
+wl-clipboard
+cliphist
+gpu-screen-recorder
+wf-recorder
+# ── Audio, media, hardware keys
+pipewire
+pipewire-pulse
+wireplumber
+pavucontrol
+playerctl
+brightnessctl
+# ── Network + Bluetooth
+networkmanager
+network-manager-applet
+bluez
+bluez-utils
+blueman
+# ── Files
+thunar
+thunar-archive-plugin
+thunar-volman
+file-roller
+gvfs
+tumbler
+ffmpegthumbnailer
+unzip
+p7zip
+# ── Helpers used by the scripts
+jq
+python
+libnotify
+file
+pacman-contrib
+git
+# ── Login screen
+sddm
+qt6-svg
+qt6-declarative

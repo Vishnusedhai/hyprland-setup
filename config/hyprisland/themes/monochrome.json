@@ -1,0 +1,23 @@
+{
+  "name": "Monochrome",
+  "mode": "dark",
+  "crust": "#050505",
+  "mantle": "#0a0a0a",
+  "base": "#0e0e0e",
+  "surface0": "#1c1c1c",
+  "surface1": "#262626",
+  "surface2": "#363636",
+  "overlay": "#6b6b6b",
+  "subtext": "#a8a8a8",
+  "text": "#ececec",
+  "accent": "#f2f2f2",
+  "accent2": "#bdbdbd",
+  "accent3": "#8a8a8a",
+  "red": "#ff6b6b",
+  "green": "#9ad09a",
+  "yellow": "#e6d28a",
+  "blue": "#9ab8e6",
+  "magenta": "#c9a2e6",
+  "cyan": "#8fd3d3",
+  "id": "monochrome"
+}

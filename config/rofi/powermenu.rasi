@@ -1,0 +1,57 @@
+/* Power menu: a row of big round buttons */
+@import "colors.rasi"
+@import "fonts.rasi"
+
+* {
+    background-color: transparent;
+    text-color: @on-surface;
+}
+
+window {
+    width: 640px;
+    border: 1px solid;
+    border-color: @outline-variant;
+    border-radius: 28px;
+    background-color: @surface-container;
+    padding: 24px;
+}
+
+mainbox {
+    spacing: 18px;
+    children: [ "message", "listview" ];
+}
+
+message {
+    padding: 4px;
+    background-color: transparent;
+}
+textbox {
+    horizontal-align: 0.5;
+    text-color: @on-surface-variant;
+}
+
+listview {
+    columns: 6;
+    lines: 1;
+    spacing: 12px;
+    layout: vertical;
+    fixed-columns: true;
+    scrollbar: false;
+}
+
+element {
+    padding: 24px 0;
+    border-radius: 22px;
+    background-color: @surface-high;
+    cursor: pointer;
+}
+element-text {
+    font: "Symbols Nerd Font 22";
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    text-color: inherit;
+}
+element selected.normal {
+    background-color: @primary;
+    text-color: @on-primary;
+}

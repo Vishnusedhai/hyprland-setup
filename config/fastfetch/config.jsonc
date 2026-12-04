@@ -1,0 +1,139 @@
+// hyprisland fastfetch — logo = your current wallpaper, colors follow the theme
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "auto",
+    "source": "~/.cache/hyprisland/fastfetch-logo.png",
+    "width": 28,
+    "height": 14,
+    "padding": {
+      "top": 1,
+      "left": 2,
+      "right": 3
+    }
+  },
+  "display": {
+    "separator": "  ",
+    "key": {
+      "width": 16
+    },
+    "color": {
+      "keys": "blue",
+      "title": "magenta",
+      "output": "default"
+    },
+    "percent": {
+      "type": 3
+    }
+  },
+  "modules": [
+    {
+      "type": "title",
+      "format": "{#magenta}{user-name}{#default}@{#blue}{host-name}"
+    },
+    {
+      "type": "custom",
+      "format": "{#blue}\u256d\u2500\u2500\u2500\u2500\u2500 {#magenta}System {#blue}\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "os",
+      "key": "{#blue}\u2502 {#blue}\uf303  OS",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "kernel",
+      "key": "{#blue}\u2502 {#blue}\uf17c  Kernel",
+      "format": "{release}"
+    },
+    {
+      "type": "packages",
+      "key": "{#blue}\u2502 {#blue}\uf187  Packages"
+    },
+    {
+      "type": "wm",
+      "key": "{#blue}\u2502 {#blue}\uf2d2  WM"
+    },
+    {
+      "type": "shell",
+      "key": "{#blue}\u2502 {#blue}\uf120  Shell"
+    },
+    {
+      "type": "terminal",
+      "key": "{#blue}\u2502 {#blue}\uf489  Terminal"
+    },
+    {
+      "type": "uptime",
+      "key": "{#blue}\u2502 {#blue}\uf017  Uptime"
+    },
+    {
+      "type": "custom",
+      "format": "{#blue}\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "custom",
+      "format": "{#blue}\u256d\u2500\u2500\u2500\u2500\u2500 {#magenta}Hardware {#blue}\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "cpu",
+      "key": "{#blue}\u2502 {#magenta}\uf2db  CPU",
+      "format": "{name}"
+    },
+    {
+      "type": "gpu",
+      "key": "{#blue}\u2502 {#magenta}\uf26c  GPU",
+      "format": "{name}"
+    },
+    {
+      "type": "memory",
+      "key": "{#blue}\u2502 {#magenta}\uf1c0  Memory"
+    },
+    {
+      "type": "disk",
+      "key": "{#blue}\u2502 {#magenta}\uf0a0  Disk",
+      "folders": "/"
+    },
+    {
+      "type": "display",
+      "key": "{#blue}\u2502 {#magenta}\uf108  Display",
+      "format": "{width}x{height} @ {refresh-rate}Hz"
+    },
+    {
+      "type": "battery",
+      "key": "{#blue}\u2502 {#magenta}\uf240  Battery"
+    },
+    {
+      "type": "custom",
+      "format": "{#blue}\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "custom",
+      "format": "{#blue}\u256d\u2500\u2500\u2500\u2500\u2500 {#magenta}Desktop {#blue}\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "theme",
+      "key": "{#blue}\u2502 {#cyan}\uf1fc  Theme"
+    },
+    {
+      "type": "icons",
+      "key": "{#blue}\u2502 {#cyan}\uf03e  Icons"
+    },
+    {
+      "type": "font",
+      "key": "{#blue}\u2502 {#cyan}\uf031  Font"
+    },
+    {
+      "type": "cursor",
+      "key": "{#blue}\u2502 {#cyan}\uf245  Cursor"
+    },
+    {
+      "type": "custom",
+      "format": "{#blue}\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    "break",
+    {
+      "type": "colors",
+      "symbol": "circle",
+      "paddingLeft": 2
+    }
+  ]
+}

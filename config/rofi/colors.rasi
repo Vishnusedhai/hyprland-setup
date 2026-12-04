@@ -1,0 +1,6 @@
+* {
+    primary: #b4c5ff; on-primary: #1a2d60; primary-container: #324478; on-primary-container: #dbe1ff;
+    secondary-container: #414659; tertiary: #e2bbdb; surface: #121318; surface-container: #1e1f25e6;
+    surface-high: #282a2f; surface-highest: #33353a; on-surface: #e3e2e9; on-surface-variant: #c5c6d0;
+    outline: #8f909a; outline-variant: #44464f; error: #ffb4ab;
+}

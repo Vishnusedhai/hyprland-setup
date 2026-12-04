@@ -1,0 +1,121 @@
+/* App launcher: wallpaper panel on the left, apps on the right */
+@import "colors.rasi"
+@import "fonts.rasi"
+
+* {
+    background-color: transparent;
+    text-color: @on-surface;
+    spacing: 0;
+}
+
+window {
+    width: 780px;
+    border: 1px solid;
+    border-color: @outline-variant;
+    border-radius: 24px;
+    background-color: @surface-container;
+    location: center;
+    anchor: center;
+}
+
+mainbox {
+    orientation: horizontal;
+    children: [ "imagebox", "listbox" ];
+}
+
+imagebox {
+    width: 270px;
+    padding: 18px;
+    orientation: vertical;
+    background-image: url("~/.cache/hyprisland/rofi-wall.png", height);
+    border-radius: 24px 0 0 24px;
+    children: [ "inputbar", "dummy", "mode-switcher" ];
+    spacing: 12px;
+}
+
+dummy { expand: true; }
+
+inputbar {
+    padding: 12px 16px;
+    border-radius: 16px;
+    background-color: @surface-container;
+    children: [ "textbox-prompt-colon", "entry" ];
+    spacing: 8px;
+}
+textbox-prompt-colon {
+    str: "";
+    text-color: @primary;
+    vertical-align: 0.5;
+}
+entry {
+    placeholder: "Search…";
+    placeholder-color: @on-surface-variant;
+    cursor: text;
+    vertical-align: 0.5;
+}
+
+mode-switcher {
+    spacing: 8px;
+    orientation: vertical;
+}
+button {
+    padding: 10px;
+    border-radius: 14px;
+    background-color: @surface-container;
+    text-color: @on-surface-variant;
+    cursor: pointer;
+}
+button selected {
+    background-color: @primary;
+    text-color: @on-primary;
+}
+
+listbox {
+    padding: 18px;
+    spacing: 10px;
+    orientation: vertical;
+    children: [ "message", "listview" ];
+}
+
+listview {
+    columns: 1;
+    lines: 8;
+    cycle: true;
+    dynamic: true;
+    scrollbar: false;
+    fixed-height: true;
+    spacing: 4px;
+}
+
+element {
+    padding: 10px 14px;
+    border-radius: 14px;
+    spacing: 14px;
+    cursor: pointer;
+}
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+}
+element selected.normal {
+    background-color: @primary-container;
+    text-color: @on-primary-container;
+}
+element-icon {
+    size: 28px;
+    cursor: inherit;
+}
+element-text {
+    vertical-align: 0.5;
+    text-color: inherit;
+    cursor: inherit;
+}
+
+message {
+    padding: 10px;
+    border-radius: 14px;
+    background-color: @surface-high;
+}
+textbox {
+    text-color: @on-surface;
+}

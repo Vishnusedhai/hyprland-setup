@@ -1,0 +1,79 @@
+# ╭──────────────────────────────────────────────────────────╮
+# │  matugen: turns the wallpaper into a Material You palette │
+# │  and writes it into every app. Run by scripts/theme.sh    │
+# ╰──────────────────────────────────────────────────────────╯
+
+[config]
+
+# Terminal colors harmonized toward the wallpaper's main color
+[config.custom_colors]
+red     = { color = "#e5534b", blend = true }
+green   = { color = "#57ab5a", blend = true }
+yellow  = { color = "#c69026", blend = true }
+blue    = { color = "#539bf5", blend = true }
+magenta = { color = "#b083f0", blend = true }
+cyan    = { color = "#39c5cf", blend = true }
+
+[templates.hyprland]
+input_path  = '~/.config/matugen/templates/hyprland-colors.lua'
+output_path = '~/.config/hypr/colors.lua'
+
+[templates.island]
+input_path  = '~/.config/matugen/templates/island-colors.json'
+output_path = '~/.cache/hyprisland/colors.json'
+
+[templates.waybar]
+input_path  = '~/.config/matugen/templates/gtk-colors.css'
+output_path = '~/.config/waybar/colors.css'
+
+[templates.rofi]
+input_path  = '~/.config/matugen/templates/rofi-colors.rasi'
+output_path = '~/.config/rofi/colors.rasi'
+
+[templates.kitty]
+input_path  = '~/.config/matugen/templates/kitty-colors.conf'
+output_path = '~/.config/kitty/colors.conf'
+
+[templates.ghostty]
+input_path  = '~/.config/matugen/templates/ghostty-theme'
+output_path = '~/.config/ghostty/themes/hyprisland'
+
+[templates.hyprlock]
+input_path  = '~/.config/matugen/templates/hyprlock-colors.conf'
+output_path = '~/.cache/hyprisland/hyprlock-colors.conf'
+
+[templates.gtk3]
+input_path  = '~/.config/matugen/templates/gtk.css'
+output_path = '~/.config/gtk-3.0/gtk.css'
+
+[templates.gtk4]
+input_path  = '~/.config/matugen/templates/gtk.css'
+output_path = '~/.config/gtk-4.0/gtk.css'
+
+[templates.qt6ct]
+input_path  = '~/.config/matugen/templates/qtct-colors.conf'
+output_path = '~/.config/qt6ct/colors/hyprisland.conf'
+
+[templates.qt5ct]
+input_path  = '~/.config/matugen/templates/qtct-colors.conf'
+output_path = '~/.config/qt5ct/colors/hyprisland.conf'
+
+[templates.starship]
+input_path  = '~/.config/matugen/templates/starship.toml'
+output_path = '~/.config/starship.toml'
+
+[templates.cava]
+input_path  = '~/.config/matugen/templates/cava.conf'
+output_path = '~/.config/cava/config'
+
+[templates.fzf]
+input_path  = '~/.config/matugen/templates/fzf-colors.zsh'
+output_path = '~/.cache/hyprisland/fzf-colors.zsh'
+
+[templates.btop]
+input_path  = '~/.config/matugen/templates/btop.theme'
+output_path = '~/.config/btop/themes/hyprisland.theme'
+
+[templates.sddm]
+input_path  = '~/.config/matugen/templates/sddm-colors.conf'
+output_path = '~/.cache/hyprisland/sddm-colors.conf'

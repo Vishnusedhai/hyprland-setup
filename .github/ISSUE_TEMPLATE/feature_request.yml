@@ -1,0 +1,13 @@
+name: Idea / feature
+description: Suggest something for the bar, island, themes or scripts
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes:
+      label: Why / how would you use it?

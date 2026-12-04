@@ -1,0 +1,23 @@
+{
+  "name": "Gruvbox",
+  "mode": "dark",
+  "crust": "#1d2021",
+  "mantle": "#232323",
+  "base": "#282828",
+  "surface0": "#3c3836",
+  "surface1": "#504945",
+  "surface2": "#665c54",
+  "overlay": "#928374",
+  "subtext": "#d5c4a1",
+  "text": "#ebdbb2",
+  "accent": "#fabd2f",
+  "accent2": "#8ec07c",
+  "accent3": "#fe8019",
+  "red": "#fb4934",
+  "green": "#b8bb26",
+  "yellow": "#fabd2f",
+  "blue": "#83a598",
+  "magenta": "#d3869b",
+  "cyan": "#8ec07c",
+  "id": "gruvbox"
+}

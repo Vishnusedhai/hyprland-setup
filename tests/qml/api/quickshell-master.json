@@ -1,0 +1,7803 @@
+{
+ "XPanelEventFilter": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "surfaceCreated"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/x11/panel_window.hpp"
+ },
+ "XPanelWindow": {
+  "bases": [
+   "ProxyWindowBase"
+  ],
+  "qml": "XPanelWindow",
+  "module": null,
+  "singleton": false,
+  "props": [
+   "anchors",
+   "exclusiveZone",
+   "exclusionMode",
+   "margins",
+   "aboveWindows",
+   "focusable"
+  ],
+  "methods": [],
+  "signals": [
+   "anchorsChanged",
+   "exclusiveZoneChanged",
+   "exclusionModeChanged",
+   "marginsChanged",
+   "aboveWindowsChanged",
+   "focusableChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/x11/panel_window.hpp"
+ },
+ "XPanelInterface": {
+  "bases": [
+   "PanelWindowInterface"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/x11/panel_window.hpp"
+ },
+ "XAtom": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/x11/util.hpp"
+ },
+ "I3Monitor": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "I3Monitor",
+  "module": "Quickshell.I3",
+  "singleton": false,
+  "props": [
+   "id",
+   "name",
+   "power",
+   "activeWorkspace",
+   "focusedWorkspace",
+   "x",
+   "y",
+   "width",
+   "height",
+   "scale",
+   "focused",
+   "lastIpcObject"
+  ],
+  "methods": [],
+  "signals": [
+   "idChanged",
+   "nameChanged",
+   "powerChanged",
+   "activeWorkspaceChanged",
+   "xChanged",
+   "yChanged",
+   "widthChanged",
+   "heightChanged",
+   "scaleChanged",
+   "lastIpcObjectChanged",
+   "focusedChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/x11/i3/ipc/monitor.hpp"
+ },
+ "I3Workspace": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "I3Workspace",
+  "module": "Quickshell.I3",
+  "singleton": false,
+  "props": [
+   "id",
+   "name",
+   "number",
+   "num",
+   "urgent",
+   "active",
+   "focused",
+   "monitor",
+   "lastIpcObject"
+  ],
+  "methods": [
+   "activate"
+  ],
+  "signals": [
+   "idChanged",
+   "nameChanged",
+   "urgentChanged",
+   "activeChanged",
+   "focusedChanged",
+   "numberChanged",
+   "monitorChanged",
+   "lastIpcObjectChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/x11/i3/ipc/workspace.hpp"
+ },
+ "I3IpcQml": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "I3",
+  "module": "Quickshell.I3",
+  "singleton": true,
+  "props": [
+   "socketPath",
+   "focusedWorkspace",
+   "focusedMonitor",
+   "monitors",
+   "workspaces"
+  ],
+  "methods": [
+   "dispatch",
+   "refreshMonitors",
+   "refreshWorkspaces",
+   "findWorkspaceByName",
+   "findMonitorByName",
+   "monitorFor"
+  ],
+  "signals": [
+   "rawEvent",
+   "connected",
+   "focusedWorkspaceChanged",
+   "focusedMonitorChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/x11/i3/ipc/qml.hpp"
+ },
+ "I3IpcListener": {
+  "bases": [
+   "PostReloadHook"
+  ],
+  "qml": "I3IpcListener",
+  "module": "Quickshell.I3",
+  "singleton": false,
+  "props": [
+   "subscriptions"
+  ],
+  "methods": [],
+  "signals": [
+   "ipcEvent",
+   "subscriptionsChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/x11/i3/ipc/listener.hpp"
+ },
+ "I3IpcController": {
+  "bases": [
+   "I3Ipc"
+  ],
+  "qml": null,
+  "module": "Quickshell.I3",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "focusedWorkspaceChanged",
+   "focusedMonitorChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/x11/i3/ipc/controller.hpp"
+ },
+ "I3IpcEvent": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "I3Event",
+  "module": "Quickshell.I3",
+  "singleton": false,
+  "props": [
+   "type",
+   "data"
+  ],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/x11/i3/ipc/connection.hpp"
+ },
+ "I3Ipc": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": "Quickshell.I3",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "connected",
+   "rawEvent"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/x11/i3/ipc/connection.hpp"
+ },
+ "Bluez": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": "Quickshell.Bluetooth",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "defaultAdapterChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/bluetooth/bluez.hpp"
+ },
+ "BluezQml": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "Bluetooth",
+  "module": "Quickshell.Bluetooth",
+  "singleton": true,
+  "props": [
+   "defaultAdapter",
+   "adapters",
+   "devices"
+  ],
+  "methods": [],
+  "signals": [
+   "defaultAdapterChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/bluetooth/bluez.hpp"
+ },
+ "BluetoothAdapterState": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "BluetoothAdapterState",
+  "module": "Quickshell.Bluetooth",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "Disabled",
+    "Enabled",
+    "Enabling",
+    "Disabling",
+    "Blocked"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/bluetooth/adapter.hpp"
+ },
+ "BluetoothAdapter": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "BluetoothAdapter",
+  "module": "Quickshell.Bluetooth",
+  "singleton": false,
+  "props": [
+   "name",
+   "enabled",
+   "state",
+   "discoverable",
+   "discoverableTimeout",
+   "discovering",
+   "pairable",
+   "pairableTimeout",
+   "devices",
+   "adapterId",
+   "dbusPath"
+  ],
+  "methods": [],
+  "signals": [
+   "nameChanged",
+   "enabledChanged",
+   "stateChanged",
+   "discoverableChanged",
+   "discoverableTimeoutChanged",
+   "discoveringChanged",
+   "pairableChanged",
+   "pairableTimeoutChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/bluetooth/adapter.hpp"
+ },
+ "BluetoothDeviceState": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "BluetoothDeviceState",
+  "module": "Quickshell.Bluetooth",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "Disconnected",
+    "Connected",
+    "Disconnecting",
+    "Connecting"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/bluetooth/device.hpp"
+ },
+ "BluetoothDevice": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "BluetoothDevice",
+  "module": "Quickshell.Bluetooth",
+  "singleton": false,
+  "props": [
+   "address",
+   "name",
+   "deviceName",
+   "icon",
+   "state",
+   "connected",
+   "paired",
+   "bonded",
+   "pairing",
+   "trusted",
+   "blocked",
+   "wakeAllowed",
+   "batteryAvailable",
+   "battery",
+   "adapter",
+   "dbusPath"
+  ],
+  "methods": [
+   "connect",
+   "disconnect",
+   "pair",
+   "cancelPair",
+   "forget"
+  ],
+  "signals": [
+   "addressChanged",
+   "deviceNameChanged",
+   "nameChanged",
+   "connectedChanged",
+   "stateChanged",
+   "pairedChanged",
+   "bondedChanged",
+   "pairingChanged",
+   "trustedChanged",
+   "blockedChanged",
+   "wakeAllowedChanged",
+   "iconChanged",
+   "batteryAvailableChanged",
+   "batteryChanged",
+   "adapterChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/bluetooth/device.hpp"
+ },
+ "ReloadPopup": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "ReloadPopupInfo",
+  "module": null,
+  "singleton": false,
+  "props": [
+   "instanceId",
+   "failed",
+   "errorString"
+  ],
+  "methods": [
+   "closed"
+  ],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/ui/reload_popup.hpp"
+ },
+ "Session": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": "Quickshell.Services.Polkit",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/polkit/session.hpp"
+ },
+ "Identity": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": "Quickshell.Services.Polkit",
+  "singleton": false,
+  "props": [
+   "id",
+   "string",
+   "displayName",
+   "isGroup"
+  ],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/polkit/identity.hpp"
+ },
+ "PolkitAgent": {
+  "bases": [
+   "QObject",
+   "QQmlParserStatus"
+  ],
+  "qml": "PolkitAgent",
+  "module": "Quickshell.Services.Polkit",
+  "singleton": false,
+  "props": [
+   "path",
+   "isRegistered",
+   "isActive",
+   "flow"
+  ],
+  "methods": [],
+  "signals": [
+   "authenticationRequestStarted",
+   "isRegisteredChanged",
+   "isActiveChanged",
+   "flowChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/polkit/qml.hpp"
+ },
+ "ListenerCb": {
+  "bases": [],
+  "qml": null,
+  "module": "Quickshell.Services.Polkit",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/polkit/listener.hpp"
+ },
+ "PolkitAgentImpl": {
+  "bases": [
+   "QObject",
+   "ListenerCb"
+  ],
+  "qml": null,
+  "module": "Quickshell.Services.Polkit",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "activeFlowChanged",
+   "isRegisteredChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/polkit/agentimpl.hpp"
+ },
+ "GObjectRef": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/polkit/gobjectref.hpp"
+ },
+ "AuthFlow": {
+  "bases": [
+   "QObject",
+   "Retainable"
+  ],
+  "qml": "AuthFlow",
+  "module": "Quickshell.Services.Polkit",
+  "singleton": false,
+  "props": [
+   "message",
+   "iconName",
+   "actionId",
+   "cookie",
+   "identities",
+   "selectedIdentity",
+   "isResponseRequired",
+   "inputPrompt",
+   "responseVisible",
+   "supplementaryMessage",
+   "supplementaryIsError",
+   "isCompleted",
+   "isSuccessful",
+   "isCancelled",
+   "failed"
+  ],
+  "methods": [
+   "submit",
+   "cancelAuthenticationRequest"
+  ],
+  "signals": [
+   "authenticationSucceeded",
+   "authenticationFailed",
+   "authenticationRequestCancelled",
+   "selectedIdentityChanged",
+   "isResponseRequiredChanged",
+   "inputPromptChanged",
+   "responseVisibleChanged",
+   "supplementaryMessageChanged",
+   "supplementaryIsErrorChanged",
+   "isCompletedChanged",
+   "isSuccessfulChanged",
+   "isCancelledChanged",
+   "failedChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/polkit/flow.hpp"
+ },
+ "UPower": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": "Quickshell.Services.UPower",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "onBatteryChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/upower/core.hpp"
+ },
+ "UPowerQml": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "UPower",
+  "module": "Quickshell.Services.UPower",
+  "singleton": true,
+  "props": [
+   "displayDevice",
+   "devices",
+   "onBattery"
+  ],
+  "methods": [],
+  "signals": [
+   "onBatteryChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/upower/core.hpp"
+ },
+ "UPowerDeviceState": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "UPowerDeviceState",
+  "module": "Quickshell.Services.UPower",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "Unknown",
+    "Charging",
+    "Discharging",
+    "Empty",
+    "FullyCharged",
+    "PendingCharge",
+    "PendingDischarge"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/upower/device.hpp"
+ },
+ "UPowerDeviceType": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "UPowerDeviceType",
+  "module": "Quickshell.Services.UPower",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "Unknown",
+    "LinePower",
+    "Battery",
+    "Ups",
+    "Monitor",
+    "Mouse",
+    "Keyboard",
+    "Pda",
+    "Phone",
+    "MediaPlayer",
+    "Tablet",
+    "Computer",
+    "GamingInput",
+    "Pen",
+    "Touchpad",
+    "Modem",
+    "Network",
+    "Headset",
+    "Speakers",
+    "Headphones",
+    "Video",
+    "OtherAudio",
+    "RemoteControl",
+    "Printer",
+    "Scanner",
+    "Camera",
+    "Wearable",
+    "Toy",
+    "BluetoothGeneric"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/upower/device.hpp"
+ },
+ "UPowerDevice": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "UPowerDevice",
+  "module": "Quickshell.Services.UPower",
+  "singleton": false,
+  "props": [
+   "type",
+   "powerSupply",
+   "energy",
+   "energyCapacity",
+   "changeRate",
+   "timeToEmpty",
+   "timeToFull",
+   "percentage",
+   "isPresent",
+   "state",
+   "healthPercentage",
+   "healthSupported",
+   "iconName",
+   "isLaptopBattery",
+   "nativePath",
+   "model",
+   "ready"
+  ],
+  "methods": [],
+  "signals": [
+   "readyChanged",
+   "typeChanged",
+   "powerSupplyChanged",
+   "energyChanged",
+   "energyCapacityChanged",
+   "changeRateChanged",
+   "timeToEmptyChanged",
+   "timeToFullChanged",
+   "percentageChanged",
+   "isPresentChanged",
+   "stateChanged",
+   "healthPercentageChanged",
+   "healthSupportedChanged",
+   "iconNameChanged",
+   "isLaptopBatteryChanged",
+   "nativePathChanged",
+   "modelChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/upower/device.hpp"
+ },
+ "PowerProfile": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "PowerProfile",
+  "module": "Quickshell.Services.UPower",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "PowerSaver",
+    "Balanced",
+    "Performance"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/upower/powerprofiles.hpp"
+ },
+ "PerformanceDegradationReason": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "PerformanceDegradationReason",
+  "module": "Quickshell.Services.UPower",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "None",
+    "LapDetected",
+    "HighTemperature"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/upower/powerprofiles.hpp"
+ },
+ "PowerProfileHold": {
+  "bases": [],
+  "qml": null,
+  "module": "Quickshell.Services.UPower",
+  "singleton": false,
+  "props": [
+   "profile",
+   "applicationId",
+   "reason"
+  ],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/upower/powerprofiles.hpp"
+ },
+ "PowerProfiles": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": "Quickshell.Services.UPower",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/upower/powerprofiles.hpp"
+ },
+ "PowerProfilesQml": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "PowerProfiles",
+  "module": "Quickshell.Services.UPower",
+  "singleton": true,
+  "props": [
+   "profile",
+   "hasPerformanceProfile",
+   "degradationReason",
+   "holds"
+  ],
+  "methods": [],
+  "signals": [
+   "profileChanged",
+   "hasPerformanceProfileChanged",
+   "degradationReasonChanged",
+   "holdsChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/upower/powerprofiles.hpp"
+ },
+ "SystemTray": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "SystemTray",
+  "module": "Quickshell.Services.SystemTray",
+  "singleton": true,
+  "props": [
+   "items"
+  ],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/status_notifier/qml.hpp"
+ },
+ "TrayImageHandle": {
+  "bases": [
+   "QsImageHandle"
+  ],
+  "qml": null,
+  "module": "Quickshell.Services.SystemTray",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/status_notifier/item.hpp"
+ },
+ "StatusNotifierItem": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "SystemTrayItem",
+  "module": "Quickshell.Services.SystemTray",
+  "singleton": false,
+  "props": [
+   "id",
+   "title",
+   "status",
+   "category",
+   "icon",
+   "tooltipTitle",
+   "tooltipDescription",
+   "hasMenu",
+   "menu",
+   "onlyMenu"
+  ],
+  "methods": [
+   "activate",
+   "secondaryActivate",
+   "scroll",
+   "display"
+  ],
+  "signals": [
+   "ready",
+   "idChanged",
+   "titleChanged",
+   "iconChanged",
+   "statusChanged",
+   "categoryChanged",
+   "tooltipTitleChanged",
+   "tooltipDescriptionChanged",
+   "hasMenuChanged",
+   "onlyMenuChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/status_notifier/item.hpp"
+ },
+ "ns:Status": {
+  "bases": [],
+  "qml": "Status",
+  "module": "Quickshell.Services.SystemTray",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {
+   "_": [
+    "Passive",
+    "Active",
+    "NeedsAttention"
+   ]
+  },
+  "attached": null,
+  "namespace": true,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/status_notifier/item.hpp"
+ },
+ "ns:Category": {
+  "bases": [],
+  "qml": "Category",
+  "module": "Quickshell.Services.SystemTray",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {
+   "_": [
+    "Hardware",
+    "SystemServices",
+    "ApplicationStatus",
+    "Communications"
+   ]
+  },
+  "attached": null,
+  "namespace": true,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/status_notifier/item.hpp"
+ },
+ "StatusNotifierWatcher": {
+  "bases": [
+   "QObject",
+   "protected QDBusContext"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [
+   "ProtocolVersion",
+   "IsStatusNotifierHostRegistered",
+   "RegisteredStatusNotifierItems"
+  ],
+  "methods": [],
+  "signals": [
+   "StatusNotifierHostRegistered",
+   "StatusNotifierHostUnregistered",
+   "StatusNotifierItemRegistered",
+   "StatusNotifierItemUnregistered"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/status_notifier/watcher.hpp"
+ },
+ "StatusNotifierHost": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "itemRegistered",
+   "itemReady",
+   "itemUnregistered"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/status_notifier/host.hpp"
+ },
+ "NotificationServerQml": {
+  "bases": [
+   "PostReloadHook"
+  ],
+  "qml": "NotificationServer",
+  "module": "Quickshell.Services.Notifications",
+  "singleton": false,
+  "props": [
+   "keepOnReload",
+   "persistenceSupported",
+   "bodySupported",
+   "bodyMarkupSupported",
+   "bodyHyperlinksSupported",
+   "bodyImagesSupported",
+   "actionsSupported",
+   "actionIconsSupported",
+   "imageSupported",
+   "inlineReplySupported",
+   "trackedNotifications",
+   "extraHints"
+  ],
+  "methods": [],
+  "signals": [
+   "notification",
+   "keepOnReloadChanged",
+   "persistenceSupportedChanged",
+   "bodySupportedChanged",
+   "bodyMarkupSupportedChanged",
+   "bodyHyperlinksSupportedChanged",
+   "bodyImagesSupportedChanged",
+   "actionsSupportedChanged",
+   "actionIconsSupportedChanged",
+   "imageSupportedChanged",
+   "inlineReplySupportedChanged",
+   "extraHintsChanged",
+   "trackedNotificationsChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/notifications/qml.hpp"
+ },
+ "NotificationServer": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "notification",
+   "NotificationClosed",
+   "ActionInvoked",
+   "NotificationReplied"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/notifications/server.hpp"
+ },
+ "NotificationImage": {
+  "bases": [
+   "QsIndexedImageHandle"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/notifications/dbusimage.hpp"
+ },
+ "NotificationUrgency": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "NotificationUrgency",
+  "module": "Quickshell.Services.Notifications",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "Low",
+    "Normal",
+    "Critical"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/notifications/notification.hpp"
+ },
+ "NotificationCloseReason": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "NotificationCloseReason",
+  "module": "Quickshell.Services.Notifications",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "Expired",
+    "Dismissed",
+    "CloseRequested"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/notifications/notification.hpp"
+ },
+ "Notification": {
+  "bases": [
+   "QObject",
+   "Retainable"
+  ],
+  "qml": "Notification",
+  "module": "Quickshell.Services.Notifications",
+  "singleton": false,
+  "props": [
+   "id",
+   "tracked",
+   "lastGeneration",
+   "expireTimeout",
+   "appName",
+   "appIcon",
+   "summary",
+   "body",
+   "urgency",
+   "actions",
+   "hasActionIcons",
+   "resident",
+   "transient",
+   "desktopEntry",
+   "image",
+   "hasInlineReply",
+   "inlineReplyPlaceholder",
+   "hints"
+  ],
+  "methods": [
+   "expire",
+   "dismiss",
+   "sendInlineReply"
+  ],
+  "signals": [
+   "closed",
+   "trackedChanged",
+   "expireTimeoutChanged",
+   "appNameChanged",
+   "appIconChanged",
+   "summaryChanged",
+   "bodyChanged",
+   "urgencyChanged",
+   "actionsChanged",
+   "hasActionIconsChanged",
+   "residentChanged",
+   "transientChanged",
+   "desktopEntryChanged",
+   "imageChanged",
+   "hasInlineReplyChanged",
+   "inlineReplyPlaceholderChanged",
+   "hintsChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/notifications/notification.hpp"
+ },
+ "NotificationAction": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "NotificationAction",
+  "module": "Quickshell.Services.Notifications",
+  "singleton": false,
+  "props": [
+   "identifier",
+   "text"
+  ],
+  "methods": [
+   "invoke"
+  ],
+  "signals": [
+   "textChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/notifications/notification.hpp"
+ },
+ "Greetd": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "Greetd",
+  "module": "Quickshell.Services.Greetd",
+  "singleton": true,
+  "props": [
+   "available",
+   "state",
+   "user"
+  ],
+  "methods": [
+   "createSession",
+   "cancelSession",
+   "respond",
+   "launch",
+   "launch",
+   "launch"
+  ],
+  "signals": [
+   "authMessage",
+   "authFailure",
+   "readyToLaunch",
+   "launched",
+   "error",
+   "stateChanged",
+   "userChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/greetd/qml.hpp"
+ },
+ "GreetdState": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "GreetdState",
+  "module": "Quickshell.Services.Greetd",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "Inactive",
+    "Authenticating",
+    "ReadyToLaunch",
+    "Launching",
+    "Launched"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/greetd/connection.hpp"
+ },
+ "GreetdConnection": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": "Quickshell.Services.Greetd",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "authMessage",
+   "authFailure",
+   "readyToLaunch",
+   "launched",
+   "error",
+   "stateChanged",
+   "userChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/greetd/connection.hpp"
+ },
+ "PwBindableObject": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "destroying"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/registry.hpp"
+ },
+ "PwBindable": {
+  "bases": [
+   "PwBindableObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/registry.hpp"
+ },
+ "PwBindableObjectRef": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "objectDestroyed"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/registry.hpp"
+ },
+ "PwBindableRef": {
+  "bases": [
+   "PwBindableObjectRef"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/registry.hpp"
+ },
+ "PwRegistry": {
+  "bases": [
+   "QObject",
+   "PwObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "nodeAdded",
+   "linkAdded",
+   "linkGroupAdded",
+   "metadataAdded",
+   "initialized",
+   "cleared"
+  ],
+  "enums": {
+   "InitState": [
+    "SendingObjects",
+    "Binding",
+    "Done"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/registry.hpp"
+ },
+ "InitState": {
+  "bases": [
+   "quint8"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/registry.hpp"
+ },
+ "SpaHook": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/core.hpp"
+ },
+ "PwCore": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "polled",
+   "synced",
+   "fatalError"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/core.hpp"
+ },
+ "PwObject": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/core.hpp"
+ },
+ "PwNodePeakMonitor": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "PwNodePeakMonitor",
+  "module": "Quickshell.Services.Pipewire",
+  "singleton": false,
+  "props": [
+   "node",
+   "enabled",
+   "peaks",
+   "peak",
+   "channels"
+  ],
+  "methods": [],
+  "signals": [
+   "nodeChanged",
+   "enabledChanged",
+   "peaksChanged",
+   "peakChanged",
+   "channelsChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/peak.hpp"
+ },
+ "PwAudioChannel": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "PwAudioChannel",
+  "module": "Quickshell.Services.Pipewire",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "Unknown",
+    "NA",
+    "Mono",
+    "FrontCenter",
+    "FrontLeft",
+    "FrontRight",
+    "FrontLeftCenter",
+    "FrontRightCenter",
+    "FrontLeftWide",
+    "FrontRightWide",
+    "FrontCenterHigh",
+    "FrontLeftHigh",
+    "FrontRightHigh",
+    "LowFrequencyEffects",
+    "LowFrequencyEffects2",
+    "LowFrequencyEffectsLeft",
+    "LowFrequencyEffectsRight",
+    "SideLeft",
+    "SideRight",
+    "RearCenter",
+    "RearLeft",
+    "RearRight",
+    "RearLeftCenter",
+    "RearRightCenter",
+    "TopCenter",
+    "TopFrontCenter",
+    "TopFrontLeft",
+    "TopFrontRight",
+    "TopFrontLeftCenter",
+    "TopFrontRightCenter",
+    "TopSideLeft",
+    "TopSideRight",
+    "TopRearCenter",
+    "TopRearLeft",
+    "TopRearRight",
+    "BottomCenter",
+    "BottomLeftCenter",
+    "BottomRightCenter",
+    "AuxRangeStart",
+    "AuxRangeEnd",
+    "CustomRangeStart"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/node.hpp"
+ },
+ "PwNodeType": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "PwNodeType",
+  "module": "Quickshell.Services.Pipewire",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Flag": [
+    "Untracked",
+    "Audio",
+    "Video",
+    "Stream",
+    "Source",
+    "Sink",
+    "AudioSink",
+    "AudioSource",
+    "AudioDuplex",
+    "AudioOutStream",
+    "AudioInStream",
+    "VideoSource",
+    "VideoSink"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/node.hpp"
+ },
+ "PwNodeBoundData": {
+  "bases": [],
+  "qml": null,
+  "module": "Quickshell.Services.Pipewire",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/node.hpp"
+ },
+ "PwNodeBoundAudio": {
+  "bases": [
+   "QObject",
+   "PwNodeBoundData"
+  ],
+  "qml": null,
+  "module": "Quickshell.Services.Pipewire",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "volumesChanged",
+   "channelsChanged",
+   "mutedChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/node.hpp"
+ },
+ "PwNode": {
+  "bases": [
+   "PwBindable",
+   "PW_TYPE_INTERFACE_Node",
+   "PW_VERSION_NODE>"
+  ],
+  "qml": null,
+  "module": "Quickshell.Services.Pipewire",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "propertiesChanged",
+   "readyChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/node.hpp"
+ },
+ "PwObjectRefIface": {
+  "bases": [],
+  "qml": null,
+  "module": "Quickshell.Services.Pipewire",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/qml.hpp"
+ },
+ "PwObjectIface": {
+  "bases": [
+   "QObject",
+   "PwObjectRefIface"
+  ],
+  "qml": null,
+  "module": "Quickshell.Services.Pipewire",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/qml.hpp"
+ },
+ "Pipewire": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "Pipewire",
+  "module": "Quickshell.Services.Pipewire",
+  "singleton": true,
+  "props": [
+   "nodes",
+   "links",
+   "linkGroups",
+   "defaultAudioSink",
+   "defaultAudioSource",
+   "preferredDefaultAudioSink",
+   "preferredDefaultAudioSource",
+   "ready"
+  ],
+  "methods": [],
+  "signals": [
+   "defaultAudioSinkChanged",
+   "defaultAudioSourceChanged",
+   "defaultConfiguredAudioSinkChanged",
+   "defaultConfiguredAudioSourceChanged",
+   "readyChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/qml.hpp"
+ },
+ "PwNodeLinkTracker": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "PwNodeLinkTracker",
+  "module": "Quickshell.Services.Pipewire",
+  "singleton": false,
+  "props": [
+   "node",
+   "linkGroups"
+  ],
+  "methods": [],
+  "signals": [
+   "nodeChanged",
+   "linkGroupsChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/qml.hpp"
+ },
+ "PwNodeAudioIface": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "PwNodeAudio",
+  "module": "Quickshell.Services.Pipewire",
+  "singleton": false,
+  "props": [
+   "muted",
+   "volume",
+   "channels",
+   "volumes"
+  ],
+  "methods": [],
+  "signals": [
+   "mutedChanged",
+   "channelsChanged",
+   "volumesChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/qml.hpp"
+ },
+ "PwNodeIface": {
+  "bases": [
+   "PwObjectIface"
+  ],
+  "qml": "PwNode",
+  "module": "Quickshell.Services.Pipewire",
+  "singleton": false,
+  "props": [
+   "id",
+   "name",
+   "description",
+   "nickname",
+   "isSink",
+   "isStream",
+   "type",
+   "properties",
+   "audio",
+   "ready"
+  ],
+  "methods": [],
+  "signals": [
+   "propertiesChanged",
+   "readyChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/qml.hpp"
+ },
+ "PwLinkIface": {
+  "bases": [
+   "PwObjectIface"
+  ],
+  "qml": "PwLink",
+  "module": "Quickshell.Services.Pipewire",
+  "singleton": false,
+  "props": [
+   "id",
+   "target",
+   "source",
+   "state"
+  ],
+  "methods": [],
+  "signals": [
+   "stateChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/qml.hpp"
+ },
+ "PwLinkGroupIface": {
+  "bases": [
+   "QObject",
+   "PwObjectRefIface"
+  ],
+  "qml": "PwLinkGroup",
+  "module": "Quickshell.Services.Pipewire",
+  "singleton": false,
+  "props": [
+   "target",
+   "source",
+   "state"
+  ],
+  "methods": [],
+  "signals": [
+   "stateChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/qml.hpp"
+ },
+ "PwObjectTracker": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "PwObjectTracker",
+  "module": "Quickshell.Services.Pipewire",
+  "singleton": false,
+  "props": [
+   "objects"
+  ],
+  "methods": [],
+  "signals": [
+   "objectsChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/qml.hpp"
+ },
+ "PwDefaultTracker": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "defaultSinkChanged",
+   "defaultSinkNameChanged",
+   "defaultSourceChanged",
+   "defaultSourceNameChanged",
+   "defaultConfiguredSinkChanged",
+   "defaultConfiguredSinkNameChanged",
+   "defaultConfiguredSourceChanged",
+   "defaultConfiguredSourceNameChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/defaults.hpp"
+ },
+ "PwMetadata": {
+  "bases": [
+   "PwBindable",
+   "PW_TYPE_INTERFACE_Metadata",
+   "PW_VERSION_METADATA>"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "propertyChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/metadata.hpp"
+ },
+ "PwDevice": {
+  "bases": [
+   "PwBindable",
+   "PW_TYPE_INTERFACE_Device",
+   "PW_VERSION_DEVICE>"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "deviceReady",
+   "routeVolumesChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/device.hpp"
+ },
+ "PwLinkState": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "PwLinkState",
+  "module": "Quickshell.Services.Pipewire",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "Error",
+    "Unlinked",
+    "Init",
+    "Negotiating",
+    "Allocating",
+    "Paused",
+    "Active"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/link.hpp"
+ },
+ "PwLink": {
+  "bases": [
+   "PwBindable",
+   "PW_TYPE_INTERFACE_Link",
+   "PW_VERSION_LINK>"
+  ],
+  "qml": null,
+  "module": "Quickshell.Services.Pipewire",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "stateChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/link.hpp"
+ },
+ "PwLinkGroup": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": "Quickshell.Services.Pipewire",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "stateChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/link.hpp"
+ },
+ "PwConnection": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pipewire/connection.hpp"
+ },
+ "PamResult": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "PamResult",
+  "module": "Quickshell.Services.Pam",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "Success",
+    "Failed",
+    "Error",
+    "MaxTries"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pam/conversation.hpp"
+ },
+ "PamError": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "PamError",
+  "module": "Quickshell.Services.Pam",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "StartFailed",
+    "TryAuthFailed",
+    "InternalError"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pam/conversation.hpp"
+ },
+ "PamConversation": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": "Quickshell.Services.Pam",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "completed",
+   "error",
+   "message"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pam/conversation.hpp"
+ },
+ "PamContext": {
+  "bases": [
+   "QObject",
+   "QQmlParserStatus"
+  ],
+  "qml": "PamContext",
+  "module": "Quickshell.Services.Pam",
+  "singleton": false,
+  "props": [
+   "active",
+   "config",
+   "configDirectory",
+   "user",
+   "message",
+   "messageIsError",
+   "responseRequired",
+   "responseVisible"
+  ],
+  "methods": [
+   "start",
+   "abort",
+   "respond"
+  ],
+  "signals": [
+   "completed",
+   "error",
+   "pamMessage",
+   "activeChanged",
+   "configChanged",
+   "configDirectoryChanged",
+   "userChanged",
+   "messageChanged",
+   "messageIsErrorChanged",
+   "responseRequiredChanged",
+   "responseVisibleChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pam/qml.hpp"
+ },
+ "PamSubprocess": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pam/subprocess.hpp"
+ },
+ "PamIpcEvent": {
+  "bases": [
+   "uint8_t"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pam/ipc.hpp"
+ },
+ "PamIpcExitCode": {
+  "bases": [
+   "uint8_t"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pam/ipc.hpp"
+ },
+ "PamIpcPipes": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/pam/ipc.hpp"
+ },
+ "MprisWatcher": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": "Quickshell.Services.Mpris",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/mpris/watcher.hpp"
+ },
+ "MprisQml": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "Mpris",
+  "module": "Quickshell.Services.Mpris",
+  "singleton": true,
+  "props": [
+   "players"
+  ],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/mpris/watcher.hpp"
+ },
+ "MprisPlaybackState": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "MprisPlaybackState",
+  "module": "Quickshell.Services.Mpris",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "Stopped",
+    "Playing",
+    "Paused"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/mpris/player.hpp"
+ },
+ "MprisLoopState": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "MprisLoopState",
+  "module": "Quickshell.Services.Mpris",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "None",
+    "Track",
+    "Playlist"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/mpris/player.hpp"
+ },
+ "MprisPlayer": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "MprisPlayer",
+  "module": "Quickshell.Services.Mpris",
+  "singleton": false,
+  "props": [
+   "canControl",
+   "canPlay",
+   "canPause",
+   "canTogglePlaying",
+   "canSeek",
+   "canGoNext",
+   "canGoPrevious",
+   "canQuit",
+   "canRaise",
+   "canSetFullscreen",
+   "identity",
+   "desktopEntry",
+   "dbusName",
+   "position",
+   "positionSupported",
+   "length",
+   "lengthSupported",
+   "volume",
+   "volumeSupported",
+   "metadata",
+   "uniqueId",
+   "trackTitle",
+   "trackArtist",
+   "trackArtists",
+   "trackAlbum",
+   "trackAlbumArtist",
+   "trackArtUrl",
+   "playbackState",
+   "isPlaying",
+   "loopState",
+   "loopSupported",
+   "rate",
+   "minRate",
+   "maxRate",
+   "shuffle",
+   "shuffleSupported",
+   "fullscreen",
+   "supportedUriSchemes",
+   "supportedMimeTypes"
+  ],
+  "methods": [
+   "raise",
+   "quit",
+   "openUri",
+   "next",
+   "previous",
+   "seek",
+   "play",
+   "pause",
+   "stop",
+   "togglePlaying"
+  ],
+  "signals": [
+   "trackChanged",
+   "postTrackChanged",
+   "ready",
+   "canControlChanged",
+   "canPlayChanged",
+   "canPauseChanged",
+   "canTogglePlayingChanged",
+   "canSeekChanged",
+   "canGoNextChanged",
+   "canGoPreviousChanged",
+   "canQuitChanged",
+   "canRaiseChanged",
+   "canSetFullscreenChanged",
+   "identityChanged",
+   "desktopEntryChanged",
+   "positionChanged",
+   "positionSupportedChanged",
+   "lengthChanged",
+   "lengthSupportedChanged",
+   "volumeChanged",
+   "volumeSupportedChanged",
+   "metadataChanged",
+   "uniqueIdChanged",
+   "trackTitleChanged",
+   "trackArtistChanged",
+   "trackAlbumChanged",
+   "trackAlbumArtistChanged",
+   "trackArtUrlChanged",
+   "playbackStateChanged",
+   "isPlayingChanged",
+   "loopStateChanged",
+   "loopSupportedChanged",
+   "rateChanged",
+   "minRateChanged",
+   "maxRateChanged",
+   "shuffleChanged",
+   "shuffleSupportedChanged",
+   "fullscreenChanged",
+   "supportedUriSchemesChanged",
+   "supportedMimeTypesChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/services/mpris/player.hpp"
+ },
+ "XdgWmBase": {
+  "bases": [
+   "QWaylandClientExtensionTemplate",
+   "xdg_wm_base"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/xdgshell.hpp"
+ },
+ "WlOutputTracker": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [
+   "addOutput",
+   "removeOutput"
+  ],
+  "signals": [
+   "screenAdded",
+   "screenRemoved"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/output_tracking.hpp"
+ },
+ "WlSessionLock": {
+  "bases": [
+   "Reloadable"
+  ],
+  "qml": "WlSessionLock",
+  "module": "Quickshell.Wayland",
+  "singleton": false,
+  "props": [
+   "locked",
+   "secure",
+   "surface"
+  ],
+  "methods": [],
+  "signals": [
+   "lockStateChanged",
+   "secureStateChanged",
+   "surfaceComponentChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/session_lock.hpp"
+ },
+ "WlSessionLockSurface": {
+  "bases": [
+   "Reloadable"
+  ],
+  "qml": "WlSessionLockSurface",
+  "module": "Quickshell.Wayland",
+  "singleton": false,
+  "props": [
+   "contentItem",
+   "visible",
+   "width",
+   "height",
+   "screen",
+   "color",
+   "data"
+  ],
+  "methods": [],
+  "signals": [
+   "visibleChanged",
+   "widthChanged",
+   "heightChanged",
+   "screenChanged",
+   "colorChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/session_lock.hpp"
+ },
+ "WaylandPopupPositioner": {
+  "bases": [
+   "PopupPositioner"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/popupanchor.hpp"
+ },
+ "QSWaylandSessionLockSurface": {
+  "bases": [
+   "QWaylandShellSurface",
+   "ext_session_lock_surface_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/session_lock/surface.hpp"
+ },
+ "QSWaylandSessionLockIntegration": {
+  "bases": [
+   "QWaylandShellIntegration"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/session_lock/shell_integration.hpp"
+ },
+ "QSWaylandSessionLock": {
+  "bases": [
+   "QObject",
+   "ext_session_lock_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "compositorLocked",
+   "unlocked"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/session_lock/lock.hpp"
+ },
+ "SessionLockManager": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "locked",
+   "unlocked"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/session_lock/session_lock.hpp"
+ },
+ "LockWindowExtension": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "locked",
+   "unlocked"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/session_lock/session_lock.hpp"
+ },
+ "QSWaylandSessionLockManager": {
+  "bases": [
+   "QWaylandClientExtensionTemplate",
+   "ext_session_lock_manager_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/session_lock/manager.hpp"
+ },
+ "IdleInhibitor": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "IdleInhibitor",
+  "module": "Quickshell.Wayland",
+  "singleton": false,
+  "props": [
+   "enabled",
+   "window"
+  ],
+  "methods": [],
+  "signals": [
+   "enabledChanged",
+   "windowChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/idle_inhibit/inhibitor.hpp"
+ },
+ "IdleInhibitManager": {
+  "bases": [
+   "QWaylandClientExtensionTemplate",
+   "zwp_idle_inhibit_manager_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/idle_inhibit/proto.hpp"
+ },
+ "GlobalShortcut": {
+  "bases": [
+   "QObject",
+   "hyprland_global_shortcut_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "pressed",
+   "released"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/hyprland/global_shortcuts/shortcut.hpp"
+ },
+ "GlobalShortcutManager": {
+  "bases": [
+   "QWaylandClientExtensionTemplate",
+   "hyprland_global_shortcuts_manager_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/hyprland/global_shortcuts/manager.hpp"
+ },
+ "HyprlandFocusGrab": {
+  "bases": [
+   "QObject",
+   "QQmlParserStatus"
+  ],
+  "qml": "HyprlandFocusGrab",
+  "module": "Quickshell.Hyprland",
+  "singleton": false,
+  "props": [
+   "active",
+   "windows"
+  ],
+  "methods": [],
+  "signals": [
+   "cleared",
+   "activeChanged",
+   "windowsChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/hyprland/focus_grab/qml.hpp"
+ },
+ "FocusGrabManager": {
+  "bases": [
+   "QWaylandClientExtensionTemplate",
+   "HyprlandFocusGrabManager"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/hyprland/focus_grab/manager.hpp"
+ },
+ "FocusGrab": {
+  "bases": [
+   "QObject",
+   "HyprlandFocusGrab"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "activated",
+   "cleared"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/hyprland/focus_grab/grab.hpp"
+ },
+ "HyprlandMonitor": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "HyprlandMonitor",
+  "module": "Quickshell.Hyprland",
+  "singleton": false,
+  "props": [
+   "id",
+   "name",
+   "description",
+   "x",
+   "y",
+   "width",
+   "height",
+   "scale",
+   "lastIpcObject",
+   "activeWorkspace",
+   "focused"
+  ],
+  "methods": [],
+  "signals": [
+   "idChanged",
+   "nameChanged",
+   "descriptionChanged",
+   "xChanged",
+   "yChanged",
+   "widthChanged",
+   "heightChanged",
+   "scaleChanged",
+   "lastIpcObjectChanged",
+   "activeWorkspaceChanged",
+   "focusedChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/hyprland/ipc/monitor.hpp"
+ },
+ "HyprlandToplevel": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "HyprlandToplevel",
+  "module": "Quickshell.Hyprland",
+  "singleton": false,
+  "props": [
+   "address",
+   "handle",
+   "wayland",
+   "title",
+   "activated",
+   "urgent",
+   "lastIpcObject",
+   "workspace",
+   "monitor"
+  ],
+  "methods": [],
+  "signals": [
+   "addressChanged",
+   "waylandHandleChanged",
+   "hyprlandHandleChanged",
+   "titleChanged",
+   "activatedChanged",
+   "urgentChanged",
+   "workspaceChanged",
+   "monitorChanged",
+   "lastIpcObjectChanged"
+  ],
+  "enums": {},
+  "attached": "HyprlandToplevel",
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/hyprland/ipc/hyprland_toplevel.hpp"
+ },
+ "HyprlandWorkspace": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "HyprlandWorkspace",
+  "module": "Quickshell.Hyprland",
+  "singleton": false,
+  "props": [
+   "address",
+   "id",
+   "name",
+   "active",
+   "focused",
+   "urgent",
+   "hasFullscreen",
+   "lastIpcObject",
+   "monitor",
+   "toplevels"
+  ],
+  "methods": [
+   "activate"
+  ],
+  "signals": [
+   "addressChanged",
+   "idChanged",
+   "typeChanged",
+   "nameChanged",
+   "activeChanged",
+   "focusedChanged",
+   "urgentChanged",
+   "hasFullscreenChanged",
+   "lastIpcObjectChanged",
+   "monitorChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/hyprland/ipc/workspace.hpp"
+ },
+ "HyprlandIpcQml": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "Hyprland",
+  "module": "Quickshell.Hyprland",
+  "singleton": true,
+  "props": [
+   "usingLua",
+   "requestSocketPath",
+   "eventSocketPath",
+   "focusedMonitor",
+   "focusedWorkspace",
+   "activeToplevel",
+   "monitors",
+   "workspaces",
+   "toplevels"
+  ],
+  "methods": [
+   "dispatch",
+   "monitorFor",
+   "refreshMonitors",
+   "refreshWorkspaces",
+   "refreshToplevels"
+  ],
+  "signals": [
+   "rawEvent",
+   "usingLuaChanged",
+   "focusedMonitorChanged",
+   "focusedWorkspaceChanged",
+   "activeToplevelChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/hyprland/ipc/qml.hpp"
+ },
+ "HyprlandToplevelMappingHandle": {
+  "bases": [
+   "hyprland_toplevel_window_mapping_handle_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/hyprland/ipc/toplevel_mapping.hpp"
+ },
+ "HyprlandToplevelMappingManager": {
+  "bases": [
+   "QWaylandClientExtensionTemplate",
+   "hyprland_toplevel_mapping_manager_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "toplevelAddressed"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/hyprland/ipc/toplevel_mapping.hpp"
+ },
+ "HyprlandIpcEvent": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "HyprlandEvent",
+  "module": "Quickshell.Hyprland",
+  "singleton": false,
+  "props": [
+   "name",
+   "data"
+  ],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/hyprland/ipc/connection.hpp"
+ },
+ "HyprlandIpc": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": "Quickshell.Hyprland",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "connected",
+   "rawEvent",
+   "usingLuaChanged",
+   "focusedMonitorChanged",
+   "focusedWorkspaceChanged",
+   "activeToplevelChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/hyprland/ipc/connection.hpp"
+ },
+ "HyprlandSurface": {
+  "bases": [
+   "hyprland_surface_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/hyprland/surface/surface.hpp"
+ },
+ "HyprlandWindow": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "HyprlandWindow",
+  "module": "Quickshell.Hyprland",
+  "singleton": false,
+  "props": [
+   "opacity",
+   "visibleMask"
+  ],
+  "methods": [],
+  "signals": [
+   "opacityChanged",
+   "visibleMaskChanged"
+  ],
+  "enums": {},
+  "attached": "HyprlandWindow",
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/hyprland/surface/qml.hpp"
+ },
+ "HyprlandSurfaceManager": {
+  "bases": [
+   "QWaylandClientExtensionTemplate",
+   "hyprland_surface_manager_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/hyprland/surface/manager.hpp"
+ },
+ "ShortcutInhibitor": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "ShortcutInhibitor",
+  "module": "Quickshell.Wayland",
+  "singleton": false,
+  "props": [
+   "enabled",
+   "window",
+   "active"
+  ],
+  "methods": [],
+  "signals": [
+   "enabledChanged",
+   "windowChanged",
+   "activeChanged",
+   "cancelled"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/shortcuts_inhibit/inhibitor.hpp"
+ },
+ "ShortcutsInhibitManager": {
+  "bases": [
+   "QWaylandClientExtensionTemplate",
+   "zwp_keyboard_shortcuts_inhibit_manager_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/shortcuts_inhibit/proto.hpp"
+ },
+ "ShortcutsInhibitor": {
+  "bases": [
+   "QObject",
+   "zwp_keyboard_shortcuts_inhibitor_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "activeChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/shortcuts_inhibit/proto.hpp"
+ },
+ "BackgroundEffectSurface": {
+  "bases": [
+   "ext_background_effect_surface_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/background_effect/surface.hpp"
+ },
+ "BackgroundEffect": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "BackgroundEffect",
+  "module": "Quickshell.Wayland",
+  "singleton": false,
+  "props": [
+   "blurRegion"
+  ],
+  "methods": [],
+  "signals": [
+   "blurRegionChanged"
+  ],
+  "enums": {},
+  "attached": "BackgroundEffect",
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/background_effect/qml.hpp"
+ },
+ "BackgroundEffectManager": {
+  "bases": [
+   "QWaylandClientExtensionTemplate",
+   "ext_background_effect_manager_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "blurAvailableChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/background_effect/manager.hpp"
+ },
+ "ToplevelHandle": {
+  "bases": [
+   "QObject",
+   "zwlr_foreign_toplevel_handle_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "ready",
+   "closed",
+   "appIdChanged",
+   "titleChanged",
+   "parentChanged",
+   "activatedChanged",
+   "maximizedChanged",
+   "minimizedChanged",
+   "fullscreenChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/toplevel/wlr_toplevel.hpp"
+ },
+ "ToplevelManager": {
+  "bases": [
+   "QWaylandClientExtensionTemplate",
+   "zwlr_foreign_toplevel_manager_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "toplevelReady"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/toplevel/wlr_toplevel.hpp"
+ },
+ "Toplevel": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "Toplevel",
+  "module": "Quickshell.Wayland",
+  "singleton": false,
+  "props": [
+   "appId",
+   "title",
+   "parent",
+   "activated",
+   "screens",
+   "maximized",
+   "minimized",
+   "fullscreen"
+  ],
+  "methods": [
+   "activate",
+   "close",
+   "fullscreenOn",
+   "setRectangle",
+   "unsetRectangle"
+  ],
+  "signals": [
+   "closed",
+   "appIdChanged",
+   "titleChanged",
+   "parentChanged",
+   "activatedChanged",
+   "screensChanged",
+   "maximizedChanged",
+   "minimizedChanged",
+   "fullscreenChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/toplevel/qml.hpp"
+ },
+ "ToplevelManagerQml": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "ToplevelManager",
+  "module": "Quickshell.Wayland",
+  "singleton": true,
+  "props": [
+   "toplevels",
+   "activeToplevel"
+  ],
+  "methods": [],
+  "signals": [
+   "activeToplevelChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/toplevel/qml.hpp"
+ },
+ "LayerSurfaceBridge": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/wlr_layershell/surface.hpp"
+ },
+ "LayerSurface": {
+  "bases": [
+   "QWaylandShellSurface",
+   "zwlr_layer_surface_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/wlr_layershell/surface.hpp"
+ },
+ "LayerShellIntegration": {
+  "bases": [
+   "QWaylandShellIntegrationTemplate",
+   "zwlr_layer_shell_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/wlr_layershell/shell_integration.hpp"
+ },
+ "WlrLayershell": {
+  "bases": [
+   "ProxyWindowBase"
+  ],
+  "qml": "WlrLayershell",
+  "module": "Quickshell.Wayland",
+  "singleton": false,
+  "props": [
+   "layer",
+   "namespace",
+   "keyboardFocus",
+   "anchors",
+   "exclusiveZone",
+   "exclusionMode",
+   "margins",
+   "aboveWindows",
+   "focusable"
+  ],
+  "methods": [],
+  "signals": [
+   "layerChanged",
+   "namespaceChanged",
+   "keyboardFocusChanged",
+   "anchorsChanged",
+   "exclusiveZoneChanged",
+   "exclusionModeChanged",
+   "marginsChanged"
+  ],
+  "enums": {},
+  "attached": "WlrLayershell",
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/wlr_layershell/wlr_layershell.hpp"
+ },
+ "WaylandPanelInterface": {
+  "bases": [
+   "PanelWindowInterface"
+  ],
+  "qml": null,
+  "module": "Quickshell.Wayland",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/wlr_layershell/wlr_layershell.hpp"
+ },
+ "ns:WlrLayer": {
+  "bases": [],
+  "qml": "WlrLayer",
+  "module": "Quickshell.Wayland",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {
+   "_": [
+    "Background",
+    "Bottom",
+    "Top",
+    "Overlay"
+   ]
+  },
+  "attached": null,
+  "namespace": true,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/wlr_layershell/wlr_layershell.hpp"
+ },
+ "ns:WlrKeyboardFocus": {
+  "bases": [],
+  "qml": "WlrKeyboardFocus",
+  "module": "Quickshell.Wayland",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {
+   "_": [
+    "None",
+    "Exclusive",
+    "OnDemand"
+   ]
+  },
+  "attached": null,
+  "namespace": true,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/wlr_layershell/wlr_layershell.hpp"
+ },
+ "ScreencopyContext": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "frameCaptured",
+   "stopped"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/screencopy/manager.hpp"
+ },
+ "ScreencopyManager": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/screencopy/manager.hpp"
+ },
+ "ScreencopyView": {
+  "bases": [
+   "QQuickItem"
+  ],
+  "qml": "ScreencopyView",
+  "module": "Quickshell.Wayland",
+  "singleton": false,
+  "props": [
+   "captureSource",
+   "paintCursor",
+   "live",
+   "hasContent",
+   "sourceSize",
+   "constraintSize"
+  ],
+  "methods": [
+   "captureFrame"
+  ],
+  "signals": [
+   "stopped",
+   "captureSourceChanged",
+   "paintCursorsChanged",
+   "liveChanged",
+   "hasContentChanged",
+   "sourceSizeChanged",
+   "constraintSizeChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/screencopy/view.hpp"
+ },
+ "WlrScreencopyManager": {
+  "bases": [
+   "QWaylandClientExtensionTemplate",
+   "zwlr_screencopy_manager_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/screencopy/wlr_screencopy/wlr_screencopy.hpp"
+ },
+ "WlrScreencopyContext": {
+  "bases": [
+   "ScreencopyContext",
+   "zwlr_screencopy_frame_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/screencopy/wlr_screencopy/wlr_screencopy_p.hpp"
+ },
+ "OutputTransformQuery": {
+  "bases": [
+   "wl_output"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/screencopy/wlr_screencopy/wlr_screencopy_p.hpp"
+ },
+ "IccManager": {
+  "bases": [
+   "QWaylandClientExtensionTemplate",
+   "ext_image_copy_capture_manager_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/screencopy/image_copy_capture/image_copy_capture.hpp"
+ },
+ "IccOutputSourceManager": {
+  "bases": [
+   "QWaylandClientExtensionTemplate",
+   "ext_output_image_capture_source_manager_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/screencopy/image_copy_capture/image_copy_capture.hpp"
+ },
+ "IccScreencopyContext": {
+  "bases": [
+   "ScreencopyContext",
+   "ext_image_copy_capture_session_v1",
+   "ext_image_copy_capture_frame_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/screencopy/image_copy_capture/image_copy_capture_p.hpp"
+ },
+ "HyprlandScreencopyContext": {
+  "bases": [
+   "ScreencopyContext",
+   "hyprland_toplevel_export_frame_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/screencopy/hyprland_screencopy/hyprland_screencopy_p.hpp"
+ },
+ "HyprlandScreencopyManager": {
+  "bases": [
+   "QWaylandClientExtensionTemplate",
+   "hyprland_toplevel_export_manager_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/screencopy/hyprland_screencopy/hyprland_screencopy.hpp"
+ },
+ "WlShmBuffer": {
+  "bases": [
+   "WlBuffer"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/buffer/shm.hpp"
+ },
+ "WlShmBufferQSGTexture": {
+  "bases": [
+   "WlBufferQSGTexture"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/buffer/shm.hpp"
+ },
+ "ShmbufManager": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/buffer/shm.hpp"
+ },
+ "WlBufferManagerPrivate": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/buffer/manager_p.hpp"
+ },
+ "FourCCStr": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/buffer/dmabuf.hpp"
+ },
+ "FourCCModStr": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/buffer/dmabuf.hpp"
+ },
+ "WlDmaBufferQSGTexture": {
+  "bases": [
+   "WlBufferQSGTexture"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/buffer/dmabuf.hpp"
+ },
+ "WlDmaBufferVulkanQSGTexture": {
+  "bases": [
+   "WlBufferQSGTexture"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/buffer/dmabuf.hpp"
+ },
+ "WlDmaBuffer": {
+  "bases": [
+   "WlBuffer"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/buffer/dmabuf.hpp"
+ },
+ "LinuxDmabufFeedback": {
+  "bases": [
+   "zwp_linux_dmabuf_feedback_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/buffer/dmabuf.hpp"
+ },
+ "LinuxDmabufManager": {
+  "bases": [
+   "QWaylandClientExtensionTemplate",
+   "zwp_linux_dmabuf_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/buffer/dmabuf.hpp"
+ },
+ "WlBufferQSGTexture": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/buffer/qsg.hpp"
+ },
+ "WlBufferQSGDisplayNode": {
+  "bases": [
+   "QSGTransformNode"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/buffer/qsg.hpp"
+ },
+ "WlBuffer": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/buffer/manager.hpp"
+ },
+ "WlBufferSwapchain": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/buffer/manager.hpp"
+ },
+ "WlBufferManager": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "ready"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/buffer/manager.hpp"
+ },
+ "IdleMonitor": {
+  "bases": [
+   "PostReloadHook"
+  ],
+  "qml": "IdleMonitor",
+  "module": "Quickshell.Wayland",
+  "singleton": false,
+  "props": [
+   "enabled",
+   "timeout",
+   "respectInhibitors",
+   "isIdle"
+  ],
+  "methods": [],
+  "signals": [
+   "enabledChanged",
+   "timeoutChanged",
+   "respectInhibitorsChanged",
+   "isIdleChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/idle_notify/monitor.hpp"
+ },
+ "IdleNotificationManager": {
+  "bases": [
+   "QWaylandClientExtensionTemplate",
+   "ext_idle_notifier_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/idle_notify/proto.hpp"
+ },
+ "IdleNotification": {
+  "bases": [
+   "QObject",
+   "ext_idle_notification_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/idle_notify/proto.hpp"
+ },
+ "WorkspaceManager": {
+  "bases": [
+   "QWaylandClientExtensionTemplate",
+   "ext_workspace_manager_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "serverCommit",
+   "workspaceCreated",
+   "workspaceDestroyed",
+   "groupCreated",
+   "groupDestroyed"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/windowmanager/ext_workspace.hpp"
+ },
+ "Workspace": {
+  "bases": [
+   "ext_workspace_handle_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/windowmanager/ext_workspace.hpp"
+ },
+ "WorkspaceGroup": {
+  "bases": [
+   "ext_workspace_group_handle_v1"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/windowmanager/ext_workspace.hpp"
+ },
+ "WindowsetManager": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/windowmanager/windowset.hpp"
+ },
+ "WlWindowset": {
+  "bases": [
+   "Windowset"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/windowmanager/windowset.hpp"
+ },
+ "WlWindowsetProjection": {
+  "bases": [
+   "WindowsetProjection"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/windowmanager/windowset.hpp"
+ },
+ "WaylandWindowManager": {
+  "bases": [
+   "WindowManager"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/wayland/windowmanager/windowmanager.hpp"
+ },
+ "ProxyFloatingWindow": {
+  "bases": [
+   "ProxyWindowBase"
+  ],
+  "qml": null,
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "minimumSizeChanged",
+   "maximumSizeChanged",
+   "titleChanged",
+   "parentWindowChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/window/floatingwindow.hpp"
+ },
+ "FloatingWindowInterface": {
+  "bases": [
+   "WindowInterface"
+  ],
+  "qml": "FloatingWindow",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "title",
+   "minimumSize",
+   "maximumSize",
+   "minimized",
+   "maximized",
+   "fullscreen",
+   "parentWindow"
+  ],
+  "methods": [],
+  "signals": [
+   "minimumSizeChanged",
+   "maximumSizeChanged",
+   "titleChanged",
+   "minimizedChanged",
+   "maximizedChanged",
+   "fullscreenChanged",
+   "parentWindowChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/window/floatingwindow.hpp"
+ },
+ "QsSurfaceFormat": {
+  "bases": [],
+  "qml": null,
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "opaque"
+  ],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/window/windowinterface.hpp"
+ },
+ "WindowInterface": {
+  "bases": [
+   "Reloadable"
+  ],
+  "qml": "QsWindow",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "contentItem",
+   "visible",
+   "backingWindowVisible",
+   "implicitWidth",
+   "implicitHeight",
+   "width",
+   "height",
+   "devicePixelRatio",
+   "screen",
+   "windowTransform",
+   "color",
+   "mask",
+   "surfaceFormat",
+   "updatesEnabled",
+   "data"
+  ],
+  "methods": [],
+  "signals": [
+   "closed",
+   "resourcesLost",
+   "windowConnected",
+   "visibleChanged",
+   "backingWindowVisibleChanged",
+   "implicitWidthChanged",
+   "implicitHeightChanged",
+   "widthChanged",
+   "heightChanged",
+   "devicePixelRatioChanged",
+   "screenChanged",
+   "windowTransformChanged",
+   "colorChanged",
+   "maskChanged",
+   "surfaceFormatChanged",
+   "updatesEnabledChanged"
+  ],
+  "enums": {},
+  "attached": "QsWindowAttached",
+  "file": "/home/claude/quickshell-mirror/quickshell/src/window/windowinterface.hpp"
+ },
+ "QsWindowAttached": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "window",
+   "contentItem"
+  ],
+  "methods": [],
+  "signals": [
+   "windowChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/window/windowinterface.hpp"
+ },
+ "ProxyPopupWindow": {
+  "bases": [
+   "ProxyWindowBase"
+  ],
+  "qml": "PopupWindow",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "parentWindow",
+   "relativeX",
+   "relativeY",
+   "anchor",
+   "grabFocus",
+   "visible",
+   "screen"
+  ],
+  "methods": [],
+  "signals": [
+   "parentWindowChanged",
+   "relativeXChanged",
+   "relativeYChanged",
+   "grabFocusChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/window/popupwindow.hpp"
+ },
+ "ProxyWindowBase": {
+  "bases": [
+   "Reloadable"
+  ],
+  "qml": null,
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "_backingWindow",
+   "contentItem",
+   "visible",
+   "implicitWidth",
+   "implicitHeight",
+   "width",
+   "height",
+   "devicePixelRatio",
+   "screen",
+   "color",
+   "mask",
+   "windowTransform",
+   "backingWindowVisible",
+   "surfaceFormat",
+   "updatesEnabled",
+   "data"
+  ],
+  "methods": [],
+  "signals": [
+   "closed",
+   "resourcesLost",
+   "windowConnected",
+   "windowDestroyed",
+   "visibleChanged",
+   "backerVisibilityChanged",
+   "xChanged",
+   "yChanged",
+   "implicitWidthChanged",
+   "implicitHeightChanged",
+   "widthChanged",
+   "heightChanged",
+   "devicePixelRatioChanged",
+   "windowTransformChanged",
+   "screenChanged",
+   "colorChanged",
+   "maskChanged",
+   "surfaceFormatChanged",
+   "updatesEnabledChanged",
+   "polished"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/window/proxywindow.hpp"
+ },
+ "ProxyWindowAttached": {
+  "bases": [
+   "QsWindowAttached"
+  ],
+  "qml": null,
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/window/proxywindow.hpp"
+ },
+ "QsQuickWindowBase": {
+  "bases": [
+   "QQuickWindow"
+  ],
+  "qml": null,
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/window/proxywindow.hpp"
+ },
+ "ProxiedWindow": {
+  "bases": [
+   "QsQuickWindowBase"
+  ],
+  "qml": null,
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "exposed",
+   "devicePixelRatioChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/window/proxywindow.hpp"
+ },
+ "ProxyWindowContentItem": {
+  "bases": [
+   "QQuickItem"
+  ],
+  "qml": null,
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "polished"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/window/proxywindow.hpp"
+ },
+ "Anchors": {
+  "bases": [],
+  "qml": null,
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "left",
+   "right",
+   "top",
+   "bottom"
+  ],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/window/panelinterface.hpp"
+ },
+ "PanelWindowInterface": {
+  "bases": [
+   "WindowInterface"
+  ],
+  "qml": "PanelWindow",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "anchors",
+   "margins",
+   "exclusiveZone",
+   "exclusionMode",
+   "aboveWindows",
+   "focusable"
+  ],
+  "methods": [],
+  "signals": [
+   "anchorsChanged",
+   "marginsChanged",
+   "exclusiveZoneChanged",
+   "exclusionModeChanged",
+   "aboveWindowsChanged",
+   "focusableChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/window/panelinterface.hpp"
+ },
+ "ns:ExclusionMode": {
+  "bases": [],
+  "qml": "ExclusionMode",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {
+   "_": [
+    "Normal",
+    "Ignore",
+    "Auto"
+   ]
+  },
+  "attached": null,
+  "namespace": true,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/window/panelinterface.hpp"
+ },
+ "TestPopupWindow": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/window/test/popupwindow.hpp"
+ },
+ "TestWindowAttachment": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/window/test/windowattached.hpp"
+ },
+ "CrashHandler": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/crash/handler.hpp"
+ },
+ "CrashReporterGui": {
+  "bases": [
+   "QWidget"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/crash/interface.hpp"
+ },
+ "WifiNetwork": {
+  "bases": [
+   "Network"
+  ],
+  "qml": "WifiNetwork",
+  "module": "Quickshell.Networking",
+  "singleton": false,
+  "props": [
+   "signalStrength",
+   "security"
+  ],
+  "methods": [
+   "connectWithPsk"
+  ],
+  "signals": [
+   "requestConnectWithPsk",
+   "signalStrengthChanged",
+   "securityChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/wifi.hpp"
+ },
+ "WifiDevice": {
+  "bases": [
+   "NetworkDevice"
+  ],
+  "qml": "WifiDevice",
+  "module": "Quickshell.Networking",
+  "singleton": false,
+  "props": [
+   "scannerEnabled",
+   "mode"
+  ],
+  "methods": [],
+  "signals": [
+   "modeChanged",
+   "scannerEnabledChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/wifi.hpp"
+ },
+ "NetworkBackend": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": "Quickshell.Networking",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/qml.hpp"
+ },
+ "Networking": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": "Quickshell.Networking",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "requestSetWifiEnabled",
+   "requestSetConnectivityCheckEnabled",
+   "requestCheckConnectivity",
+   "wifiEnabledChanged",
+   "wifiHardwareEnabledChanged",
+   "canCheckConnectivityChanged",
+   "connectivityCheckEnabledChanged",
+   "connectivityChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/qml.hpp"
+ },
+ "NetworkingQml": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "Networking",
+  "module": "Quickshell.Networking",
+  "singleton": true,
+  "props": [
+   "devices",
+   "backend",
+   "wifiEnabled",
+   "wifiHardwareEnabled",
+   "canCheckConnectivity",
+   "connectivityCheckEnabled",
+   "connectivity"
+  ],
+  "methods": [
+   "checkConnectivity"
+  ],
+  "signals": [
+   "wifiEnabledChanged",
+   "wifiHardwareEnabledChanged",
+   "canCheckConnectivityChanged",
+   "connectivityCheckEnabledChanged",
+   "connectivityChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/qml.hpp"
+ },
+ "NetworkConnectivity": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "NetworkConnectivity",
+  "module": "Quickshell.Networking",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "Unknown",
+    "None",
+    "Portal",
+    "Limited",
+    "Full"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/enums.hpp"
+ },
+ "NetworkBackendType": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "NetworkBackendType",
+  "module": "Quickshell.Networking",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "None",
+    "NetworkManager"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/enums.hpp"
+ },
+ "ConnectionState": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "ConnectionState",
+  "module": "Quickshell.Networking",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "Unknown",
+    "Connecting",
+    "Connected",
+    "Disconnecting",
+    "Disconnected"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/enums.hpp"
+ },
+ "ConnectionFailReason": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "ConnectionFailReason",
+  "module": "Quickshell.Networking",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "Unknown",
+    "NoSecrets",
+    "WifiClientDisconnected",
+    "WifiClientFailed",
+    "WifiAuthTimeout",
+    "WifiNetworkLost"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/enums.hpp"
+ },
+ "DeviceType": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "DeviceType",
+  "module": "Quickshell.Networking",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "None",
+    "Wifi",
+    "Wired"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/enums.hpp"
+ },
+ "WifiSecurityType": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "WifiSecurityType",
+  "module": "Quickshell.Networking",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "Wpa3SuiteB192",
+    "Sae",
+    "Wpa2Eap",
+    "Wpa2Psk",
+    "WpaEap",
+    "WpaPsk",
+    "StaticWep",
+    "DynamicWep",
+    "Leap",
+    "Owe",
+    "Open",
+    "Unknown"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/enums.hpp"
+ },
+ "WifiDeviceMode": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "WifiDeviceMode",
+  "module": "Quickshell.Networking",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "AdHoc",
+    "Station",
+    "AccessPoint",
+    "Mesh",
+    "Unknown"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/enums.hpp"
+ },
+ "NetworkDevice": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "NetworkDevice",
+  "module": "Quickshell.Networking",
+  "singleton": false,
+  "props": [
+   "type",
+   "name",
+   "networks",
+   "address",
+   "connected",
+   "state",
+   "nmManaged",
+   "autoconnect"
+  ],
+  "methods": [
+   "disconnect"
+  ],
+  "signals": [
+   "requestDisconnect",
+   "requestSetAutoconnect",
+   "requestSetNmManaged",
+   "nameChanged",
+   "addressChanged",
+   "connectedChanged",
+   "stateChanged",
+   "nmManagedChanged",
+   "autoconnectChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/device.hpp"
+ },
+ "Network": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "Network",
+  "module": "Quickshell.Networking",
+  "singleton": false,
+  "props": [
+   "name",
+   "device",
+   "nmSettings",
+   "connected",
+   "known",
+   "state",
+   "stateChanging"
+  ],
+  "methods": [
+   "connect",
+   "connectWithSettings",
+   "disconnect",
+   "forget"
+  ],
+  "signals": [
+   "connectionFailed",
+   "nameChanged",
+   "connectedChanged",
+   "knownChanged",
+   "stateChanged",
+   "stateChangingChanged",
+   "nmSettingsChanged",
+   "requestConnect",
+   "requestConnectWithSettings",
+   "requestDisconnect",
+   "requestForget"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/network.hpp"
+ },
+ "WiredDevice": {
+  "bases": [
+   "NetworkDevice"
+  ],
+  "qml": "WiredDevice",
+  "module": "Quickshell.Networking",
+  "singleton": false,
+  "props": [
+   "network",
+   "linkSpeed",
+   "hasLink"
+  ],
+  "methods": [],
+  "signals": [
+   "networkChanged",
+   "linkSpeedChanged",
+   "hasLinkChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/wired.hpp"
+ },
+ "NMConnectivityState": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "Unknown",
+    "None",
+    "Portal",
+    "Limited",
+    "Full"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/nm/enums.hpp"
+ },
+ "NMDeviceType": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "Unknown",
+    "Ethernet",
+    "Wifi",
+    "Unused1",
+    "Unused2",
+    "Bluetooth",
+    "OlpcMesh",
+    "Wimax",
+    "Modem",
+    "InfiniBand",
+    "Bond",
+    "Vlan",
+    "Adsl",
+    "Bridge",
+    "Generic",
+    "Team",
+    "Tun",
+    "IpTunnel",
+    "MacVlan",
+    "VxLan",
+    "Veth",
+    "MacSec",
+    "Dummy",
+    "Ppp",
+    "OvsInterface",
+    "OvsPort",
+    "OvsBridge",
+    "Wpan",
+    "Lowpan",
+    "Wireguard",
+    "WifiP2P",
+    "Vrf",
+    "Loopback",
+    "Hsr",
+    "IpVlan"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/nm/enums.hpp"
+ },
+ "NMDeviceState": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "NMDeviceState",
+  "module": null,
+  "singleton": true,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "Unknown",
+    "Unmanaged",
+    "Unavailable",
+    "Disconnected",
+    "Prepare",
+    "Config",
+    "NeedAuth",
+    "IPConfig",
+    "IPCheck",
+    "Secondaries",
+    "Activated",
+    "Deactivating",
+    "Failed"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/nm/enums.hpp"
+ },
+ "NMDeviceStateReason": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "NMDeviceStateReason",
+  "module": null,
+  "singleton": true,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "None",
+    "Unknown",
+    "NowManaged",
+    "NowUnmanaged",
+    "ConfigFailed",
+    "IpConfigUnavailable",
+    "IpConfigExpired",
+    "NoSecrets",
+    "SupplicantDisconnect",
+    "SupplicantConfigFailed",
+    "SupplicantFailed",
+    "SupplicantTimeout",
+    "PppStartFailed",
+    "PppDisconnect",
+    "PppFailed",
+    "DhcpStartFailed",
+    "DhcpError",
+    "DhcpFailed",
+    "SharedStartFailed",
+    "SharedFailed",
+    "AutoIpStartFailed",
+    "AutoIpError",
+    "AutoIpFailed",
+    "ModemBusy",
+    "ModemNoDialTone",
+    "ModemNoCarrier",
+    "ModemDialTimeout",
+    "ModemDialFailed",
+    "ModemInitFailed",
+    "GsmApnFailed",
+    "GsmRegistrationNotSearching",
+    "GsmRegistrationDenied",
+    "GsmRegistrationTimeout",
+    "GsmRegistrationFailed",
+    "GsmPinCheckFailed",
+    "FirmwareMissing",
+    "Removed",
+    "Sleeping",
+    "ConnectionRemoved",
+    "UserRequested",
+    "Carrier",
+    "ConnectionAssumed",
+    "SupplicantAvailable",
+    "ModemNotFound",
+    "BtFailed",
+    "GsmSimNotInserted",
+    "GsmSimPinRequired",
+    "GsmSimPukRequired",
+    "GsmSimWrong",
+    "InfinibandMode",
+    "DependencyFailed",
+    "Br2684Failed",
+    "ModemManagerUnavailable",
+    "SsidNotFound",
+    "SecondaryConnectionFailed",
+    "DcbFcoeFailed",
+    "TeamdControlFailed",
+    "ModemFailed",
+    "ModemAvailable",
+    "SimPinIncorrect",
+    "NewActivation",
+    "ParentChanged",
+    "ParentManagedChanged",
+    "OvsdbFailed",
+    "IpAddressDuplicate",
+    "IpMethodUnsupported",
+    "SriovConfigurationFailed",
+    "PeerNotFound",
+    "DeviceHandlerFailed",
+    "UnmanagedByDefault",
+    "UnmanagedExternalDown",
+    "UnmanagedLinkNotInit",
+    "UnmanagedQuitting",
+    "UnmanagedManagerDisabled",
+    "UnmanagedUserConf",
+    "UnmanagedUserExplicit",
+    "UnmanagedUserSettings",
+    "UnmanagedUserUdev",
+    "NetworkingOff"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/nm/enums.hpp"
+ },
+ "NMDeviceInterfaceFlags": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "None",
+    "Up",
+    "LowerUp",
+    "Promisc",
+    "Carrier",
+    "LldpClientEnabled"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/nm/enums.hpp"
+ },
+ "NMWirelessCapabilities": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "None",
+    "CipherWep40",
+    "CipherWep104",
+    "CipherTkip",
+    "CipherCcmp",
+    "Wpa",
+    "Rsn",
+    "Ap",
+    "Adhoc",
+    "FreqValid",
+    "Freq2Ghz",
+    "Freq5Ghz",
+    "Freq6Ghz",
+    "Mesh",
+    "IbssRsn"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/nm/enums.hpp"
+ },
+ "NM80211Mode": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "Unknown",
+    "Adhoc",
+    "Infra",
+    "Ap",
+    "Mesh"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/nm/enums.hpp"
+ },
+ "NM80211ApFlags": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "None",
+    "Privacy",
+    "Wps",
+    "WpsPbc",
+    "WpsPin"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/nm/enums.hpp"
+ },
+ "NM80211ApSecurityFlags": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "None",
+    "PairWep40",
+    "PairWep104",
+    "PairTkip",
+    "PairCcmp",
+    "GroupWep40",
+    "GroupWep104",
+    "GroupTkip",
+    "GroupCcmp",
+    "KeyMgmtPsk",
+    "KeyMgmt8021x",
+    "KeyMgmtSae",
+    "KeyMgmtOwe",
+    "KeyMgmtOweTm",
+    "KeyMgmtEapSuiteB192"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/nm/enums.hpp"
+ },
+ "NMConnectionState": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "Unknown",
+    "Activating",
+    "Activated",
+    "Deactivating",
+    "Deactivated"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/nm/enums.hpp"
+ },
+ "NMConnectionStateReason": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "NMConnectionStateReason",
+  "module": null,
+  "singleton": true,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "Unknown",
+    "None",
+    "UserDisconnected",
+    "DeviceDisconnected",
+    "ServiceStopped",
+    "IpConfigInvalid",
+    "ConnectTimeout",
+    "ServiceStartTimeout",
+    "ServiceStartFailed",
+    "NoSecrets",
+    "LoginFailed",
+    "ConnectionRemoved",
+    "DependencyFailed",
+    "DeviceRealizeFailed",
+    "DeviceRemoved"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/nm/enums.hpp"
+ },
+ "NMAccessPoint": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "loaded",
+   "ssidChanged",
+   "signalStrengthChanged",
+   "flagsChanged",
+   "wpaFlagsChanged",
+   "rsnFlagsChanged",
+   "modeChanged",
+   "securityChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/nm/accesspoint.hpp"
+ },
+ "NMDevice": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [
+   "disconnect",
+   "setAutoconnect",
+   "setManaged"
+  ],
+  "signals": [
+   "loaded",
+   "activateConnection",
+   "addAndActivateConnection",
+   "networkAdded",
+   "networkRemoved",
+   "settingsLoaded",
+   "settingsRemoved",
+   "availableSettingsPathsChanged",
+   "activeConnectionPathChanged",
+   "activeConnectionLoaded",
+   "interfaceChanged",
+   "hwAddressChanged",
+   "managedChanged",
+   "stateChanged",
+   "stateReasonChanged",
+   "lastFailReasonChanged",
+   "autoconnectChanged",
+   "interfaceFlagsChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/nm/device.hpp"
+ },
+ "NMActiveConnection": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "loaded",
+   "connectionChanged",
+   "stateChanged",
+   "stateReasonChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/nm/active_connection.hpp"
+ },
+ "NMWirelessDevice": {
+  "bases": [
+   "NMDevice"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "accessPointLoaded",
+   "accessPointRemoved",
+   "lastScanChanged",
+   "scanningChanged",
+   "capabilitiesChanged",
+   "activeAccessPointChanged",
+   "modeChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/nm/wireless.hpp"
+ },
+ "NMNetwork": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "requestDisconnect",
+   "requestActivateConnection",
+   "requestAddAndActivateConnection",
+   "settingsAdded",
+   "settingsRemoved",
+   "stateChanged",
+   "knownChanged",
+   "reasonChanged",
+   "deviceFailReasonChanged",
+   "referenceSettingsChanged",
+   "visibilityChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/nm/network.hpp"
+ },
+ "NMGenericNetwork": {
+  "bases": [
+   "NMNetwork"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/nm/network.hpp"
+ },
+ "NMWirelessNetwork": {
+  "bases": [
+   "NMNetwork"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "disappeared",
+   "signalStrengthChanged",
+   "securityChanged",
+   "activeApPathChanged",
+   "referenceApChanged",
+   "capabilitiesChanged",
+   "apRemoved"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/nm/network.hpp"
+ },
+ "NetworkManager": {
+  "bases": [
+   "NetworkBackend"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [
+   "setWifiEnabled",
+   "setConnectivityCheckEnabled",
+   "checkConnectivity"
+  ],
+  "signals": [
+   "deviceAdded",
+   "deviceRemoved",
+   "wifiEnabledChanged",
+   "wifiHardwareEnabledChanged",
+   "connectivityStateChanged",
+   "connectivityCheckAvailableChanged",
+   "connectivityCheckEnabledChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/nm/backend.hpp"
+ },
+ "NMWiredDevice": {
+  "bases": [
+   "NMDevice"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "speedChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/nm/wired.hpp"
+ },
+ "NMSettings": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "NMSettings",
+  "module": "Quickshell.Networking",
+  "singleton": false,
+  "props": [
+   "id",
+   "uuid"
+  ],
+  "methods": [
+   "clearSecrets",
+   "forget",
+   "write",
+   "read"
+  ],
+  "signals": [
+   "loaded",
+   "settingsChanged",
+   "idChanged",
+   "uuidChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/network/nm/settings.hpp"
+ },
+ "Windowset": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "Windowset",
+  "module": "Quickshell.WindowManager",
+  "singleton": false,
+  "props": [
+   "id",
+   "name",
+   "coordinates",
+   "active",
+   "projection",
+   "shouldDisplay",
+   "urgent",
+   "canActivate",
+   "canDeactivate",
+   "canRemove",
+   "canSetProjection"
+  ],
+  "methods": [
+   "activate",
+   "deactivate",
+   "remove",
+   "setProjection"
+  ],
+  "signals": [
+   "idChanged",
+   "nameChanged",
+   "coordinatesChanged",
+   "activeChanged",
+   "projectionChanged",
+   "shouldDisplayChanged",
+   "urgentChanged",
+   "canActivateChanged",
+   "canDeactivateChanged",
+   "canRemoveChanged",
+   "canSetProjectionChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/windowmanager/windowset.hpp"
+ },
+ "WindowsetProjection": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "WindowsetProjection",
+  "module": "Quickshell.WindowManager",
+  "singleton": false,
+  "props": [
+   "screens",
+   "windowsets"
+  ],
+  "methods": [],
+  "signals": [
+   "screensChanged",
+   "windowsetsChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/windowmanager/windowset.hpp"
+ },
+ "WindowManager": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": "Quickshell.WindowManager",
+  "singleton": false,
+  "props": [],
+  "methods": [
+   "screenProjection"
+  ],
+  "signals": [
+   "windowsetsChanged",
+   "windowsetProjectionsChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/windowmanager/windowmanager.hpp"
+ },
+ "WindowManagerQml": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "WindowManager",
+  "module": "Quickshell.WindowManager",
+  "singleton": true,
+  "props": [
+   "windowsets",
+   "windowsetProjections"
+  ],
+  "methods": [
+   "screenProjection"
+  ],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/windowmanager/windowmanager.hpp"
+ },
+ "ScreenProjection": {
+  "bases": [
+   "WindowsetProjection"
+  ],
+  "qml": "ScreenProjection",
+  "module": "Quickshell.WindowManager",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/windowmanager/screenprojection.hpp"
+ },
+ "DBusObjectManager": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "interfacesAdded",
+   "interfacesRemoved"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/dbus/objectmanager.hpp"
+ },
+ "DBusResult": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/dbus/properties.hpp"
+ },
+ "DBusPropertyCore": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/dbus/properties.hpp"
+ },
+ "DBusBindableProperty": {
+  "bases": [
+   "DBusPropertyCore"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/dbus/properties.hpp"
+ },
+ "DBusPropertyGroup": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "getAllFinished",
+   "getAllFailed"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/dbus/properties.hpp"
+ },
+ "DBusMenuPngImage": {
+  "bases": [
+   "QsIndexedImageHandle"
+  ],
+  "qml": null,
+  "module": "Quickshell.DBusMenu",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/dbus/dbusmenu/dbusmenu.hpp"
+ },
+ "DBusMenuItem": {
+  "bases": [
+   "QsMenuEntry"
+  ],
+  "qml": "DBusMenuItem",
+  "module": "Quickshell.DBusMenu",
+  "singleton": false,
+  "props": [
+   "menuHandle"
+  ],
+  "methods": [
+   "updateLayout"
+  ],
+  "signals": [
+   "layoutUpdated"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/dbus/dbusmenu/dbusmenu.hpp"
+ },
+ "DBusMenu": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "DBusMenuHandle",
+  "module": "Quickshell.DBusMenu",
+  "singleton": false,
+  "props": [
+   "menu"
+  ],
+  "methods": [],
+  "signals": [
+   "iconThemePathChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/dbus/dbusmenu/dbusmenu.hpp"
+ },
+ "DBusMenuHandle": {
+  "bases": [
+   "QsMenuHandle"
+  ],
+  "qml": null,
+  "module": "Quickshell.DBusMenu",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/dbus/dbusmenu/dbusmenu.hpp"
+ },
+ "MessageStream": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/ipc/ipc.hpp"
+ },
+ "IpcServer": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/ipc/ipc.hpp"
+ },
+ "IpcServerConnection": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/ipc/ipc.hpp"
+ },
+ "IpcClient": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "connected",
+   "disconnected"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/ipc/ipc.hpp"
+ },
+ "FileViewError": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "FileViewError",
+  "module": "Quickshell.Io",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "Success",
+    "Unknown",
+    "FileNotFound",
+    "PermissionDenied",
+    "NotAFile"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/fileview.hpp"
+ },
+ "FileViewOperation": {
+  "bases": [
+   "QObject",
+   "QRunnable"
+  ],
+  "qml": null,
+  "module": "Quickshell.Io",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "done"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/fileview.hpp"
+ },
+ "FileViewReader": {
+  "bases": [
+   "FileViewOperation"
+  ],
+  "qml": null,
+  "module": "Quickshell.Io",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/fileview.hpp"
+ },
+ "FileViewWriter": {
+  "bases": [
+   "FileViewOperation"
+  ],
+  "qml": null,
+  "module": "Quickshell.Io",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/fileview.hpp"
+ },
+ "FileView": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "FileViewInternal",
+  "module": "Quickshell.Io",
+  "singleton": false,
+  "props": [
+   "blockWrites",
+   "atomicWrites",
+   "watchChanges",
+   "adapter",
+   "__path",
+   "__text",
+   "__data",
+   "__preload",
+   "loaded",
+   "__blockLoading",
+   "__blockAllReads",
+   "__printErrors",
+   "path",
+   "preload",
+   "blockLoading",
+   "blockAllReads",
+   "printErrors"
+  ],
+  "methods": [
+   "waitForJob",
+   "reload",
+   "writeAdapter",
+   "setData",
+   "setText"
+  ],
+  "signals": [
+   "loaded",
+   "loadFailed",
+   "saved",
+   "saveFailed",
+   "fileChanged",
+   "adapterUpdated",
+   "pathChanged",
+   "internalTextChanged",
+   "internalDataChanged",
+   "textChanged",
+   "dataChanged",
+   "preloadChanged",
+   "loadedOrAsyncChanged",
+   "blockLoadingChanged",
+   "blockAllReadsChanged",
+   "blockWritesChanged",
+   "atomicWritesChanged",
+   "printErrorsChanged",
+   "watchChangesChanged",
+   "adapterChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/fileview.hpp"
+ },
+ "FileViewAdapter": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "FileViewAdapter",
+  "module": "Quickshell.Io",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "adapterUpdated"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/fileview.hpp"
+ },
+ "JsonObject": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "JsonObject",
+  "module": "Quickshell.Io",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/jsonadapter.hpp"
+ },
+ "JsonAdapter": {
+  "bases": [
+   "FileViewAdapter",
+   "QQmlParserStatus"
+  ],
+  "qml": "JsonAdapter",
+  "module": "Quickshell.Io",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/jsonadapter.hpp"
+ },
+ "Process": {
+  "bases": [
+   "PostReloadHook"
+  ],
+  "qml": "Process",
+  "module": "Quickshell.Io",
+  "singleton": false,
+  "props": [
+   "running",
+   "processId",
+   "command",
+   "workingDirectory",
+   "environment",
+   "clearEnvironment",
+   "stdout",
+   "stderr",
+   "stdinEnabled"
+  ],
+  "methods": [
+   "exec",
+   "exec",
+   "signal",
+   "write",
+   "startDetached"
+  ],
+  "signals": [
+   "started",
+   "exited",
+   "runningChanged",
+   "processIdChanged",
+   "commandChanged",
+   "workingDirectoryChanged",
+   "environmentChanged",
+   "environmentClearChanged",
+   "stdoutParserChanged",
+   "stderrParserChanged",
+   "stdinEnabledChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/process.hpp"
+ },
+ "ProcessContext": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [
+   "command",
+   "environment",
+   "clearEnvironment",
+   "workingDirectory",
+   "unbindStdout"
+  ],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/processcore.hpp"
+ },
+ "DataStream": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "DataStream",
+  "module": "Quickshell.Io",
+  "singleton": false,
+  "props": [
+   "parser"
+  ],
+  "methods": [
+   "onBytesAvailable"
+  ],
+  "signals": [
+   "readerChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/datastream.hpp"
+ },
+ "DataStreamParser": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "DataStreamParser",
+  "module": "Quickshell.Io",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "read"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/datastream.hpp"
+ },
+ "SplitParser": {
+  "bases": [
+   "DataStreamParser"
+  ],
+  "qml": "SplitParser",
+  "module": "Quickshell.Io",
+  "singleton": false,
+  "props": [
+   "splitMarker"
+  ],
+  "methods": [],
+  "signals": [
+   "splitMarkerChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/datastream.hpp"
+ },
+ "StdioCollector": {
+  "bases": [
+   "DataStreamParser"
+  ],
+  "qml": "StdioCollector",
+  "module": "Quickshell.Io",
+  "singleton": false,
+  "props": [
+   "text",
+   "data",
+   "waitForEnd"
+  ],
+  "methods": [],
+  "signals": [
+   "waitForEndChanged",
+   "dataChanged",
+   "streamFinished"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/datastream.hpp"
+ },
+ "Socket": {
+  "bases": [
+   "DataStream"
+  ],
+  "qml": "Socket",
+  "module": "Quickshell.Io",
+  "singleton": false,
+  "props": [
+   "connected",
+   "path"
+  ],
+  "methods": [
+   "write",
+   "flush"
+  ],
+  "signals": [
+   "error",
+   "connectionStateChanged",
+   "pathChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/socket.hpp"
+ },
+ "SocketServer": {
+  "bases": [
+   "Reloadable"
+  ],
+  "qml": "SocketServer",
+  "module": "Quickshell.Io",
+  "singleton": false,
+  "props": [
+   "active",
+   "path",
+   "handler"
+  ],
+  "methods": [],
+  "signals": [
+   "activeStatusChanged",
+   "pathChanged",
+   "handlerChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/socket.hpp"
+ },
+ "IpcFunction": {
+  "bases": [],
+  "qml": null,
+  "module": "Quickshell.Io",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/ipchandler.hpp"
+ },
+ "IpcCallStorage": {
+  "bases": [],
+  "qml": null,
+  "module": "Quickshell.Io",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/ipchandler.hpp"
+ },
+ "IpcProperty": {
+  "bases": [],
+  "qml": null,
+  "module": "Quickshell.Io",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/ipchandler.hpp"
+ },
+ "IpcSignalListener": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": "Quickshell.Io",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "triggered"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/ipchandler.hpp"
+ },
+ "IpcSignal": {
+  "bases": [],
+  "qml": null,
+  "module": "Quickshell.Io",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/ipchandler.hpp"
+ },
+ "IpcHandler": {
+  "bases": [
+   "PostReloadHook"
+  ],
+  "qml": "IpcHandler",
+  "module": "Quickshell.Io",
+  "singleton": false,
+  "props": [
+   "enabled",
+   "target"
+  ],
+  "methods": [
+   "onSignalTriggered"
+  ],
+  "signals": [
+   "enabledChanged",
+   "targetChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/ipchandler.hpp"
+ },
+ "IpcHandlerRegistry": {
+  "bases": [
+   "QObject",
+   "EngineGenerationExt"
+  ],
+  "qml": null,
+  "module": "Quickshell.Io",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/ipchandler.hpp"
+ },
+ "IpcSignalRemoteListener": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": "Quickshell.Io",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "triggered"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/ipchandler.hpp"
+ },
+ "IpcValueSlot": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/ipc.hpp"
+ },
+ "RemoteSignalListener": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/ipccomm.hpp"
+ },
+ "TestProcess": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/test/process.hpp"
+ },
+ "TestSplitParser": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/io/test/datastream.hpp"
+ },
+ "AwfulMap": {
+  "bases": [],
+  "qml": null,
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/variants.hpp"
+ },
+ "Variants": {
+  "bases": [
+   "Reloadable"
+  ],
+  "qml": "Variants",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "delegate",
+   "model",
+   "instances",
+   "model"
+  ],
+  "methods": [],
+  "signals": [
+   "modelChanged",
+   "instancesChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/variants.hpp"
+ },
+ "EasingCurve": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "EasingCurve",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "curve"
+  ],
+  "methods": [],
+  "signals": [
+   "curveChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/easingcurve.hpp"
+ },
+ "ColorQuantizerOperation": {
+  "bases": [
+   "QObject",
+   "QRunnable"
+  ],
+  "qml": null,
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "done"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/colorquantizer.hpp"
+ },
+ "ColorQuantizer": {
+  "bases": [
+   "QObject",
+   "QQmlParserStatus"
+  ],
+  "qml": "ColorQuantizer",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "colors",
+   "source",
+   "depth",
+   "imageRect",
+   "rescaleSize"
+  ],
+  "methods": [
+   "operationFinished"
+  ],
+  "signals": [
+   "colorsChanged",
+   "sourceChanged",
+   "depthChanged",
+   "imageRectChanged",
+   "rescaleSizeChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/colorquantizer.hpp"
+ },
+ "QsPaths": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {
+   "DirState": [
+    "Unknown",
+    "Ready",
+    "Failed"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/paths.hpp"
+ },
+ "DirState": {
+  "bases": [
+   "quint8"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/paths.hpp"
+ },
+ "ElapsedTimer": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "ElapsedTimer",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [
+   "elapsed",
+   "restart",
+   "elapsedMs",
+   "restartMs",
+   "elapsedNs",
+   "restartNs"
+  ],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/elapsedtimer.hpp"
+ },
+ "DesktopEntryMonitor": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "desktopEntriesChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/desktopentrymonitor.hpp"
+ },
+ "Singleton": {
+  "bases": [
+   "ReloadPropagator"
+  ],
+  "qml": "Singleton",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/singleton.hpp"
+ },
+ "SingletonRegistry": {
+  "bases": [],
+  "qml": null,
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/singleton.hpp"
+ },
+ "QmlToolingSupport": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/toolsupport.hpp"
+ },
+ "StackList": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/stacklist.hpp"
+ },
+ "QuickshellSettings": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "QuickshellSettings",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "workingDirectory",
+   "watchFiles"
+  ],
+  "methods": [],
+  "signals": [
+   "lastWindowClosed",
+   "workingDirectoryChanged",
+   "watchFilesChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/qmlglobal.hpp"
+ },
+ "QuickshellTracked": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "screensChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/qmlglobal.hpp"
+ },
+ "QuickshellGlobal": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "Quickshell",
+  "module": "Quickshell",
+  "singleton": true,
+  "props": [
+   "processId",
+   "instanceId",
+   "shellId",
+   "appId",
+   "launchTime",
+   "screens",
+   "shellDir",
+   "configDir",
+   "shellRoot",
+   "workingDirectory",
+   "watchFiles",
+   "clipboardText",
+   "dataDir",
+   "stateDir",
+   "cacheDir"
+  ],
+  "methods": [
+   "reload",
+   "env",
+   "execDetached",
+   "execDetached",
+   "iconPath",
+   "iconPath",
+   "iconPath",
+   "hasThemeIcon",
+   "inhibitReloadPopup",
+   "hasVersion",
+   "hasVersion",
+   "hasQtVersion"
+  ],
+  "signals": [
+   "lastWindowClosed",
+   "reloadCompleted",
+   "reloadFailed",
+   "screensChanged",
+   "workingDirectoryChanged",
+   "watchFilesChanged",
+   "clipboardTextChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/qmlglobal.hpp"
+ },
+ "ScriptModel": {
+  "bases": [
+   "QAbstractListModel"
+  ],
+  "qml": "ScriptModel",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "values",
+   "objectProp",
+   "comparisonMode"
+  ],
+  "methods": [],
+  "signals": [
+   "valuesChanged",
+   "objectPropChanged",
+   "comparisonModeChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/scriptmodel.hpp"
+ },
+ "ns:ObjectComparison": {
+  "bases": [],
+  "qml": "ObjectComparison",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {
+   "_": [
+    "Identity",
+    "Structure"
+   ]
+  },
+  "attached": null,
+  "namespace": true,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/scriptmodel.hpp"
+ },
+ "RootWrapper": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/rootwrapper.hpp"
+ },
+ "UntypedObjectModel": {
+  "bases": [
+   "QAbstractListModel"
+  ],
+  "qml": "ObjectModel",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "values"
+  ],
+  "methods": [
+   "indexOf"
+  ],
+  "signals": [
+   "valuesChanged",
+   "objectInsertedPre",
+   "objectInsertedPost",
+   "objectRemovedPre",
+   "objectRemovedPost"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/model.hpp"
+ },
+ "ObjectModel": {
+  "bases": [
+   "UntypedObjectModel"
+  ],
+  "qml": null,
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/model.hpp"
+ },
+ "IconImageProvider": {
+  "bases": [
+   "QQuickImageProvider"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/iconimageprovider.hpp"
+ },
+ "PlatformMenuEntry": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [
+   "relayout"
+  ],
+  "signals": [
+   "closed",
+   "relayoutParent"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/platformmenu.hpp"
+ },
+ "QsUrlInterceptor": {
+  "bases": [
+   "QQmlAbstractUrlInterceptor"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/qsintercept.hpp"
+ },
+ "QsInterceptDataReply": {
+  "bases": [
+   "QNetworkReply"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/qsintercept.hpp"
+ },
+ "QsInterceptNetworkAccessManager": {
+  "bases": [
+   "QNetworkAccessManager"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/qsintercept.hpp"
+ },
+ "QsInterceptNetworkAccessManagerFactory": {
+  "bases": [
+   "QQmlNetworkAccessManagerFactory"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/qsintercept.hpp"
+ },
+ "BoundComponent": {
+  "bases": [
+   "QQuickItem"
+  ],
+  "qml": "BoundComponent",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "item",
+   "sourceComponent",
+   "source",
+   "bindValues",
+   "implicitWidth",
+   "implicitHeight"
+  ],
+  "methods": [],
+  "signals": [
+   "loaded",
+   "sourceComponentChanged",
+   "sourceChanged",
+   "bindValuesChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/boundcomponent.hpp"
+ },
+ "BoundComponentPropertyProxy": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [
+   "onNotified"
+  ],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/boundcomponent.hpp"
+ },
+ "QsMenuButtonType": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "QsMenuButtonType",
+  "module": "Quickshell",
+  "singleton": true,
+  "props": [],
+  "methods": [
+   "toString"
+  ],
+  "signals": [],
+  "enums": {
+   "Enum": [
+    "None",
+    "CheckBox",
+    "RadioButton"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/qsmenu.hpp"
+ },
+ "QsMenuHandle": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "QsMenuHandle",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "menuChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/qsmenu.hpp"
+ },
+ "QsMenuEntry": {
+  "bases": [
+   "QsMenuHandle"
+  ],
+  "qml": "QsMenuEntry",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "isSeparator",
+   "enabled",
+   "text",
+   "icon",
+   "buttonType",
+   "checkState",
+   "hasChildren"
+  ],
+  "methods": [
+   "display"
+  ],
+  "signals": [
+   "triggered",
+   "opened",
+   "closed",
+   "isSeparatorChanged",
+   "enabledChanged",
+   "textChanged",
+   "iconChanged",
+   "buttonTypeChanged",
+   "checkStateChanged",
+   "hasChildrenChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/qsmenu.hpp"
+ },
+ "QsMenuOpener": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "QsMenuOpener",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "menu",
+   "children"
+  ],
+  "methods": [],
+  "signals": [
+   "menuChanged",
+   "childrenChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/qsmenu.hpp"
+ },
+ "StreamReader": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/streamreader.hpp"
+ },
+ "QLoggingRule": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {
+   "PatternFlag": [
+    "FullText",
+    "LeftFilter",
+    "RightFilter",
+    "MidFilter"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/logging_qtprivate.hpp"
+ },
+ "RetainableHook": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "Retainable",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "retained"
+  ],
+  "methods": [
+   "lock",
+   "unlock",
+   "forceUnlock"
+  ],
+  "signals": [
+   "dropped",
+   "aboutToDestroy",
+   "retainedChanged"
+  ],
+  "enums": {},
+  "attached": "RetainableHook",
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/retainable.hpp"
+ },
+ "Retainable": {
+  "bases": [],
+  "qml": null,
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/retainable.hpp"
+ },
+ "RetainableLock": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "RetainableLock",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "object",
+   "locked",
+   "retained"
+  ],
+  "methods": [],
+  "signals": [
+   "dropped",
+   "aboutToDestroy",
+   "retainedChanged",
+   "objectChanged",
+   "lockedChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/retainable.hpp"
+ },
+ "TransformWatcher": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "TransformWatcher",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "a",
+   "b",
+   "commonParent",
+   "transform"
+  ],
+  "methods": [],
+  "signals": [
+   "transformChanged",
+   "aChanged",
+   "bChanged",
+   "commonParentChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/transformwatcher.hpp"
+ },
+ "PlatformMenuQMenu": {
+  "bases": [
+   "QMenu"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/platformmenu_p.hpp"
+ },
+ "Box": {
+  "bases": [],
+  "qml": null,
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "x",
+   "y",
+   "w",
+   "h",
+   "width",
+   "height"
+  ],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/types.hpp"
+ },
+ "Margins": {
+  "bases": [],
+  "qml": null,
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "left",
+   "right",
+   "top",
+   "bottom"
+  ],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/types.hpp"
+ },
+ "ns:Edges": {
+  "bases": [],
+  "qml": "Edges",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {
+   "_": [
+    "None",
+    "Top",
+    "Left",
+    "Right",
+    "Bottom"
+   ]
+  },
+  "attached": null,
+  "namespace": true,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/types.hpp"
+ },
+ "Reloadable": {
+  "bases": [
+   "QObject",
+   "QQmlParserStatus"
+  ],
+  "qml": "Reloadable",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "reloadableId"
+  ],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/reload.hpp"
+ },
+ "ReloadPropagator": {
+  "bases": [
+   "Reloadable"
+  ],
+  "qml": "Scope",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "children"
+  ],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/reload.hpp"
+ },
+ "PostReloadHook": {
+  "bases": [
+   "QObject",
+   "QQmlParserStatus"
+  ],
+  "qml": null,
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [
+   "postReload"
+  ],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/reload.hpp"
+ },
+ "PendingRegion": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "Region",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "shape",
+   "intersection",
+   "item",
+   "x",
+   "y",
+   "width",
+   "height",
+   "radius",
+   "topLeftRadius",
+   "topRightRadius",
+   "bottomLeftRadius",
+   "bottomRightRadius",
+   "regions"
+  ],
+  "methods": [],
+  "signals": [
+   "shapeChanged",
+   "intersectionChanged",
+   "itemChanged",
+   "xChanged",
+   "yChanged",
+   "widthChanged",
+   "heightChanged",
+   "radiusChanged",
+   "topLeftRadiusChanged",
+   "topRightRadiusChanged",
+   "bottomLeftRadiusChanged",
+   "bottomRightRadiusChanged",
+   "childrenChanged",
+   "changed"
+  ],
+  "enums": {
+   "CornerOverride": [
+    "TopLeft",
+    "TopRight",
+    "BottomLeft",
+    "BottomRight"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/region.hpp"
+ },
+ "ns:RegionShape": {
+  "bases": [],
+  "qml": "RegionShape",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {
+   "_": [
+    "Rect",
+    "Ellipse"
+   ]
+  },
+  "attached": null,
+  "namespace": true,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/region.hpp"
+ },
+ "ns:Intersection": {
+  "bases": [],
+  "qml": "Intersection",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {
+   "_": [
+    "Combine",
+    "Subtract",
+    "Intersect",
+    "Xor"
+   ]
+  },
+  "attached": null,
+  "namespace": true,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/region.hpp"
+ },
+ "PreprocEnv": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [
+   "hasVersion",
+   "hasQtVersion",
+   "env",
+   "isEnvSet"
+  ],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/scanenv.hpp"
+ },
+ "EngineContext": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/enginecontext.hpp"
+ },
+ "SystemClock": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "SystemClock",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "enabled",
+   "precision",
+   "date",
+   "hours",
+   "minutes",
+   "seconds"
+  ],
+  "methods": [],
+  "signals": [
+   "enabledChanged",
+   "precisionChanged",
+   "dateChanged"
+  ],
+  "enums": {
+   "Enum": [
+    "Hours",
+    "Minutes",
+    "Seconds"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/clock.hpp"
+ },
+ "QsQmlIncubator": {
+  "bases": [
+   "QObject",
+   "QQmlIncubator"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "completed",
+   "failed"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/incubator.hpp"
+ },
+ "QsIncubationController": {
+  "bases": [
+   "QObject",
+   "QQmlIncubationController"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [
+   "incubate",
+   "animationStopped",
+   "updateIncubationTime"
+  ],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/incubator.hpp"
+ },
+ "WriteBuffer": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/logging_p.hpp"
+ },
+ "DeviceReader": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/logging_p.hpp"
+ },
+ "EncodedLogWriter": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/logging_p.hpp"
+ },
+ "EncodedLogReader": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/logging_p.hpp"
+ },
+ "ThreadLogging": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [
+   "initFs"
+  ],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/logging_p.hpp"
+ },
+ "LogReader": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/logging_p.hpp"
+ },
+ "LogFollower": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/logging_p.hpp"
+ },
+ "FcntlWaitThread": {
+  "bases": [
+   "QThread"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/logging_p.hpp"
+ },
+ "QmlScanner": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/scan.hpp"
+ },
+ "DesktopEntry": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "DesktopEntry",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "id",
+   "name",
+   "genericName",
+   "startupClass",
+   "noDisplay",
+   "comment",
+   "icon",
+   "execString",
+   "command",
+   "workingDirectory",
+   "runInTerminal",
+   "categories",
+   "keywords",
+   "actions"
+  ],
+  "methods": [
+   "execute"
+  ],
+  "signals": [
+   "nameChanged",
+   "genericNameChanged",
+   "startupClassChanged",
+   "noDisplayChanged",
+   "commentChanged",
+   "iconChanged",
+   "execStringChanged",
+   "commandChanged",
+   "workingDirectoryChanged",
+   "runInTerminalChanged",
+   "categoriesChanged",
+   "keywordsChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/desktopentry.hpp"
+ },
+ "DesktopAction": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "DesktopAction",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "id",
+   "name",
+   "icon",
+   "execString",
+   "command"
+  ],
+  "methods": [
+   "execute"
+  ],
+  "signals": [
+   "nameChanged",
+   "iconChanged",
+   "execStringChanged",
+   "commandChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/desktopentry.hpp"
+ },
+ "DesktopEntryScanner": {
+  "bases": [
+   "QRunnable"
+  ],
+  "qml": null,
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/desktopentry.hpp"
+ },
+ "DesktopEntryManager": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "applicationsChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/desktopentry.hpp"
+ },
+ "DesktopEntries": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "DesktopEntries",
+  "module": "Quickshell",
+  "singleton": true,
+  "props": [
+   "applications"
+  ],
+  "methods": [],
+  "signals": [
+   "applicationsChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/desktopentry.hpp"
+ },
+ "QsImageProvider": {
+  "bases": [
+   "QQuickImageProvider"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/imageprovider.hpp"
+ },
+ "QsPixmapProvider": {
+  "bases": [
+   "QQuickImageProvider"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/imageprovider.hpp"
+ },
+ "QsImageHandle": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/imageprovider.hpp"
+ },
+ "QsIndexedImageHandle": {
+  "bases": [
+   "QsImageHandle"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/imageprovider.hpp"
+ },
+ "PersistentProperties": {
+  "bases": [
+   "Reloadable"
+  ],
+  "qml": "PersistentProperties",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "loaded",
+   "reloaded"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/persistentprops.hpp"
+ },
+ "DropEmitter": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/util.hpp"
+ },
+ "MemberMetadata": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/util.hpp"
+ },
+ "PseudomemberMetadata": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/util.hpp"
+ },
+ "GuardedEmitBlocker": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/util.hpp"
+ },
+ "GuardedEmitter": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/util.hpp"
+ },
+ "MethodFunctor": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/util.hpp"
+ },
+ "EngineGenerationExt": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/generation.hpp"
+ },
+ "EngineGeneration": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [
+   "quit",
+   "exit"
+  ],
+  "signals": [
+   "filesChanged",
+   "reloadFinished",
+   "firePostReload"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/generation.hpp"
+ },
+ "RingBuffer": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/ringbuf.hpp"
+ },
+ "HashBuffer": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/ringbuf.hpp"
+ },
+ "LogManager": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [
+   "logMessage"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/logging.hpp"
+ },
+ "QsEnginePlugin": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/plugin.hpp"
+ },
+ "QsMenuAnchor": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "QsMenuAnchor",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "anchor",
+   "menu",
+   "visible"
+  ],
+  "methods": [
+   "open",
+   "close"
+  ],
+  "signals": [
+   "opened",
+   "closed",
+   "menuChanged",
+   "visibleChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/qsmenuanchor.hpp"
+ },
+ "QuickshellScreenInfo": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "ShellScreen",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "name",
+   "model",
+   "serialNumber",
+   "x",
+   "y",
+   "width",
+   "height",
+   "physicalPixelDensity",
+   "logicalPixelDensity",
+   "devicePixelRatio",
+   "orientation",
+   "primaryOrientation"
+  ],
+  "methods": [
+   "toString"
+  ],
+  "signals": [
+   "geometryChanged",
+   "physicalPixelDensityChanged",
+   "logicalPixelDensityChanged",
+   "orientationChanged",
+   "primaryOrientationChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/qmlscreen.hpp"
+ },
+ "ShellRoot": {
+  "bases": [
+   "ReloadPropagator"
+  ],
+  "qml": "ShellRoot",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "settings"
+  ],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/shell.hpp"
+ },
+ "LazyLoader": {
+  "bases": [
+   "Reloadable"
+  ],
+  "qml": "LazyLoader",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "item",
+   "loading",
+   "active",
+   "activeAsync",
+   "component",
+   "source"
+  ],
+  "methods": [],
+  "signals": [
+   "activeChanged",
+   "loadingChanged",
+   "itemChanged",
+   "sourceChanged",
+   "componentChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/lazyloader.hpp"
+ },
+ "PopupAnchor": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": "PopupAnchor",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [
+   "window",
+   "item",
+   "rect",
+   "margins",
+   "edges",
+   "gravity",
+   "adjustment"
+  ],
+  "methods": [
+   "updateAnchor"
+  ],
+  "signals": [
+   "anchoring",
+   "windowChanged",
+   "itemChanged",
+   "backingWindowVisibilityChanged",
+   "windowRectChanged",
+   "rectChanged",
+   "marginsChanged",
+   "edgesChanged",
+   "gravityChanged",
+   "adjustmentChanged"
+  ],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/popupanchor.hpp"
+ },
+ "PopupPositioner": {
+  "bases": [],
+  "qml": null,
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/popupanchor.hpp"
+ },
+ "ns:PopupAdjustment": {
+  "bases": [],
+  "qml": "PopupAdjustment",
+  "module": "Quickshell",
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {
+   "_": [
+    "None",
+    "SlideX",
+    "SlideY",
+    "Slide",
+    "FlipX",
+    "FlipY",
+    "Flip",
+    "ResizeX",
+    "ResizeY",
+    "Resize",
+    "All"
+   ]
+  },
+  "attached": null,
+  "namespace": true,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/popupanchor.hpp"
+ },
+ "TestObjectModel": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/test/objectmodel.hpp"
+ },
+ "TestStackList": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/test/stacklist.hpp"
+ },
+ "ChangeObserver": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/test/scriptmodel.hpp"
+ },
+ "TestScriptModel": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/test/scriptmodel.hpp"
+ },
+ "TestTransformWatcher": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/test/transformwatcher.hpp"
+ },
+ "TestObject": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/test/ringbuf.hpp"
+ },
+ "TestRingBuffer": {
+  "bases": [
+   "QObject"
+  ],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/core/test/ringbuf.hpp"
+ },
+ "ClippingRectangleBorder": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [
+   "color",
+   "pixelAligned",
+   "width"
+  ],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/widgets/cliprect.hpp"
+ },
+ "WrapperManager": {
+  "bases": [
+   "QObject",
+   "QQmlParserStatus"
+  ],
+  "qml": "WrapperManager",
+  "module": "Quickshell.Widgets",
+  "singleton": false,
+  "props": [
+   "child",
+   "wrapper"
+  ],
+  "methods": [],
+  "signals": [
+   "childChanged",
+   "wrapperChanged",
+   "initializedChildChanged"
+  ],
+  "enums": {
+   "Flag": [
+    "NoFlags",
+    "NullChild",
+    "HasMultipleChildren"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/widgets/wrapper.hpp"
+ },
+ "MarginWrapperManager": {
+  "bases": [
+   "WrapperManager"
+  ],
+  "qml": "MarginWrapperManager",
+  "module": "Quickshell.Widgets",
+  "singleton": false,
+  "props": [
+   "margin",
+   "extraMargin",
+   "topMargin",
+   "bottomMargin",
+   "leftMargin",
+   "rightMargin",
+   "resizeChild",
+   "implicitWidth",
+   "implicitHeight"
+  ],
+  "methods": [],
+  "signals": [
+   "marginChanged",
+   "extraMarginChanged",
+   "topMarginChanged",
+   "bottomMarginChanged",
+   "leftMarginChanged",
+   "rightMarginChanged",
+   "resizeChildChanged",
+   "implicitWidthChanged",
+   "implicitHeightChanged"
+  ],
+  "enums": {
+   "OverrideFlag": [
+    "ImplicitWidth",
+    "ImplicitHeight",
+    "TopMargin",
+    "BottomMargin",
+    "LeftMargin",
+    "RightMargin"
+   ]
+  },
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/widgets/marginwrapper.hpp"
+ },
+ "QStringOption": {
+  "bases": [],
+  "qml": null,
+  "module": null,
+  "singleton": false,
+  "props": [],
+  "methods": [],
+  "signals": [],
+  "enums": {},
+  "attached": null,
+  "file": "/home/claude/quickshell-mirror/quickshell/src/launch/launch_p.hpp"
+ }
+}

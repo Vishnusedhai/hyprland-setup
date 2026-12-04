@@ -1,0 +1,11 @@
+[Unit]
+Description=hyprisland: remember that the session ended cleanly (no restore prompt after normal shutdowns)
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/true
+ExecStop=%h/.config/hypr/scripts/session.py clean
+
+[Install]
+WantedBy=default.target

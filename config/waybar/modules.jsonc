@@ -1,0 +1,234 @@
+// ╭──────────────────────────────────────────────────────────╮
+// │  hyprisland waybar modules (shared by pc + laptop bars)   │
+// ╰──────────────────────────────────────────────────────────╯
+{
+    "custom/launcher": {
+        "format": "",
+        "tooltip-format": "Apps  (Super+Space)\nRight-click: wallpapers",
+        "on-click": "~/.config/hypr/scripts/launcher.sh",
+        "on-click-right": "qs -c island ipc call island wallpapers"
+    },
+
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "active": "",
+            "urgent": "",
+            "default": "",
+            "special": ""
+        },
+        "persistent-workspaces": { "*": 5 },
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+        "show-special": true,
+        "sort-by-number": true
+    },
+
+    "hyprland/window": {
+        "format": "{title}",
+        "max-length": 34,
+        "separate-outputs": true,
+        "icon": true,
+        "icon-size": 16,
+        "rewrite": {
+            "": "Desktop",
+            "(.*) — Mozilla Firefox": "$1",
+            "(.*) - Google Chrome": "$1",
+            "(.*) - Visual Studio Code": "$1"
+        }
+    },
+
+    // ── Quick toggles (collapsed into one icon until you hover) ──
+    "group/toggles": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 400,
+            "children-class": "drawer-child",
+            "transition-left-to-right": false
+        },
+        "modules": [
+            "custom/toggles-icon",
+            "custom/record",
+            "custom/gamemode",
+            "custom/nightlight",
+            "idle_inhibitor"
+        ]
+    },
+    "custom/toggles-icon": {
+        "format": "",
+        "tooltip-format": "Quick toggles (hover)"
+    },
+    "custom/record": {
+        "exec": "~/.config/waybar/scripts/status.sh record",
+        "return-type": "json",
+        "interval": 5,
+        "signal": 8,
+        "format": "{}",
+        "on-click": "~/.config/hypr/scripts/record.sh region",
+        "on-click-right": "~/.config/hypr/scripts/record.sh screen"
+    },
+    "custom/gamemode": {
+        "exec": "~/.config/waybar/scripts/status.sh gamemode",
+        "return-type": "json",
+        "interval": 30,
+        "signal": 9,
+        "format": "{}",
+        "on-click": "~/.config/hypr/scripts/gamemode.sh"
+    },
+    "custom/nightlight": {
+        "exec": "~/.config/waybar/scripts/status.sh nightlight",
+        "return-type": "json",
+        "interval": 30,
+        "signal": 10,
+        "format": "{}",
+        "on-click": "~/.config/hypr/scripts/nightlight.sh"
+    },
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": { "activated": "", "deactivated": "" },
+        "tooltip-format-activated": "Stay awake: ON",
+        "tooltip-format-deactivated": "Stay awake: off"
+    },
+
+    "custom/cava": {
+        "exec": "~/.config/waybar/scripts/cava.sh",
+        "format": "{}",
+        "tooltip": false,
+        "on-click": "playerctl play-pause"
+    },
+
+    "custom/updates": {
+        "exec": "~/.config/waybar/scripts/status.sh updates",
+        "return-type": "json",
+        "interval": 1800,
+        "signal": 11,
+        "format": "{}",
+        "on-click": "kitty --class hyprisland-float -e ~/.config/hypr/scripts/update.sh"
+    },
+
+    "tray": {
+        "icon-size": 15,
+        "spacing": 8
+    },
+
+    // ── Hardware (collapsed drawer) ──
+    "group/hardware": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 400,
+            "children-class": "drawer-child",
+            "transition-left-to-right": false
+        },
+        "modules": ["cpu", "memory", "temperature", "disk"]
+    },
+    "cpu": {
+        "format": "  {usage}%",
+        "interval": 3,
+        "on-click": "kitty --class hyprisland-float -e btop"
+    },
+    "memory": {
+        "format": "  {percentage}%",
+        "interval": 5,
+        "tooltip-format": "{used:0.1f} / {total:0.1f} GiB used"
+    },
+    "temperature": {
+        "format": " {temperatureC}°",
+        "critical-threshold": 85,
+        "interval": 5
+    },
+    "disk": {
+        "format": "  {percentage_used}%",
+        "path": "/",
+        "interval": 120
+    },
+
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "  mute",
+        "format-bluetooth": " {icon}  {volume}%",
+        "format-icons": {
+            "headphone": "",
+            "headset": "",
+            "default": ["", "", ""]
+        },
+        "scroll-step": 3,
+        "max-volume": 150,
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "tooltip-format": "{desc}"
+    },
+
+    "backlight": {
+        "format": "  {percent}%",
+        "on-scroll-up": "~/.config/hypr/scripts/brightness.sh up",
+        "on-scroll-down": "~/.config/hypr/scripts/brightness.sh down"
+    },
+
+    "network": {
+        "format-wifi": "  {essid}",
+        "format-ethernet": "  wired",
+        "format-disconnected": "  offline",
+        "format-linked": "  no ip",
+        "max-length": 22,
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}\n {bandwidthDownBytes}   {bandwidthUpBytes}",
+        "tooltip-format-ethernet": "{ifname}\n{ipaddr}\n {bandwidthDownBytes}   {bandwidthUpBytes}",
+        "interval": 5,
+        "on-click": "kitty --class hyprisland-float -e nmtui",
+        "on-click-right": "nm-connection-editor"
+    },
+
+    "bluetooth": {
+        "format": "",
+        "format-disabled": "",
+        "format-off": "",
+        "format-connected": " {num_connections}",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}  {device_battery_percentage}%",
+        "on-click": "blueman-manager"
+    },
+
+    "battery": {
+        "states": { "warning": 25, "critical": 12 },
+        "format": "{icon}  {capacity}%",
+        "format-charging": "  {capacity}%",
+        "format-plugged": "  {capacity}%",
+        "format-icons": ["", "", "", "", ""],
+        "tooltip-format": "{timeTo}\n{power:.1f} W"
+    },
+
+    "clock": {
+        "format": "  {:%a %d %b}",
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "weeks-pos": "",
+            "on-scroll": 1,
+            "format": {
+                "today": "<span color='#ffffff'><b><u>{}</u></b></span>"
+            }
+        },
+        "actions": { "on-scroll-up": "shift_up", "on-scroll-down": "shift_down" }
+    },
+
+    "custom/notifications": {
+        "exec": "~/.config/waybar/scripts/status.sh notifications",
+        "return-type": "json",
+        "interval": 2,
+        "format": "{icon} {}",
+        "format-icons": {
+            "has": "",
+            "none": "",
+            "dnd": ""
+        },
+        "on-click": "qs -c island ipc call island toggleCenter",
+        "on-click-right": "qs -c island ipc call island toggleDnd",
+        "on-click-middle": "qs -c island ipc call island clearAll"
+    },
+
+    "custom/power": {
+        "format": "",
+        "tooltip-format": "Power menu",
+        "on-click": "~/.config/hypr/scripts/powermenu.sh",
+        "on-click-right": "loginctl lock-session"
+    }
+}

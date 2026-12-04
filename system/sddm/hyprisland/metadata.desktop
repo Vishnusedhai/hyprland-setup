@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=hyprisland
+Description=Login screen that matches your wallpaper and colors
+Author=hyprisland
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=hyprisland
+Theme-API=2.0
+QtVersion=6

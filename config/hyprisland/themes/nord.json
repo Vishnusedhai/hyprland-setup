@@ -1,0 +1,23 @@
+{
+  "name": "Nord",
+  "mode": "dark",
+  "crust": "#242933",
+  "mantle": "#2a303c",
+  "base": "#2e3440",
+  "surface0": "#3b4252",
+  "surface1": "#434c5e",
+  "surface2": "#4c566a",
+  "overlay": "#7b88a1",
+  "subtext": "#d8dee9",
+  "text": "#eceff4",
+  "accent": "#88c0d0",
+  "accent2": "#81a1c1",
+  "accent3": "#b48ead",
+  "red": "#bf616a",
+  "green": "#a3be8c",
+  "yellow": "#ebcb8b",
+  "blue": "#81a1c1",
+  "magenta": "#b48ead",
+  "cyan": "#8fbcbb",
+  "id": "nord"
+}

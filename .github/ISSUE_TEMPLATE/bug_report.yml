@@ -1,0 +1,29 @@
+name: Bug report
+description: Something looks wrong or doesn't work
+labels: [bug]
+body:
+  - type: dropdown
+    id: host
+    attributes:
+      label: Machine
+      options: [pc, laptop, other]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, what you got. A screenshot helps a lot.
+    validations: { required: true }
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: Output of `hyprctl version | head -1; pacman -Q quickshell matugen awww 2>&1`
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: Errors
+      description: |
+        Output of `hyprctl configerrors`, and of `pkill qs; qs -c island` (run it in a terminal and copy what it prints).
+      render: text

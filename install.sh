@@ -1,0 +1,332 @@
+#!/usr/bin/env bash
+# ╭──────────────────────────────────────────────────────────────╮
+# │  hyprisland installer — Arch Linux + Hyprland                 │
+# │                                                              │
+# │  ./install.sh                 full install (asks questions)   │
+# │  ./install.sh --host laptop   skip the PC/laptop question     │
+# │  ./install.sh --update        re-copy configs only, keeps     │
+# │                               host.lua, user.lua, settings    │
+# │  ./install.sh --no-packages   don't install packages          │
+# ╰──────────────────────────────────────────────────────────────╯
+set -uo pipefail
+
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CFG="${XDG_CONFIG_HOME:-$HOME/.config}"
+CACHE="$HOME/.cache/hyprisland"
+BACKUP="$HOME/.config/hyprisland-backup-$(date +%Y%m%d-%H%M%S)"
+
+HOST=""
+UPDATE=0
+PACKAGES=1
+ASSUME_YES=0
+
+while (( $# )); do
+    case "$1" in
+        --host=*) HOST="${1#*=}" ;;
+        --host) HOST="${2:-}"; shift ;;
+        --update) UPDATE=1; PACKAGES=0 ;;
+        --no-packages) PACKAGES=0 ;;
+        -y|--yes) ASSUME_YES=1 ;;
+        -h|--help) sed -n '2,10p' "$0"; exit 0 ;;
+        *) echo "unknown option: $1"; exit 1 ;;
+    esac
+    shift
+done
+
+# ── Pretty output ───────────────────────────────────────────
+B=$'\e[1m'; R=$'\e[0m'; BL=$'\e[34m'; GR=$'\e[32m'; YE=$'\e[33m'; RD=$'\e[31m'; MA=$'\e[35m'
+step() { echo -e "\n${BL}${B}::${R}${B} $*${R}"; }
+ok()   { echo -e "   ${GR}✓${R} $*"; }
+warn() { echo -e "   ${YE}!${R} $*"; }
+die()  { echo -e "\n${RD}${B}✗ $*${R}"; exit 1; }
+ask()  { # ask "Question" default(y/n)
+    local q="$1" def="${2:-y}" a
+    (( ASSUME_YES )) && { [[ "$def" == y ]]; return; }
+    read -rp "   ${MA}?${R} $q [$( [[ $def == y ]] && echo Y/n || echo y/N )] " a
+    a="${a:-$def}"; [[ "${a,,}" == y* ]]
+}
+
+cat <<'BANNER'
+
+   ╭──────────────────────────────────────────╮
+   │   h y p r i s l a n d                    │
+   │   Hyprland · dynamic island · Material You│
+   ╰──────────────────────────────────────────╯
+BANNER
+
+# ── Sanity checks ───────────────────────────────────────────
+[[ -f /etc/arch-release ]] || die "This installer is for Arch Linux."
+(( EUID == 0 )) && die "Run as your normal user (not root). It will ask for sudo when needed."
+command -v sudo >/dev/null || die "sudo is required."
+
+# ── Which machine? ──────────────────────────────────────────
+if [[ -z "$HOST" ]]; then
+    if [[ "$UPDATE" == 1 && -f "$CFG/hyprisland/host" ]]; then
+        HOST="$(cat "$CFG/hyprisland/host")"
+    else
+        guess=pc; compgen -G "/sys/class/power_supply/BAT*" >/dev/null && guess=laptop
+        step "Which machine is this?"
+        echo "   1) Desktop PC  (AMD, two monitors: 1440p + small one)"
+        echo "   2) Laptop      (Intel, 1080p screen, battery)"
+        read -rp "   ${MA}?${R} Choose [$( [[ $guess == pc ]] && echo 1 || echo 2 )]: " c
+        c="${c:-$( [[ $guess == pc ]] && echo 1 || echo 2 )}"
+        [[ "$c" == 2 ]] && HOST=laptop || HOST=pc
+    fi
+fi
+[[ "$HOST" == pc || "$HOST" == laptop ]] || die "Host must be 'pc' or 'laptop'."
+ok "Installing for: ${B}$HOST${R}"
+
+CPU_VENDOR="$(grep -m1 -o -E 'AuthenticAMD|GenuineIntel' /proc/cpuinfo || true)"
+
+# ── Packages ────────────────────────────────────────────────
+install_packages() {
+    step "Updating system"
+    sudo pacman -Syu --noconfirm || die "pacman -Syu failed"
+
+    if ! command -v yay >/dev/null && ! command -v paru >/dev/null; then
+        step "Installing yay (AUR helper)"
+        sudo pacman -S --needed --noconfirm git base-devel || die "could not install base-devel"
+        tmp="$(mktemp -d)"
+        git clone --depth 1 https://aur.archlinux.org/yay-bin.git "$tmp/yay-bin" && \
+            (cd "$tmp/yay-bin" && makepkg -si --noconfirm) || die "could not build yay"
+        rm -rf "$tmp"
+    fi
+    AUR="$(command -v yay || command -v paru)"
+
+    mapfile -t pkgs < <(grep -vE '^\s*(#|$)' "$REPO/packages/common.txt")
+    case "$CPU_VENDOR" in
+        AuthenticAMD) mapfile -t -O "${#pkgs[@]}" pkgs < <(grep -vE '^\s*(#|$)' "$REPO/packages/amd.txt") ;;
+        GenuineIntel) mapfile -t -O "${#pkgs[@]}" pkgs < <(grep -vE '^\s*(#|$)' "$REPO/packages/intel.txt") ;;
+    esac
+
+    # rofi-wayland (old name) conflicts with rofi
+    if pacman -Qq rofi-wayland >/dev/null 2>&1; then
+        for i in "${!pkgs[@]}"; do [[ "${pkgs[$i]}" == rofi ]] && unset 'pkgs[i]'; done
+        pkgs=("${pkgs[@]}")
+    fi
+
+    step "Sorting ${#pkgs[@]} packages into official repos / AUR"
+    repo=(); aur=()
+    for p in "${pkgs[@]}"; do
+        [[ -z "$p" ]] && continue
+        pacman -Qq "$p" >/dev/null 2>&1 && continue
+        if pacman -Si "$p" >/dev/null 2>&1; then repo+=("$p"); else aur+=("$p"); fi
+    done
+    ok "${#repo[@]} from repos, ${#aur[@]} from AUR still needed"
+
+    if (( ${#repo[@]} )); then
+        step "Installing from official repos"
+        sudo pacman -S --needed --noconfirm "${repo[@]}" || {
+            warn "Batch install failed, retrying one by one"
+            for p in "${repo[@]}"; do sudo pacman -S --needed --noconfirm "$p" || warn "skipped $p"; done
+        }
+    fi
+    if (( ${#aur[@]} )); then
+        step "Installing from AUR: ${aur[*]}"
+        for p in "${aur[@]}"; do
+            "$AUR" -S --needed --noconfirm "$p" || warn "skipped $p (install it later with: $AUR -S $p)"
+        done
+    fi
+
+    # Special case: swww → awww rename. If awww is unavailable, fall back to swww
+    command -v awww >/dev/null || command -v swww >/dev/null || \
+        sudo pacman -S --needed --noconfirm swww 2>/dev/null || "$AUR" -S --needed --noconfirm awww-bin swww 2>/dev/null || true
+}
+
+(( PACKAGES )) && install_packages
+
+# ── zsh plugin not in the repos ─────────────────────────────
+step "zsh plugins"
+if [[ ! -d "$HOME/.local/share/zsh/plugins/fzf-tab" ]] && ! compgen -G "/usr/share/zsh/plugins/fzf-tab*" >/dev/null; then
+    git clone --depth 1 https://github.com/Aloxaf/fzf-tab "$HOME/.local/share/zsh/plugins/fzf-tab" >/dev/null 2>&1 \
+        && ok "fzf-tab" || warn "could not clone fzf-tab (tab completion still works, just without fzf)"
+else
+    ok "fzf-tab already present"
+fi
+
+# ── Google Sans Flex (Pixel's UI font, open source under OFL) ─
+step "Google Sans Flex font"
+if fc-list 2>/dev/null | grep -qi "Google Sans Flex"; then
+    ok "already installed"
+else
+    fdir="$HOME/.local/share/fonts/GoogleSansFlex"
+    tmp="$(mktemp -d)"
+    if git clone --depth 1 --filter=blob:none --sparse https://github.com/google/fonts "$tmp/gf" >/dev/null 2>&1 \
+        && git -C "$tmp/gf" sparse-checkout set ofl/googlesansflex >/dev/null 2>&1 \
+        && compgen -G "$tmp/gf/ofl/googlesansflex/*.ttf" >/dev/null; then
+        mkdir -p "$fdir" && cp "$tmp/gf/ofl/googlesansflex/"*.ttf "$fdir/" && fc-cache -f "$fdir" >/dev/null 2>&1
+        ok "installed to ~/.local/share/fonts/GoogleSansFlex"
+    else
+        warn "couldn't download it automatically — get it from fonts.google.com/specimen/Google+Sans+Flex"
+        warn "and put the .ttf in ~/.local/share/fonts (Inter is used until then)"
+    fi
+    rm -rf "$tmp"
+fi
+
+# ── Backup ──────────────────────────────────────────────────
+step "Backing up your current configs → ${BACKUP/#$HOME/~}"
+mkdir -p "$BACKUP"
+for d in hypr waybar quickshell/island rofi kitty ghostty matugen fastfetch cava btop gtk-3.0 gtk-4.0 qt5ct qt6ct starship.toml; do
+    [[ -e "$CFG/$d" ]] && { mkdir -p "$BACKUP/$(dirname "$d")"; cp -a "$CFG/$d" "$BACKUP/$d"; }
+done
+[[ -f "$HOME/.zshrc" ]] && cp -a "$HOME/.zshrc" "$BACKUP/.zshrc"
+ok "done"
+
+# ── Copy configs ────────────────────────────────────────────
+step "Installing configs"
+keep_files=("$CFG/hypr/host.lua" "$CFG/hypr/user.lua" "$CFG/hyprisland/settings.env")
+tmpkeep="$(mktemp -d)"
+if (( UPDATE )); then
+    for f in "${keep_files[@]}"; do [[ -f "$f" ]] && cp -a "$f" "$tmpkeep/$(basename "$f")"; done
+fi
+
+mkdir -p "$CFG"
+# The island is replaced as a whole so old QML files don't linger
+rm -rf "$CFG/quickshell/island"
+cp -a "$REPO/config/." "$CFG/"
+
+# Host-specific files
+if (( UPDATE )) && [[ -f "$tmpkeep/host.lua" ]]; then
+    cp -a "$tmpkeep/host.lua" "$CFG/hypr/host.lua"
+else
+    cp -a "$CFG/hypr/hosts/$HOST.lua" "$CFG/hypr/host.lua"
+fi
+[[ -f "$tmpkeep/user.lua" ]] && cp -a "$tmpkeep/user.lua" "$CFG/hypr/user.lua"
+[[ -f "$tmpkeep/settings.env" ]] && cp -a "$tmpkeep/settings.env" "$CFG/hyprisland/settings.env"
+# Pixel look: switch the old default (Inter) to Google Sans Flex when it's available
+if fc-list 2>/dev/null | grep -qi "Google Sans Flex" && grep -q '^UI_FONT="Inter"' "$CFG/hyprisland/settings.env"; then
+    sed -i 's/^UI_FONT="Inter"/UI_FONT="Google Sans Flex"/' "$CFG/hyprisland/settings.env"
+    ok "UI font → Google Sans Flex"
+fi
+# New settings from newer versions
+# Old small thumbnails (before the sliding chooser) are no longer used
+find "$HOME/.cache/hyprisland/thumbs" -maxdepth 1 -name '*.jpg' ! -name '*-960.jpg' -delete 2>/dev/null || true
+grep -q '^THEME=' "$CFG/hyprisland/settings.env" || printf '\n# Theme: "auto" (from wallpaper) or a theme id from ~/.config/hyprisland/themes\nTHEME="auto"\n' >> "$CFG/hyprisland/settings.env"
+# If Google Sans Flex isn't installed, fall back to Inter
+if ! fc-list 2>/dev/null | grep -qi "Google Sans Flex"; then
+    sed -i 's/^UI_FONT="Google Sans Flex"/UI_FONT="Inter"/' "$CFG/hyprisland/settings.env"
+fi
+rm -rf "$tmpkeep"
+
+[[ -f "$CFG/hypr/user.lua" ]] || cat > "$CFG/hypr/user.lua" <<'EOF'
+-- Your own Hyprland tweaks. This file is never overwritten by updates.
+-- Example:
+-- hl.bind("SUPER + O", hl.dsp.exec_cmd("obsidian"))
+-- hl.config({ general = { gaps_out = 8 } })
+EOF
+cp -a "$CFG/hypr/hypridle-$HOST.conf" "$CFG/hypr/hypridle.conf"
+cp -a "$CFG/waybar/config-$HOST.jsonc" "$CFG/waybar/config.jsonc"
+echo "$HOST" > "$CFG/hyprisland/host"
+
+# Old hyprland.conf would be ignored anyway (hyprland.lua wins) — move it out of the way
+[[ -f "$CFG/hypr/hyprland.conf" ]] && mv "$CFG/hypr/hyprland.conf" "$BACKUP/hyprland.conf.old"
+
+chmod +x "$CFG"/hypr/scripts/* "$CFG"/waybar/scripts/*
+cp -a "$REPO/home/.zshrc" "$HOME/.zshrc"
+ok "configs in place"
+
+# ── Wallpapers ──────────────────────────────────────────────
+step "Wallpapers"
+source "$CFG/hyprisland/settings.env" 2>/dev/null || true
+WALLPAPER_DIR="${WALLPAPER_DIR:-$HOME/Pictures/Wallpapers}"
+mkdir -p "$WALLPAPER_DIR" "$HOME/Pictures/Screenshots" "$HOME/Videos/Recordings"
+cp -n "$REPO"/wallpapers/*.jpg "$WALLPAPER_DIR/" 2>/dev/null
+# One folder per theme, pre-filled with matching wallpapers (add your own to any of them)
+mkdir -p "$WALLPAPER_DIR/themes"
+for t in "$CFG"/hyprisland/themes/*.json; do
+    id="$(basename "$t" .json)"
+    mkdir -p "$WALLPAPER_DIR/themes/$id"
+    cp -n "$REPO/wallpapers/themes/$id/"* "$WALLPAPER_DIR/themes/$id/" 2>/dev/null
+done
+ok "$(find "$WALLPAPER_DIR" -maxdepth 3 -type f | wc -l) wallpapers in ${WALLPAPER_DIR/#$HOME/~}"
+ok "$(ls "$CFG"/hyprisland/themes/*.json | wc -l) themes + Auto · theme wallpapers live in ${WALLPAPER_DIR/#$HOME/~}/themes/<theme>/"
+
+# ── First theme + fonts ─────────────────────────────────────
+step "Generating fonts + colors"
+mkdir -p "$CACHE"
+echo 0 > "$CACHE/recording"
+fc-cache -f >/dev/null 2>&1
+"$CFG/hypr/scripts/apply-fonts.sh" && ok "fonts applied"
+python3 "$CFG/hypr/scripts/render-theme.py" --fallback dark "" >/dev/null && ok "fallback palette written"
+first_wall="$(cat "$CACHE/wallpaper" 2>/dev/null)"
+[[ -f "$first_wall" ]] || first_wall="$(find "$WALLPAPER_DIR" -maxdepth 2 -type f \( -iname '*.jpg' -o -iname '*.png' -o -iname '*.webp' \) | sort | head -n1)"
+if [[ -f "$first_wall" ]]; then
+    echo "$first_wall" > "$CACHE/wallpaper"
+    ln -sf "$first_wall" "$CACHE/current-wall"
+    "$CFG/hypr/scripts/theme.sh" apply "$first_wall" && ok "theme generated from $(basename "$first_wall")"
+fi
+
+# ── Shell ───────────────────────────────────────────────────
+step "Shell"
+if [[ "$(getent passwd "$USER" | cut -d: -f7)" != */zsh ]] && command -v zsh >/dev/null; then
+    if ask "Make zsh your default shell?" y; then
+        chsh -s "$(command -v zsh)" && ok "zsh is now your shell (takes effect next login)"
+    fi
+else
+    ok "zsh already default"
+fi
+
+# ── Services ────────────────────────────────────────────────
+if (( ! UPDATE )); then
+    step "Services"
+    sudo systemctl enable --now NetworkManager >/dev/null 2>&1 && ok "NetworkManager"
+    if ask "Enable Bluetooth?" y; then sudo systemctl enable --now bluetooth >/dev/null 2>&1 && ok "bluetooth"; fi
+fi
+systemctl --user daemon-reload 2>/dev/null
+systemctl --user enable hyprisland-session-mark.service >/dev/null 2>&1 && ok "session restore helper"
+
+# ── GTK defaults ────────────────────────────────────────────
+gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark' 2>/dev/null
+gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Ice' 2>/dev/null
+gsettings set org.gnome.desktop.interface cursor-size 24 2>/dev/null
+gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null
+gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark' 2>/dev/null
+
+# ── Login screen ────────────────────────────────────────────
+if (( ! UPDATE )) && ask "Install the matching SDDM login screen?" y; then
+    step "SDDM theme"
+    sudo mkdir -p /usr/share/sddm/themes/hyprisland /etc/sddm.conf.d
+    sudo cp -a "$REPO/system/sddm/hyprisland/." /usr/share/sddm/themes/hyprisland/
+    sudo install -m 755 "$REPO/system/bin/hyprisland-sddm-sync" /usr/local/bin/hyprisland-sddm-sync
+    printf '[Theme]\nCurrent=hyprisland\n' | sudo tee /etc/sddm.conf.d/10-hyprisland.conf >/dev/null
+    [[ -f "$CACHE/current-wall.png" ]] && sudo /usr/local/bin/hyprisland-sddm-sync "$CACHE/current-wall.png" "$CACHE/sddm-colors.conf" "Inter"
+    ok "theme installed"
+    if ask "Let the login screen follow your wallpaper automatically? (adds a sudo rule for ONE script)" y; then
+        echo "$USER ALL=(root) NOPASSWD: /usr/local/bin/hyprisland-sddm-sync" | sudo tee /etc/sudoers.d/hyprisland-sddm >/dev/null
+        sudo chmod 440 /etc/sudoers.d/hyprisland-sddm
+        sudo visudo -cf /etc/sudoers.d/hyprisland-sddm >/dev/null || { sudo rm -f /etc/sudoers.d/hyprisland-sddm; warn "sudoers rule invalid, removed"; }
+        ok "login screen will update with your wallpaper"
+    fi
+    current_dm="$(readlink -f /etc/systemd/system/display-manager.service 2>/dev/null | xargs -r basename)"
+    if [[ "$current_dm" != *sddm* ]] && ask "Use SDDM as your login manager now?" y; then
+        sudo systemctl disable display-manager.service >/dev/null 2>&1
+        sudo systemctl enable sddm.service >/dev/null 2>&1 && ok "SDDM enabled (active after reboot)"
+    fi
+fi
+
+# ── Live reload if we are inside Hyprland ───────────────────
+if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
+    step "Reloading your running desktop"
+    hyprctl reload >/dev/null 2>&1
+    "$CFG/hypr/scripts/restart-ui.sh" >/dev/null 2>&1
+    [[ -f "$first_wall" ]] && "$CFG/hypr/scripts/wallpaper.sh" set "$first_wall" >/dev/null 2>&1 &
+    ok "reloaded"
+fi
+
+cat <<EOF
+
+${GR}${B}  ✓ hyprisland is installed.${R}
+
+  ${B}Next:${R}
+   • Log out and pick ${B}Hyprland${R} at the login screen (or reboot).
+   • ${B}PC:${R} run ${B}hyprctl monitors${R} and put your two monitor names in
+     ${B}~/.config/hypr/host.lua${R} (MAIN / SIDE), then ${B}hyprctl reload${R}.
+   • Press ${B}Super + /${R} for every shortcut. Start with:
+       Super+Space apps · Super+W wallpapers · Super+N notifications
+       Super+Shift+F fonts · Super+Shift+T light/dark · Super+G game mode
+       Super+W opens Style: pick one of 12 themes (or Auto) and a wallpaper
+
+  Backup of your old configs: ${BACKUP/#$HOME/~}
+  Something broken? ${B}hyprctl configerrors${R} · ${B}qs -c island${R} (shows island errors)
+
+EOF

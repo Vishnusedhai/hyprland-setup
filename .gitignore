@@ -1,0 +1,19 @@
+# Python / Node
+__pycache__/
+*.pyc
+node_modules/
+
+# Editors & OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Per-machine files the installer creates (never commit these)
+config/hypr/host.lua
+config/hypr/user.lua
+config/hypr/colors.lua
+
+# Test leftovers
+tests/*.png
