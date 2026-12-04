@@ -94,6 +94,7 @@ p7zip
 # ── Helpers used by the scripts
 jq
 python
+python-pillow
 libnotify
 file
 pacman-contrib

@@ -52,20 +52,29 @@ for host, mons in setups.items():
     with tempfile.TemporaryDirectory() as t:
         mj = os.path.join(t, "m.json"); json.dump(mons, open(mj, "w"))
         out = os.path.join(t, "lock.conf")
-        for extra in ([], ["--h12"]):
-            subprocess.run([sys.executable, render, out, "--monitors", mj, "--main", mons[0]["name"],
-                            "--avatar", "/tmp/a.png", "--name", "Ada #1 <Lovelace>", "--font", "Inter Display",
+        for extra in (["--clock-style", "glass"], ["--clock-style", "plain"], ["--clock-style", "plain", "--h12"], ["--h12"]):
+            res = subprocess.run([sys.executable, render, out, "--monitors", mj, "--main", mons[0]["name"],
+                            "--avatar", "/tmp/a.png", "--name", "Ada #1 <Lovelace>", "--font", "Poppins",
                             "--ui-font", "Inter"] + [a for m in mons for a in ("--wall", f"{m['name']}=/tmp/{m['name']}.jpg")] + extra,
-                           check=True)
+                           check=True, capture_output=True, text=True)
+            glass = "plain" not in extra
+            clocks = [l.split() for l in res.stdout.splitlines() if l.startswith("CLOCK ")]
+            if glass and sorted(c[1] for c in clocks) != sorted(m["name"] for m in mons):
+                fails.append(f"{host}: glass clock should report one CLOCK line per monitor, got {clocks}")
             text = open(out).read()
-            blocks = check(f"{host}{' 12h' if extra else ''}", text, {m["name"] for m in mons})
+            blocks = check(f"{host} {' '.join(extra)}", text, {m["name"] for m in mons})
+            for m in mons:
+                mine = [b for b in blocks if b["opts"].get("monitor") == m["name"]]
+                has_clock = any(b["kind"] == "image" and "lock-clock.sh" in b["opts"].get("reload_cmd", "") for b in mine) if glass \
+                    else any(b["kind"] == "label" and ("$TIME" in b["opts"].get("text", "") or "%-I:%M" in b["opts"].get("text", "")) for b in mine)
+                if not has_clock: fails.append(f"{host} {extra}: no {'glass' if glass else 'text'} clock on {m['name']}")
             main = [b for b in blocks if b["opts"].get("monitor") == mons[0]["name"]]
             kinds = [b["kind"] for b in main]
             for need in ("background", "input-field", "image"):
                 if need not in kinds: fails.append(f"{host}: main monitor has no {need}")
             for m in mons[1:]:
                 kinds2 = [b["kind"] for b in blocks if b["opts"].get("monitor") == m["name"]]
-                if "background" not in kinds2 or kinds2.count("label") < 2: fails.append(f"{host}: {m['name']} lacks wallpaper/clock")
+                if "background" not in kinds2 or "label" not in kinds2: fails.append(f"{host}: {m['name']} lacks wallpaper/date")
                 if "input-field" in kinds2: fails.append(f"{host}: password field duplicated on {m['name']}")
             # everything stays inside the screen (logical px)
             for b in blocks:
@@ -76,7 +85,7 @@ for host, mons in setups.items():
                     y = abs(int(b["opts"]["position"].split(",")[1]))
                     if y > H * 0.6: fails.append(f"{host}: {b['kind']} at y={y} is too far for a {int(H)}px screen")
             if "Ada ##1 &lt;Lovelace&gt;" not in text: fails.append(f"{host}: user name not escaped for hyprlang/pango")
-            if extra and "%-I:%M" not in text: fails.append("12-hour clock not used with --h12")
+            if "--h12" in extra and not glass and "%-I:%M" not in text: fails.append("12-hour clock not used with --h12")
 
 if fails:
     print("\n".join("  ✗ " + f for f in fails)); sys.exit(1)

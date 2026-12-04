@@ -106,7 +106,7 @@
    "family": "Poppins",
    "kind": "sans",
    "src": "gf:ofl/poppins",
-   "note": "The most popular geometric sans",
+   "note": "Bold geometric digits; the lock clock default",
    "default": true
   },
   {

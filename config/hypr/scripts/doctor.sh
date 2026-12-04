@@ -37,6 +37,8 @@ for entry in "${need[@]}"; do
     if [[ -n $found ]]; then good "$found"; else bad "${alts[0]} is missing  → package: $pkg"; missing_pkgs+=("$pkg"); fi
 done
 
+python3 -c 'import PIL' 2>/dev/null && good "python-pillow (lock clock)" || { bad "python-pillow missing (glass lock clock) → package: python-pillow"; missing_pkgs+=(python-pillow); }
+
 sec "Qt modules the shell needs"
 qml=/usr/lib/qt6/qml
 for m in QtQuick/Shapes QtQuick/Effects; do
@@ -52,7 +54,7 @@ for f in "${fonts[@]}"; do
     fc-list 2>/dev/null | grep -qi "$name" && good "$name" || { bad "$name missing → package: $pkg"; missing_pkgs+=("$pkg"); }
 done
 # the fonts you picked (Super+Shift+F)
-UI_FONT="Google Sans Flex"; MONO_FONT="JetBrainsMono Nerd Font"; LOCK_FONT="Inter Display"
+UI_FONT="Google Sans Flex"; MONO_FONT="JetBrainsMono Nerd Font"; LOCK_FONT="Poppins"
 [[ -r $HOME/.config/hyprisland/settings.env ]] && source "$HOME/.config/hyprisland/settings.env"
 for pair in "Interface:$UI_FONT" "Terminal:$MONO_FONT" "Lock screen:$LOCK_FONT"; do
     slot=${pair%%:*}; fam=${pair#*:}

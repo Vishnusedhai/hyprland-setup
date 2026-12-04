@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Effects
 import qs.services
 import qs.components
 
@@ -14,6 +15,7 @@ Item {
     readonly property string family: entry ? entry.family : ""
     readonly property bool installed: entry ? !!entry.installed : false
     readonly property real pad: skew + 28
+    readonly property bool wallBg: slot === "lock" && selected && Theme.wallpaper !== ""
 
     // soft themed backdrop
     Rectangle {
@@ -22,6 +24,17 @@ Item {
             GradientStop { position: 0.0; color: Theme.mix(Theme.surfaceContainerHigh, Theme.primary, 0.10) }
             GradientStop { position: 1.0; color: Theme.mix(Theme.surfaceContainer, Theme.primary, 0.28) }
         }
+    }
+
+    // lock slot: show it over your wallpaper, like the real lock screen
+    Image {
+        anchors.fill: parent
+        visible: fc.slot === "lock" && fc.selected && status === Image.Ready
+        source: fc.slot === "lock" && fc.selected && Theme.wallpaper !== "" ? "file://" + encodeURI(Theme.wallpaper) : ""
+        sourceSize.width: 1280
+        fillMode: Image.PreserveAspectCrop
+        asynchronous: true
+        Rectangle { anchors.fill: parent; color: "#000000"; opacity: 0.14 }
     }
 
     // ── slice ──
@@ -54,14 +67,16 @@ Item {
                 font.family: fc.family
                 font.pixelSize: 30
                 font.weight: Font.DemiBold
-                color: Theme.fgSurface
+                color: fc.wallBg ? "white" : Theme.fgSurface
+                style: fc.wallBg ? Text.Raised : Text.Normal
+                styleColor: "#50000000"
                 elide: Text.ElideRight
             }
             Label {
                 width: parent.width
                 text: fc.entry ? fc.entry.note : ""
                 size: 12.5
-                color: Theme.fgSurfaceVariant
+                color: fc.wallBg ? Qt.rgba(1, 1, 1, 0.85) : Theme.fgSurfaceVariant
             }
         }
 
@@ -134,17 +149,50 @@ Item {
                 font.family: fc.family
                 font.pixelSize: Math.round(fc.height * 0.055)
                 font.weight: Font.DemiBold
-                color: Theme.fgSurface
+                color: "white"
                 opacity: 0.9
+                style: Text.Raised
+                styleColor: "#40000000"
             }
-            Text {
+            // the "glass" lock clock: bold digits, white-to-accent gradient, soft glow
+            Item {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: Qt.formatTime(clock.now, "hh:mm")
-                font.family: fc.family
-                font.pixelSize: Math.round(fc.height * 0.34)
-                font.weight: Font.DemiBold
-                font.letterSpacing: -fc.height * 0.006
-                color: Theme.fgSurface
+                width: digits.implicitWidth
+                height: digits.implicitHeight
+                Text {
+                    id: digits
+                    visible: false
+                    layer.enabled: true
+                    text: Qt.formatTime(clock.now, "hh:mm")
+                    font.family: fc.family
+                    font.pixelSize: Math.round(fc.height * 0.36)
+                    font.weight: Font.Bold
+                    color: "white"
+                }
+                MultiEffect {
+                    anchors.fill: digits
+                    source: digits
+                    blurEnabled: true
+                    blur: 0.7
+                    blurMax: 40
+                    colorization: 1.0
+                    colorizationColor: Theme.mix(Theme.primary, Qt.rgba(1, 1, 1, 1), 0.65)
+                    opacity: 0.45
+                }
+                Rectangle {
+                    anchors.fill: digits
+                    layer.enabled: true
+                    layer.effect: MultiEffect {
+                        maskEnabled: true
+                        maskSource: digits
+                        maskThresholdMin: 0.4
+                        maskSpreadAtMin: 0.3
+                    }
+                    gradient: Gradient {
+                        GradientStop { position: 0.2; color: Qt.rgba(1, 1, 1, 0.97) }
+                        GradientStop { position: 0.9; color: Theme.alpha(Theme.mix(Qt.rgba(1, 1, 1, 1), Theme.primary, 0.6), 0.72) }
+                    }
+                }
             }
         }
 

@@ -77,9 +77,21 @@ lock() {
         [[ -f $LOCKDIR/$out.jpg ]] && args+=(--wall "$out=$LOCKDIR/$out.jpg")
     done < <(jq -r '.[].name' "$mons")
     (( CLOCK_24H )) || args+=(--h12)
-    if python3 "$SCRIPTS/render-lock.py" "$conf" --monitors "$mons" --main "$main" "${args[@]}" \
-            --avatar "$(avatar)" --name "$(full_name)" --font "${LOCK_FONT:-Inter Display}" --ui-font "$UI_FONT" \
-            --colors "$CACHE/colors.json" --scripts "$SCRIPTS" 2>"$LOCKDIR/render.log"; then
+
+    # Clock style: "glass" (big bold gradient digits, drawn as a picture; needs python-pillow) or "plain" text
+    local style=${LOCK_CLOCK_STYLE:-glass} tint
+    [[ $style == glass ]] && ! python3 -c 'import PIL' 2>/dev/null && style=plain
+    tint=$(jq -r '.primary // "#c6a0f6"' "$CACHE/colors.json" 2>/dev/null || echo "#c6a0f6")
+    printf 'FAMILY=%q\nWEIGHT=%q\nTINT=%q\nH12=%q\n' "${LOCK_FONT:-Poppins}" "${LOCK_CLOCK_WEIGHT:-700}" "$tint" \
+        "$(( CLOCK_24H ? 0 : 1 ))" > "$LOCKDIR/clock.env"
+
+    local clocks
+    if clocks=$(python3 "$SCRIPTS/render-lock.py" "$conf" --monitors "$mons" --main "$main" "${args[@]}" \
+            --avatar "$(avatar)" --name "$(full_name)" --font "${LOCK_FONT:-Poppins}" --ui-font "$UI_FONT" \
+            --colors "$CACHE/colors.json" --scripts "$SCRIPTS" --lockdir "$LOCKDIR" --clock-style "$style" 2>"$LOCKDIR/render.log"); then
+        # draw the first frame of each clock before hyprlock shows up
+        while read -r _ out h; do "$SCRIPTS/lock-clock.sh" "$out" "$h" >/dev/null & done < <(grep '^CLOCK ' <<<"$clocks")
+        wait
         exec hyprlock --config "$conf"
     fi
     exec hyprlock          # fall back to ~/.config/hypr/hyprlock.conf

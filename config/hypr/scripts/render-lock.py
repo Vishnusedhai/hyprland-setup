@@ -3,7 +3,11 @@
 
   render-lock.py <out.conf> --monitors monitors.json --main NAME
                  --wall NAME=/path/to/image ... --avatar PATH --name "Full Name"
-                 --font "Inter Display" --ui-font "Google Sans Flex" [--colors colors.json] [--h12] [--blur N]
+                 --font "Poppins" --ui-font "Google Sans Flex" [--colors colors.json] [--h12] [--blur N]
+                 [--clock-style glass|plain]
+
+Prints one "CLOCK <monitor> <digit height>" line per screen for the glass clock, so lock.sh can draw the
+first frame before hyprlock starts.
 
 Every monitor gets the wallpaper, the date and the big clock (sized for that screen). The main monitor
 also gets now playing, the avatar, your name, the password pill, status and Sleep / Restart / Shut Down.
@@ -17,11 +21,14 @@ ap.add_argument("--main", default="")
 ap.add_argument("--wall", action="append", default=[])
 ap.add_argument("--avatar", default="")
 ap.add_argument("--name", default="")
-ap.add_argument("--font", default="Inter Display")
+ap.add_argument("--font", default="Poppins")
 ap.add_argument("--ui-font", default="Inter")
 ap.add_argument("--colors", default="")
 ap.add_argument("--h12", action="store_true")
 ap.add_argument("--blur", type=int, default=0)
+ap.add_argument("--clock-style", choices=["glass", "plain"], default="glass",
+                help="glass: big bold digits drawn as a picture with a white-to-tint gradient and soft glow")
+ap.add_argument("--lockdir", default=os.path.expanduser("~/.cache/hyprisland/lock"))
 ap.add_argument("--scripts", default=os.path.expanduser("~/.config/hypr/scripts"))
 a = ap.parse_args()
 
@@ -110,20 +117,33 @@ for m in mons:
           text='cmd[update:30000] echo "<span font_weight=\\"600\\">$(date +"%A %-d %B")</span>"',
           color=SOFT, font_size=date_size, font_family=a.font,
           position="0, %d" % -date_y, halign="center", valign="top", _shadow=True)
-    spacing = -int(1.5 * 1024 * k)   # pango units: tighten the big digits a little, like Apple's clock
-    if a.h12:
-        clock = 'cmd[update:1000] echo "<span font_weight=\\"600\\" letter_spacing=\\"%d\\">$(date +%%-I:%%M)</span>"' % spacing
+    if a.clock_style == "glass":
+        # big bold digits as a picture (lock-clock.py), redrawn by lock-clock.sh when the minute changes
+        digit_h = px(158)
+        pad = round(digit_h * 0.22)                       # transparent margin drawn around the digits
+        digits_top = date_y + round(date_size * 2.0) + px(12)   # leave room under the date line
+        block("image", monitor=name, path="%s/clock-%s.png" % (a.lockdir, name),
+              size=round(digit_h * 1.44), rounding=0, border_size=0,
+              reload_time=1, reload_cmd="%s/lock-clock.sh %s %d" % (a.scripts, name, digit_h),
+              position="0, %d" % -(digits_top - pad), halign="center", valign="top")
+        clock_bottom = digits_top + digit_h
+        print("CLOCK %s %d" % (name, digit_h))
     else:
-        clock = '<span font_weight="600" letter_spacing="%d">$TIME</span>' % spacing
-    block("label", monitor=name, text=clock,
-          color="rgba(255, 255, 255, 0.92)", font_size=clock_size, font_family=a.font,
-          position="0, %d" % -clock_y, halign="center", valign="top", _shadow=True)
+        spacing = -int(1.5 * 1024 * k)   # pango units: tighten the big digits a little, like Apple's clock
+        if a.h12:
+            clock = 'cmd[update:1000] echo "<span font_weight=\\"600\\" letter_spacing=\\"%d\\">$(date +%%-I:%%M)</span>"' % spacing
+        else:
+            clock = '<span font_weight="600" letter_spacing="%d">$TIME</span>' % spacing
+        block("label", monitor=name, text=clock,
+              color="rgba(255, 255, 255, 0.92)", font_size=clock_size, font_family=a.font,
+              position="0, %d" % -clock_y, halign="center", valign="top", _shadow=True)
+        clock_bottom = clock_y + round(clock_size * 1.32)
 
     if name != main:
         continue
 
     # ── now playing, under the clock ──
-    media_y = clock_y + round(clock_size * 1.32) + px(8)
+    media_y = clock_bottom + px(14)
     block("label", monitor=name, text="cmd[update:2000] %s/lock-media.sh" % a.scripts,
           color=SOFT, font_size=px(14), font_family=a.ui_font,
           position="0, %d" % -media_y, halign="center", valign="top", _shadow=True)

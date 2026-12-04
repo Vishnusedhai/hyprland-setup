@@ -186,7 +186,10 @@ fi
 # Old small thumbnails (before the sliding chooser) are no longer used
 find "$HOME/.cache/hyprisland/thumbs" -maxdepth 1 -name '*.jpg' ! -name '*-960.jpg' -delete 2>/dev/null || true
 grep -q '^THEME=' "$CFG/hyprisland/settings.env" || printf '\n# Theme: "auto" (from wallpaper) or a theme id from ~/.config/hyprisland/themes\nTHEME="auto"\n' >> "$CFG/hyprisland/settings.env"
-grep -q '^LOCK_FONT=' "$CFG/hyprisland/settings.env" || printf '\n# Lock screen clock font (Super+Shift+F → Lock screen)\nLOCK_FONT="Inter Display"\n' >> "$CFG/hyprisland/settings.env"
+grep -q '^LOCK_FONT=' "$CFG/hyprisland/settings.env" || printf '\n# Lock screen clock font (Super+Shift+F → Lock screen)\nLOCK_FONT="Poppins"\n' >> "$CFG/hyprisland/settings.env"
+# the first lock screen used Inter Display; the glass clock is designed around Poppins
+sed -i 's/^LOCK_FONT="Inter Display"$/LOCK_FONT="Poppins"/' "$CFG/hyprisland/settings.env"
+grep -q '^LOCK_CLOCK_STYLE=' "$CFG/hyprisland/settings.env" || printf '\n# Lock clock: "glass" (bold gradient digits with a glow) or "plain"; weight 600-900\nLOCK_CLOCK_STYLE="glass"\nLOCK_CLOCK_WEIGHT=700\n' >> "$CFG/hyprisland/settings.env"
 grep -q '^LOCK_WALLPAPER=' "$CFG/hyprisland/settings.env" || printf '\n# Lock screen picture: "" = same as the desktop (or press L in the wallpaper chooser)\nLOCK_WALLPAPER=""\nCLOCK_24H=1\n' >> "$CFG/hyprisland/settings.env"
 
 # ── Fonts: the recommended set from the font catalog (Google Fonts go to ~/.local/share/fonts) ──

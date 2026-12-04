@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Approximate preview of the lock screen (docs/assets/lockscreen.png), drawn with Pillow from the same
 geometry render-lock.py uses at 1080p. hyprlock's real rendering differs slightly (font hinting, shadows)."""
-import os, sys
+import os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-wall = sys.argv[1] if len(sys.argv) > 1 else os.path.join(root, "wallpapers/themes/tokyo-night/tokyo-night-orbit.jpg")
+wall = sys.argv[1] if len(sys.argv) > 1 else os.path.join(root, "wallpapers/themes/catppuccin-mocha/catppuccin-mocha-aurora.jpg")
+TINT = sys.argv[2] if len(sys.argv) > 2 else "#cba6f7"
+def fc(q):
+    return subprocess.run(["fc-match", "-f", "%{file}", q], capture_output=True, text=True).stdout
 W, H = 1920, 1080
 FD = "/usr/share/fonts/opentype/inter/"
 def f(name, size): return ImageFont.truetype(FD + name, size)
-import subprocess
 NF = os.environ.get("NERD_SYMBOLS_FONT") or subprocess.run(["fc-match", "-f", "%{file}", "Symbols Nerd Font"], capture_output=True, text=True).stdout
 def icon_text(x, y, cp, label, font, fill, anchor="md"):
     """draw '<icon>  label' centered at x"""
@@ -34,9 +36,15 @@ def ctext(y_top, s, font, fill, tracking=0):
     else:
         d.text((W / 2, y_top), s, font=font, fill=fill, anchor="ma")
 # date + clock (top), sizes from render-lock.py at k=1 (pt → px ≈ 1.33)
-ctext(96, "Friday 4 December", f("InterDisplay-SemiBold.otf", 29), (255, 255, 255, 220))
-ctext(126 + 6, "22:41", f("InterDisplay-SemiBold.otf", 157), (255, 255, 255, 235), tracking=-2)
-icon_text(W / 2, 126 + 156 + 50, 0xF0387, "Lofi beats to study to  \u00b7  ChilledCow", f("Inter-Regular.otf", 19), (255, 255, 255, 215), "mm")
+ctext(96, "Friday 4 December", ImageFont.truetype(fc("Poppins:weight=180"), 29), (255, 255, 255, 220))
+# the glass clock is the real lock-clock.py picture
+clock_png = "/tmp/hyprisland-preview-clock.png"
+subprocess.run([sys.executable, os.path.join(root, "config/hypr/scripts/lock-clock.py"), clock_png, "22:41",
+                "--family", "Poppins", "--weight", "700", "--height", "158", "--tint", TINT], check=True)
+clk = Image.open(clock_png); clk = clk.resize((clk.width // 2, clk.height // 2), Image.LANCZOS)
+digits_top = 96 + round(22 * 2.0) + 12          # same as render-lock.py
+img.alpha_composite(clk, ((W - clk.width) // 2, digits_top - round(158 * 0.22)))
+icon_text(W / 2, digits_top + 158 + 14 + 14, 0xF0387, "Lofi beats to study to  \u00b7  ChilledCow", f("Inter-Regular.otf", 19), (255, 255, 255, 215), "mm")
 # status top right
 d.text((W - 26, 18), "100%", font=f("Inter-Medium.otf", 17), fill=(255, 255, 255, 215), anchor="ra")
 d.text((W - 26 - d.textlength("100%  ", font=f("Inter-Medium.otf", 17)), 18), "\U000f0079", font=ImageFont.truetype(NF, 17), fill=(255, 255, 255, 215), anchor="ra")

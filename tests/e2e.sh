@@ -118,6 +118,15 @@ check "lock pictures made for both screens at their resolution" '[[ -s $C/lock/D
 bash $S/lock.sh >/dev/null 2>&1
 check "lock.sh renders a per-monitor config and starts hyprlock with it" 'grep -q "hyprlock --config $C/lock/hyprlock.conf" $LOG && grep -q "monitor = HDMI-A-1" $C/lock/hyprlock.conf'
 check "lock screen uses the chosen lock font" 'grep -q "font_family = Inter Display" $C/lock/hyprlock.conf'
+if python3 -c 'import PIL' 2>/dev/null; then
+  check "glass clock: a picture per screen, redrawn by lock-clock.sh" '[[ -s $C/lock/clock-DP-1.png && -s $C/lock/clock-HDMI-A-1.png ]] && grep -q "reload_cmd = .*lock-clock.sh DP-1" $C/lock/hyprlock.conf'
+  h1=$(python3 -c "from PIL import Image; print(Image.open(\"$C/lock/clock-DP-1.png\").size[1])")
+  rm -f $C/lock/clock-DP-1.png.stamp; bash $S/lock-clock.sh DP-1 "$(awk '/lock-clock.sh DP-1/{print $NF}' $C/lock/hyprlock.conf)" >/dev/null
+  h2=$(python3 -c "from PIL import Image; print(Image.open(\"$C/lock/clock-DP-1.png\").size[1])")
+  check "clock picture keeps the same height when redrawn" '[[ $h1 == "$h2" ]]'
+else
+  echo "  skip glass clock (python-pillow not installed here)"
+fi
 check "an avatar is generated when there is no ~/.face" '[[ -s $C/lock/avatar-initial.png ]] && grep -q "avatar-initial.png" $C/lock/hyprlock.conf'
 custom="$HOME/Pictures/Wallpapers/01-aurora-teal.jpg"
 bash $S/lock.sh wallpaper "$custom" >/dev/null 2>&1

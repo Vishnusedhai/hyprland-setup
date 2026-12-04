@@ -23,7 +23,8 @@ First public release.
 - Hyprland, the shell, kitty, Ghostty, rofi, GTK, Qt, hyprlock, SDDM, starship, fzf, btop and cava follow the theme live.
 
 ### Lock screen
-- Apple-style hyprlock: sharp wallpaper, date and big clock at the top, now playing, avatar, name and a frosted
+- Apple-style hyprlock: sharp wallpaper, date and a big glass clock at the top (bold digits with a white-to-accent
+  gradient and soft glow, drawn by `lock-clock.py` and redrawn each minute), now playing, avatar, name and a frosted
   password pill at the bottom, clickable Sleep / Restart / Shut Down, battery status.
 - Generated per monitor at lock time (`lock.sh` + `render-lock.py`) so every screen gets a properly sized clock.
 - Separate lock wallpaper (`L` in the chooser), `~/.face` avatar or a letter avatar in the theme color, 12/24-hour clock.
