@@ -31,7 +31,7 @@ bind("SUPER + SHIFT + W",      exec(S .. "wallpaper.sh random"),           "Rand
 bind("SUPER + ALT + W",        exec(S .. "wallpaper.sh next"),             "Next wallpaper")
 bind("SUPER + CTRL + W",       exec(S .. "wallpaper.sh themes"),           "Theme chooser")
 bind("SUPER + SHIFT + T",      exec(S .. "theme.sh toggle-mode"),          "Toggle light / dark theme")
-bind("SUPER + SHIFT + F",      exec(S .. "fonts.sh"),                      "Change fonts")
+bind("SUPER + SHIFT + F",      exec(S .. "fonts.sh"),                      "Font chooser")
 bind("SUPER + G",              exec(S .. "gamemode.sh"),                   "Game mode (no blur/animations)")
 bind("SUPER + ALT + N",        exec(S .. "nightlight.sh"),                 "Night light on/off")
 bind("SUPER + SHIFT + B",      exec(S .. "restart-ui.sh"),                 "Restart the shell (bar + island)")
@@ -52,7 +52,7 @@ bind("SUPER + SHIFT + R",      exec(S .. "record.sh region"),              "Reco
 bind("SUPER + ALT + R",        exec(S .. "record.sh screen"),              "Record screen (again = stop)")
 
 -- ── Session ─────────────────────────────────────────────────
-bind("SUPER + L",              exec("loginctl lock-session"),              "Lock screen")
+bind("SUPER + L",              exec(S .. "lock.sh"),                       "Lock screen")
 bind("SUPER + Escape",         exec(S .. "powermenu.sh"),                  "Power menu")
 bind("CTRL + ALT + Delete",    exec(S .. "powermenu.sh"),                  "Power menu")
 

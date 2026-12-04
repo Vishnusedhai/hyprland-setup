@@ -9,14 +9,14 @@ cp -a "$REPO/config/." "$HOME/.config/"
 cp "$REPO"/wallpapers/*.jpg "$HOME/Pictures/Wallpapers/"
 cp -r "$REPO/wallpapers/themes" "$HOME/Pictures/Wallpapers/"
 LOG=$T/calls.log
-for b in awww awww-daemon qs notify-send gsettings; do
+for b in awww awww-daemon qs notify-send gsettings hyprlock; do
   printf '#!/bin/sh\necho "%s $*" >> %s\nexit 0\n' "$b" "$LOG" > "$T/bin/$b"
 done
 cat > "$T/bin/hyprctl" <<H
 #!/bin/sh
 echo "hyprctl \$*" >> $LOG
 case "\$1" in
-  monitors) echo '[{"id":0,"name":"DP-1","focused":true},{"id":1,"name":"HDMI-A-1","focused":false}]' ;;
+  monitors) echo '[{"id":0,"name":"DP-1","focused":true,"width":2560,"height":1440,"scale":1.0,"transform":0},{"id":1,"name":"HDMI-A-1","focused":false,"width":1366,"height":768,"scale":1.0,"transform":0}]' ;;
 esac
 exit 0
 H
@@ -95,6 +95,35 @@ check "toasts are transient + replace each other" 'grep "^notify-send" $LOG | gr
 : > $LOG
 bash $S/wallpaper.sh set /nonexistent.jpg >/dev/null 2>&1
 check "errors are tagged with the error tone" 'grep -q "x-hyprisland-tone:error" $LOG'
+
+echo "== fonts"
+bash $S/fonts.sh list > $T/fonts.json
+check "fonts.sh list: catalog JSON with installed flags" 'python3 -c "import json,sys; d=json.load(open(\"$T/fonts.json\")); f=d[\"fonts\"]; sys.exit(0 if len(f)>=40 and \"installed\" in f[0] and set(d[\"current\"])=={\"ui\",\"mono\",\"lock\"} else 1)"'
+if fc-list : family | tr ',' '\n' | grep -qx "Inter Display"; then
+  : > $LOG
+  bash $S/fonts.sh set lock inter-display >/dev/null 2>&1
+  check "set lock font → settings + hyprlock fonts" 'grep -q "^LOCK_FONT=\"Inter Display\"" $HOME/.config/hyprisland/settings.env && grep -q "font_lock = Inter Display" $C/hyprlock-fonts.conf'
+  check "font change sends a toast" 'grep -q "x-hyprisland-icon:font" $LOG'
+  bash $S/fonts.sh set ui "Inter" >/dev/null 2>&1
+  check "set interface font by family name" 'grep -q "^UI_FONT=\"Inter\"" $HOME/.config/hyprisland/settings.env && grep -q "\"ui\": \"Inter\"" $C/fonts.json'
+else
+  echo "  skip font switching (Inter Display not installed here)"
+fi
+check "unknown slot is rejected" '! bash $S/fonts.sh set nope inter >/dev/null 2>&1'
+
+echo "== lock screen"
+: > $LOG
+bash $S/lock.sh prepare >/dev/null 2>&1
+check "lock pictures made for both screens at their resolution" '[[ -s $C/lock/DP-1.jpg && -s $C/lock/HDMI-A-1.jpg ]] && [[ $(magick identify -format %w $C/lock/HDMI-A-1.jpg 2>/dev/null || identify -format %w $C/lock/HDMI-A-1.jpg) == 1366 ]]'
+bash $S/lock.sh >/dev/null 2>&1
+check "lock.sh renders a per-monitor config and starts hyprlock with it" 'grep -q "hyprlock --config $C/lock/hyprlock.conf" $LOG && grep -q "monitor = HDMI-A-1" $C/lock/hyprlock.conf'
+check "lock screen uses the chosen lock font" 'grep -q "font_family = Inter Display" $C/lock/hyprlock.conf'
+check "an avatar is generated when there is no ~/.face" '[[ -s $C/lock/avatar-initial.png ]] && grep -q "avatar-initial.png" $C/lock/hyprlock.conf'
+custom="$HOME/Pictures/Wallpapers/01-aurora-teal.jpg"
+bash $S/lock.sh wallpaper "$custom" >/dev/null 2>&1
+check "custom lock wallpaper is saved and used" 'grep -q "^LOCK_WALLPAPER=\"$custom\"" $HOME/.config/hyprisland/settings.env && grep -q "01-aurora-teal" $C/lock/DP-1.jpg.key'
+bash $S/lock.sh wallpaper reset >/dev/null 2>&1
+check "reset goes back to the desktop wallpaper" 'grep -q "^LOCK_WALLPAPER=\"\"" $HOME/.config/hyprisland/settings.env && ! grep -q "01-aurora-teal" $C/lock/DP-1.jpg.key'
 
 echo
 echo "$pass passed, $fail failed"

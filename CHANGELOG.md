@@ -22,6 +22,18 @@ First public release.
 - Two matching wallpapers per theme; each theme remembers its last wallpaper.
 - Hyprland, the shell, kitty, Ghostty, rofi, GTK, Qt, hyprlock, SDDM, starship, fzf, btop and cava follow the theme live.
 
+### Lock screen
+- Apple-style hyprlock: sharp wallpaper, date and big clock at the top, now playing, avatar, name and a frosted
+  password pill at the bottom, clickable Sleep / Restart / Shut Down, battery status.
+- Generated per monitor at lock time (`lock.sh` + `render-lock.py`) so every screen gets a properly sized clock.
+- Separate lock wallpaper (`L` in the chooser), `~/.face` avatar or a letter avatar in the theme color, 12/24-hour clock.
+
+### Fonts
+- Catalog of 48 popular fonts: 23 interface, 6 display, 19 Nerd Font terminal fonts.
+- Fonts tab in the sliding chooser with live specimens for three slots: interface, terminal and lock-screen clock.
+  Missing fonts download when picked (Google Fonts per-user, Nerd Fonts through pacman).
+- `fonts.sh list | install | set | size | reset` for scripts and the terminal.
+
 ### Extras
 - hyprlock + hypridle, SDDM theme, clipboard history, emoji picker, color picker, screenshots with annotate,
   hardware screen recording, night light, font switcher, keybind cheatsheet, power menu,

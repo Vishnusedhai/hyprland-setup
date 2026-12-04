@@ -5,7 +5,7 @@
 SCRIPTS="$(dirname "$0")"
 clean() { "$SCRIPTS/session.py" clean >/dev/null 2>&1; }
 case "$1" in
-    lock)     loginctl lock-session ;;
+    lock)     "$(dirname "$0")/lock.sh" & disown ;;
     suspend)  systemctl suspend ;;
     logout)   clean; hyprctl dispatch 'hl.dsp.exit()' ;;
     reboot)   clean; systemctl reboot ;;

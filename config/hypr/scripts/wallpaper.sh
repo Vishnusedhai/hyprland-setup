@@ -45,6 +45,7 @@ set_wall() { # set_wall <file> [output] [retheme yes|no]
     if [[ "$retheme" == yes && ( -z "$out" || "$out" == "$main" || -z "$main" ) ]]; then
         "$SCRIPTS/theme.sh" apply "$wall"
     fi
+    "$SCRIPTS/lock.sh" prepare >/dev/null 2>&1 &          # get the lock screen picture ready
     local pretty="${wall##*/}"; pretty="${pretty%.*}"; pretty="${pretty//[-_]/ }"
     [[ -n "${QUIET:-}" ]] || notify "Wallpaper" "$pretty${out:+  ·  $out}" wallpaper
 }

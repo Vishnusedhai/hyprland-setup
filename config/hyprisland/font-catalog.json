@@ -1,0 +1,437 @@
+{
+ "version": 1,
+ "fonts": [
+  {
+   "id": "inter-display",
+   "name": "Inter Display",
+   "family": "Inter Display",
+   "kind": "sans",
+   "src": "pkg:inter-font",
+   "note": "Closest free match to Apple's San Francisco",
+   "default": true
+  },
+  {
+   "id": "inter",
+   "name": "Inter",
+   "family": "Inter",
+   "kind": "sans",
+   "src": "pkg:inter-font",
+   "note": "The modern UI default, very readable",
+   "default": true
+  },
+  {
+   "id": "google-sans-flex",
+   "name": "Google Sans Flex",
+   "family": "Google Sans Flex",
+   "kind": "sans",
+   "src": "gf:ofl/googlesansflex",
+   "note": "Pixel / Material You",
+   "default": true
+  },
+  {
+   "id": "google-sans",
+   "name": "Google Sans",
+   "family": "Google Sans",
+   "kind": "sans",
+   "src": "gf:ofl/googlesans",
+   "note": "Android and Google apps",
+   "default": true
+  },
+  {
+   "id": "geist",
+   "name": "Geist",
+   "family": "Geist",
+   "kind": "sans",
+   "src": "gf:ofl/geist",
+   "note": "Vercel's sharp, minimal UI font",
+   "default": true
+  },
+  {
+   "id": "onest",
+   "name": "Onest",
+   "family": "Onest",
+   "kind": "sans",
+   "src": "gf:ofl/onest",
+   "note": "Soft and friendly, Apple-like proportions",
+   "default": true
+  },
+  {
+   "id": "manrope",
+   "name": "Manrope",
+   "family": "Manrope",
+   "kind": "sans",
+   "src": "gf:ofl/manrope",
+   "note": "Geometric, premium feel",
+   "default": true
+  },
+  {
+   "id": "plus-jakarta-sans",
+   "name": "Plus Jakarta Sans",
+   "family": "Plus Jakarta Sans",
+   "kind": "sans",
+   "src": "gf:ofl/plusjakartasans",
+   "note": "Elegant and modern",
+   "default": true
+  },
+  {
+   "id": "figtree",
+   "name": "Figtree",
+   "family": "Figtree",
+   "kind": "sans",
+   "src": "gf:ofl/figtree",
+   "note": "Clean geometric, great at small sizes",
+   "default": true
+  },
+  {
+   "id": "outfit",
+   "name": "Outfit",
+   "family": "Outfit",
+   "kind": "sans",
+   "src": "gf:ofl/outfit",
+   "note": "Round geometric, very stylish",
+   "default": true
+  },
+  {
+   "id": "dm-sans",
+   "name": "DM Sans",
+   "family": "DM Sans",
+   "kind": "sans",
+   "src": "gf:ofl/dmsans",
+   "note": "Low-contrast, calm",
+   "default": true
+  },
+  {
+   "id": "poppins",
+   "name": "Poppins",
+   "family": "Poppins",
+   "kind": "sans",
+   "src": "gf:ofl/poppins",
+   "note": "The most popular geometric sans",
+   "default": true
+  },
+  {
+   "id": "sora",
+   "name": "Sora",
+   "family": "Sora",
+   "kind": "sans",
+   "src": "gf:ofl/sora",
+   "note": "Wide and techy",
+   "default": true
+  },
+  {
+   "id": "space-grotesk",
+   "name": "Space Grotesk",
+   "family": "Space Grotesk",
+   "kind": "sans",
+   "src": "gf:ofl/spacegrotesk",
+   "note": "Quirky grotesk with character",
+   "default": true
+  },
+  {
+   "id": "lexend",
+   "name": "Lexend",
+   "family": "Lexend",
+   "kind": "sans",
+   "src": "gf:ofl/lexend",
+   "note": "Designed for easy reading",
+   "default": true
+  },
+  {
+   "id": "rubik",
+   "name": "Rubik",
+   "family": "Rubik",
+   "kind": "sans",
+   "src": "gf:ofl/rubik",
+   "note": "Slightly rounded corners",
+   "default": true
+  },
+  {
+   "id": "nunito",
+   "name": "Nunito",
+   "family": "Nunito",
+   "kind": "sans",
+   "src": "gf:ofl/nunito",
+   "note": "Fully rounded, soft",
+   "default": true
+  },
+  {
+   "id": "montserrat",
+   "name": "Montserrat",
+   "family": "Montserrat",
+   "kind": "sans",
+   "src": "gf:ofl/montserrat",
+   "note": "Bold urban classic",
+   "default": true
+  },
+  {
+   "id": "work-sans",
+   "name": "Work Sans",
+   "family": "Work Sans",
+   "kind": "sans",
+   "src": "gf:ofl/worksans",
+   "note": "Neutral grotesk",
+   "default": true
+  },
+  {
+   "id": "instrument-sans",
+   "name": "Instrument Sans",
+   "family": "Instrument Sans",
+   "kind": "sans",
+   "src": "gf:ofl/instrumentsans",
+   "note": "Crisp and contemporary",
+   "default": true
+  },
+  {
+   "id": "ibm-plex-sans",
+   "name": "IBM Plex Sans",
+   "family": "IBM Plex Sans",
+   "kind": "sans",
+   "src": "gf:ofl/ibmplexsans",
+   "note": "Engineered, corporate-clean",
+   "default": true
+  },
+  {
+   "id": "roboto-flex",
+   "name": "Roboto Flex",
+   "family": "Roboto Flex",
+   "kind": "sans",
+   "src": "gf:ofl/robotoflex",
+   "note": "Android's Roboto, fully variable",
+   "default": true
+  },
+  {
+   "id": "ubuntu",
+   "name": "Ubuntu",
+   "family": "Ubuntu",
+   "kind": "sans",
+   "src": "gf:ufl/ubuntu",
+   "note": "The Ubuntu look",
+   "default": true
+  },
+  {
+   "id": "bricolage",
+   "name": "Bricolage Grotesque",
+   "family": "Bricolage Grotesque",
+   "kind": "display",
+   "src": "gf:ofl/bricolagegrotesque",
+   "note": "Big expressive headlines",
+   "default": true
+  },
+  {
+   "id": "unbounded",
+   "name": "Unbounded",
+   "family": "Unbounded",
+   "kind": "display",
+   "src": "gf:ofl/unbounded",
+   "note": "Wide, futuristic clock",
+   "default": true
+  },
+  {
+   "id": "bebas-neue",
+   "name": "Bebas Neue",
+   "family": "Bebas Neue",
+   "kind": "display",
+   "src": "gf:ofl/bebasneue",
+   "note": "Tall condensed poster clock",
+   "default": true
+  },
+  {
+   "id": "syne",
+   "name": "Syne",
+   "family": "Syne",
+   "kind": "display",
+   "src": "gf:ofl/syne",
+   "note": "Artsy and bold",
+   "default": true
+  },
+  {
+   "id": "quicksand",
+   "name": "Quicksand",
+   "family": "Quicksand",
+   "kind": "display",
+   "src": "gf:ofl/quicksand",
+   "note": "Light and rounded",
+   "default": true
+  },
+  {
+   "id": "mplus-rounded",
+   "name": "M PLUS Rounded 1c",
+   "family": "Rounded Mplus 1c",
+   "kind": "display",
+   "src": "gf:ofl/mplusrounded1c",
+   "note": "Rounded, like Apple's rounded clock",
+   "default": true
+  },
+  {
+   "id": "jetbrains-mono",
+   "name": "JetBrains Mono",
+   "family": "JetBrainsMono Nerd Font",
+   "kind": "mono",
+   "src": "pkg:ttf-jetbrains-mono-nerd",
+   "note": "The most popular coding font",
+   "default": true
+  },
+  {
+   "id": "fira-code",
+   "name": "Fira Code",
+   "family": "FiraCode Nerd Font",
+   "kind": "mono",
+   "src": "pkg:ttf-firacode-nerd",
+   "note": "Famous for its ligatures",
+   "default": true
+  },
+  {
+   "id": "cascadia-code",
+   "name": "Cascadia Code",
+   "family": "CaskaydiaCove Nerd Font",
+   "kind": "mono",
+   "src": "pkg:ttf-cascadia-code-nerd",
+   "note": "Windows Terminal's font, cursive italics",
+   "default": true
+  },
+  {
+   "id": "geist-mono",
+   "name": "Geist Mono",
+   "family": "GeistMono Nerd Font",
+   "kind": "mono",
+   "src": "pkg:otf-geist-mono-nerd",
+   "note": "Clean and modern, pairs with Geist",
+   "default": true
+  },
+  {
+   "id": "commit-mono",
+   "name": "Commit Mono",
+   "family": "CommitMono Nerd Font",
+   "kind": "mono",
+   "src": "pkg:otf-commit-mono-nerd",
+   "note": "Neutral, smart kerning",
+   "default": true
+  },
+  {
+   "id": "victor-mono",
+   "name": "Victor Mono",
+   "family": "VictorMono Nerd Font",
+   "kind": "mono",
+   "src": "pkg:ttf-victor-mono-nerd",
+   "note": "Narrow with cursive italics",
+   "default": false
+  },
+  {
+   "id": "iosevka",
+   "name": "Iosevka",
+   "family": "Iosevka Nerd Font",
+   "kind": "mono",
+   "src": "pkg:ttf-iosevka-nerd",
+   "note": "Slender, fits a lot on screen (big download)",
+   "default": false
+  },
+  {
+   "id": "hack",
+   "name": "Hack",
+   "family": "Hack Nerd Font",
+   "kind": "mono",
+   "src": "pkg:ttf-hack-nerd",
+   "note": "Classic, very legible",
+   "default": false
+  },
+  {
+   "id": "source-code-pro",
+   "name": "Source Code Pro",
+   "family": "SauceCodePro Nerd Font",
+   "kind": "mono",
+   "src": "pkg:ttf-sourcecodepro-nerd",
+   "note": "Adobe's coding font",
+   "default": false
+  },
+  {
+   "id": "ibm-plex-mono",
+   "name": "IBM Plex Mono",
+   "family": "BlexMono Nerd Font",
+   "kind": "mono",
+   "src": "pkg:ttf-ibmplex-mono-nerd",
+   "note": "Engineered, pairs with Plex Sans",
+   "default": false
+  },
+  {
+   "id": "martian-mono",
+   "name": "Martian Mono",
+   "family": "MartianMono Nerd Font",
+   "kind": "mono",
+   "src": "pkg:ttf-martian-mono-nerd",
+   "note": "Wide and futuristic",
+   "default": false
+  },
+  {
+   "id": "intel-one-mono",
+   "name": "Intel One Mono",
+   "family": "IntoneMono Nerd Font",
+   "kind": "mono",
+   "src": "pkg:ttf-intone-nerd",
+   "note": "Made for low-vision readability",
+   "default": false
+  },
+  {
+   "id": "0xproto",
+   "name": "0xProto",
+   "family": "0xProto Nerd Font",
+   "kind": "mono",
+   "src": "pkg:ttf-0xproto-nerd",
+   "note": "Distinctive, clear letterforms",
+   "default": false
+  },
+  {
+   "id": "lilex",
+   "name": "Lilex",
+   "family": "Lilex Nerd Font",
+   "kind": "mono",
+   "src": "pkg:ttf-lilex-nerd",
+   "note": "Ligatures, IBM Plex vibes",
+   "default": false
+  },
+  {
+   "id": "zed-mono",
+   "name": "Zed Mono",
+   "family": "ZedMono Nerd Font",
+   "kind": "mono",
+   "src": "pkg:ttf-zed-mono-nerd",
+   "note": "The Zed editor's font",
+   "default": false
+  },
+  {
+   "id": "google-sans-code",
+   "name": "Google Sans Code",
+   "family": "GoogleSansCode Nerd Font",
+   "kind": "mono",
+   "src": "pkg:ttf-googlesanscode-nerd",
+   "note": "Google's new coding font",
+   "default": false
+  },
+  {
+   "id": "space-mono",
+   "name": "Space Mono",
+   "family": "SpaceMono Nerd Font",
+   "kind": "mono",
+   "src": "pkg:ttf-space-mono-nerd",
+   "note": "Retro-futuristic",
+   "default": false
+  },
+  {
+   "id": "ubuntu-mono",
+   "name": "Ubuntu Mono",
+   "family": "UbuntuMono Nerd Font",
+   "kind": "mono",
+   "src": "pkg:ttf-ubuntu-mono-nerd",
+   "note": "Compact and friendly",
+   "default": false
+  },
+  {
+   "id": "fantasque",
+   "name": "Fantasque Sans Mono",
+   "family": "FantasqueSansM Nerd Font",
+   "kind": "mono",
+   "src": "pkg:ttf-fantasque-nerd",
+   "note": "Playful handwriting feel",
+   "default": false
+  }
+ ]
+}

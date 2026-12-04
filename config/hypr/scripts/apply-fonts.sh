@@ -2,18 +2,7 @@
 # Pushes UI_FONT / MONO_FONT / sizes from settings.env into every app.
 source "$(dirname "$0")/common.sh"
 
-ui="$UI_FONT"; mono="$MONO_FONT"; us="$UI_SIZE"; ms="$MONO_SIZE"
-
-# Waybar (px)
-mkdir -p "$HOME/.config/waybar"
-cat > "$HOME/.config/waybar/fonts.css" <<CSS
-/* written by apply-fonts.sh */
-* {
-    font-family: "$ui", "Symbols Nerd Font", sans-serif;
-    font-size: $((us + 2))px;
-    font-weight: 600;
-}
-CSS
+ui="$UI_FONT"; mono="$MONO_FONT"; lock="${LOCK_FONT:-$UI_FONT}"; us="$UI_SIZE"; ms="$MONO_SIZE"
 
 # Rofi
 mkdir -p "$HOME/.config/rofi"
@@ -43,10 +32,11 @@ cat > "$CACHE/hyprlock-fonts.conf" <<CONF
 \$font_ui = $ui
 \$font_ui_bold = $ui Bold
 \$font_mono = $mono
+\$font_lock = $lock
 CONF
 
 # Island
-printf '{ "ui": "%s", "mono": "%s", "size": %s }\n' "$ui" "$mono" "$us" > "$CACHE/fonts.json"
+printf '{ "ui": "%s", "mono": "%s", "lock": "%s", "size": %s }\n' "$ui" "$mono" "$lock" "$us" > "$CACHE/fonts.json"
 
 # GTK + Qt
 gsettings set org.gnome.desktop.interface font-name "$ui $us" 2>/dev/null
@@ -61,7 +51,6 @@ for f in "$HOME/.config/qt6ct/qt6ct.conf" "$HOME/.config/qt5ct/qt5ct.conf"; do
 done
 
 # Reload what can reload live
-pkill -SIGUSR2 -x waybar 2>/dev/null
 pkill -SIGUSR1 -x kitty 2>/dev/null
 pkill -SIGUSR2 -x ghostty 2>/dev/null
 exit 0

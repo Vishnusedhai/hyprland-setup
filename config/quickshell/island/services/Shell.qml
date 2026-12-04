@@ -46,7 +46,7 @@ Singleton {
 
     // ── Wallpaper sheet ────────────────────────────────────
     property bool rollerOpen: false
-    property string rollerMode: "walls"     // walls | themes
+    property string rollerMode: "walls"     // walls | themes | fonts
     function toggleRoller(mode) {
         popout = ""; expanded = false;
         const m = mode || "walls";

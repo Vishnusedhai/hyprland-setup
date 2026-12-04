@@ -64,6 +64,7 @@ ShellRoot {
         function clearAll(): void { Notifs.clearAll(); }
         function wallpapers(): void { Shell.toggleRoller("walls"); }
         function themes(): void { Shell.toggleRoller("themes"); }
+        function fonts(): void { Shell.toggleRoller("fonts"); }
         function closeWallpapers(): void { Shell.rollerOpen = false; }
         function popout(name: string): void { Shell.togglePopout(name, Shell.focusedScreen, 99999); }
         function brightness(percent: int): void { Power.showBrightness(percent); }

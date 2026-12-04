@@ -33,6 +33,8 @@ inter-font
 ttf-jetbrains-mono-nerd
 ttf-cascadia-code-nerd
 ttf-firacode-nerd
+otf-geist-mono-nerd
+otf-commit-mono-nerd
 ttf-nerd-fonts-symbols
 ttf-nerd-fonts-symbols-mono
 noto-fonts

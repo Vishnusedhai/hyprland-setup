@@ -27,7 +27,7 @@ Press `Super + /` on the desktop for a searchable version.
 | `Super` + `Alt` + `W` | Next wallpaper |
 | `Super` + `Ctrl` + `W` | Theme chooser |
 | `Super` + `Shift` + `T` | Toggle light / dark theme |
-| `Super` + `Shift` + `F` | Change fonts |
+| `Super` + `Shift` + `F` | Font chooser |
 | `Super` + `G` | Game mode (no blur/animations) |
 | `Super` + `Alt` + `N` | Night light on/off |
 | `Super` + `Shift` + `B` | Restart the shell (bar + island) |

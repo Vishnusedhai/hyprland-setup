@@ -30,6 +30,10 @@ fi
 step "Package lists match what doctor.sh checks"
 run python3 tests/packages.py
 
+step "Fonts and lock screen"
+run python3 tests/fonts.py
+run python3 tests/lockscreen.py
+
 step "Quickshell QML: lint against Quickshell 0.3.0, 0.3.1 and master"
 for api in tests/qml/api/*.json; do
     echo "  -- $(basename "$api" .json)"

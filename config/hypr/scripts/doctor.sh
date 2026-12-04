@@ -51,7 +51,14 @@ for f in "${fonts[@]}"; do
     name=${f%%:*}; pkg=${f##*:}
     fc-list 2>/dev/null | grep -qi "$name" && good "$name" || { bad "$name missing → package: $pkg"; missing_pkgs+=("$pkg"); }
 done
-fc-list 2>/dev/null | grep -qi "Google Sans Flex" && good "Google Sans Flex" || meh "Google Sans Flex not installed (Inter is used instead; install.sh downloads it)"
+# the fonts you picked (Super+Shift+F)
+UI_FONT="Google Sans Flex"; MONO_FONT="JetBrainsMono Nerd Font"; LOCK_FONT="Inter Display"
+[[ -r $HOME/.config/hyprisland/settings.env ]] && source "$HOME/.config/hyprisland/settings.env"
+for pair in "Interface:$UI_FONT" "Terminal:$MONO_FONT" "Lock screen:$LOCK_FONT"; do
+    slot=${pair%%:*}; fam=${pair#*:}
+    if fc-list : family 2>/dev/null | tr ',' '\n' | grep -qxF "$fam"; then good "$slot font: $fam"
+    else bad "$slot font \"$fam\" is not installed  → ~/.config/hypr/scripts/fonts.sh install --defaults"; fi
+done
 
 sec "Services"
 for s in NetworkManager power-profiles-daemon; do
@@ -90,10 +97,15 @@ if (( ${#missing_pkgs[@]} )); then
             if [[ -n $helper ]]; then "$helper" -S --needed --noconfirm "${aur[@]}"
             else meh "need an AUR helper for: ${aur[*]} (install.sh sets up yay)"; fi
         fi
+        bash "$(dirname "$0")/fonts.sh" install --defaults
         fc-cache -f >/dev/null 2>&1
         echo; echo "Run doctor.sh again to confirm."
         exit 0
     fi
+fi
+
+if (( FIX )) && (( problems )); then
+    sec "Fonts"; bash "$(dirname "$0")/fonts.sh" install --defaults && echo "   done"
 fi
 
 echo

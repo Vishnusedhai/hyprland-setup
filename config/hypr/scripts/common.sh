@@ -7,7 +7,8 @@ SETTINGS="$HOME/.config/hyprisland/settings.env"
 mkdir -p "$CACHE"
 
 # Defaults, then user settings
-UI_FONT="Google Sans Flex"; MONO_FONT="JetBrainsMono Nerd Font"; UI_SIZE=11; MONO_SIZE=12
+UI_FONT="Google Sans Flex"; MONO_FONT="JetBrainsMono Nerd Font"; LOCK_FONT="Inter Display"; UI_SIZE=11; MONO_SIZE=12
+LOCK_WALLPAPER=""; CLOCK_24H=1
 WALLPAPER_DIR="$HOME/Pictures/Wallpapers"
 TRANSITION="grow"; TRANSITION_FPS=60; TRANSITION_DURATION=1.4
 THEME_MODE="dark"; SCHEME="scheme-tonal-spot"; THEME="auto"
@@ -25,6 +26,7 @@ notify() {
         -h "string:x-hyprisland-icon:$icon" -h "string:x-hyprisland-tone:$tone" \
         -h "string:x-canonical-private-synchronous:hyprisland" \
         "$title" "$body" 2>/dev/null
+    return 0
 }
 
 # Talk to the island

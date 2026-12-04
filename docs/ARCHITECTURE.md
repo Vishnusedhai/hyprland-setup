@@ -22,6 +22,8 @@
 | Scripts | `config/hypr/scripts/` | Wallpapers, themes, fonts, screenshots, recording, game mode, session restore. `common.sh` holds the shared helpers and settings. |
 | Theme engine | `scripts/theme.sh`, `render-theme.py` | A theme is a small JSON palette (`config/hyprisland/themes/`). `render-theme.py` maps it onto ~58 Material roles, pushes any role that fails WCAG AA contrast until it passes, and renders the same templates matugen uses. So fixed themes and Auto go through one pipeline. |
 | Shell | `config/quickshell/island/` | Quickshell (QML). `services/` are singletons (theme, audio, network, Bluetooth, notifications, media, power). `bar/`, `island/`, `popouts/` and `roller/` (the sliding chooser) are the visible parts. `shell.qml` exposes an IPC target `island` that the scripts call. |
+| Lock screen | `scripts/lock.sh`, `scripts/render-lock.py`, `hyprlock.conf` | Every lock goes through `lock.sh` (Super+L, hypridle, before sleep). It scales each screen's wallpaper (or the lock wallpaper) to that screen once and caches it, finds the avatar, and has `render-lock.py` write a hyprlock config sized for each monitor. `hyprlock.conf` is only a fallback. `tests/lockscreen.py` checks the output against the option list taken from the hyprlock source. |
+| Fonts | `config/hyprisland/font-catalog.json`, `scripts/fonts.sh`, `apply-fonts.sh` | The catalog lists each font's family, kind (sans, display, mono) and source (a Google Fonts folder, installed per-user with a sparse clone, or an Arch package). `fonts.sh set <slot> <font>` installs if needed, saves `UI_FONT` / `MONO_FONT` / `LOCK_FONT`, and `apply-fonts.sh` pushes them to rofi, kitty, Ghostty, GTK, Qt, the island and hyprlock. |
 | Templates | `config/matugen/` | One template per app; output paths are in `config.toml`. |
 | Installer | `install.sh`, `packages/*.txt`, `scripts/doctor.sh` | Installs every package for the chosen host (repos + AUR), backs up existing configs, copies everything, keeps per-machine files on `--update`, then runs the doctor, which checks programs, Qt modules, fonts and services and can install anything missing. |
 
@@ -31,7 +33,7 @@
 qs -c island ipc call island <function> [args]
 ```
 
-`toggleCenter`, `openCenter`, `closeCenter`, `notifications`, `system`, `toggleDnd`, `clearAll`, `wallpapers`, `themes`,
+`toggleCenter`, `openCenter`, `closeCenter`, `notifications`, `system`, `toggleDnd`, `clearAll`, `wallpapers`, `themes`, `fonts`,
 `closeWallpapers`, `popout <name>`, `brightness <0-100>`, `mic <bool>`, `setRecording <bool>`, `setGamemode <bool>`, `ping`, `status`.
 
 ## Notifications

@@ -25,9 +25,21 @@ PanelWindow {
     readonly property string scripts: Quickshell.env("HOME") + "/.config/hypr/scripts/"
 
     // ── state ──
-    readonly property string mode: Shell.rollerMode           // walls | themes
+    readonly property string mode: Shell.rollerMode           // walls | themes | fonts
     property var themes: []
     property var walls: []
+    property var fontData: ({ current: {}, fonts: [] })        // from fonts.sh list
+    property string fontSlot: "ui"                             // ui | mono | lock
+    property int fi: 0                                         // selected font
+    property string busyText: ""                               // "Downloading Manrope…"
+    readonly property var fonts: {
+        const kinds = { ui: ["sans"], mono: ["mono"], lock: ["sans", "display", "mono"] }[fontSlot];
+        const all = fontData.fonts || [];
+        const out = [];
+        for (const k of kinds) for (const f of all) if (f.kind === k) out.push(f);
+        return out;
+    }
+    readonly property string currentFont: (fontData.current || {})[fontSlot] || ""
     property bool loading: false
     property int wi: 0                                         // selected wallpaper
     property int ti: 0                                         // selected theme
@@ -35,9 +47,9 @@ PanelWindow {
     property string output: ""                                 // "" = every screen
     readonly property var screenNames: Quickshell.screens.map(s => s.name)
 
-    readonly property var items: mode === "themes" ? themes : walls
+    readonly property var items: mode === "themes" ? themes : mode === "fonts" ? fonts : walls
     readonly property int count: items.length
-    readonly property int sel: mode === "themes" ? ti : wi
+    readonly property int sel: mode === "themes" ? ti : mode === "fonts" ? fi : wi
 
     // ── geometry (scales from the 768p side monitor to 1440p) ──
     readonly property real cardW: Math.round(Math.min(width * 0.46, 860, (height - 250) / 0.6))
@@ -67,12 +79,21 @@ PanelWindow {
         if (count === 0) return;
         const n = count;
         const v = ((i % n) + n) % n;
-        if (mode === "themes") ti = v; else wi = v;
+        if (mode === "themes") ti = v; else if (mode === "fonts") fi = v; else wi = v;
     }
     function move(d) { select(sel + d); }
 
     function apply(keepOpen) {
         if (count === 0) return;
+        if (mode === "fonts") {
+            const f = fonts[fi];
+            if (!f || fontSetProc.running) return;
+            busyText = f.installed ? "Applying " + f.name + "…" : "Downloading " + f.name + "…";
+            fontSetProc.command = [scripts + "fonts.sh", "set", fontSlot, f.id];
+            fontSetProc.running = true;
+            if (!keepOpen && f.installed) close();
+            return;
+        }
         if (mode === "themes") {
             const t = themes[ti];
             if (!t) return;
@@ -93,7 +114,23 @@ PanelWindow {
         while (i === sel) i = Math.floor(Math.random() * count);
         select(i);
     }
-    function switchMode() { Shell.rollerMode = mode === "themes" ? "walls" : "themes"; }
+    function switchMode(d) {
+        const order = ["walls", "themes", "fonts"];
+        Shell.rollerMode = order[(order.indexOf(mode) + (d || 1) + order.length) % order.length];
+    }
+    function setSlot(slot) { fontSlot = slot; pickCurrentFont(); }
+    function pickCurrentFont() {
+        const list = fonts;
+        fi = 0;
+        for (let i = 0; i < list.length; i++) if (list[i].family === currentFont) { fi = i; break; }
+    }
+    function refreshFonts() { if (!fontsProc.running) fontsProc.running = true; }
+    // Use the selected wallpaper on the lock screen
+    function setLockWallpaper() {
+        const w = walls[wi];
+        if (mode !== "walls" || !w) return;
+        Quickshell.execDetached([scripts + "lock.sh", "wallpaper", w.path]);
+    }
 
     function close() { Shell.rollerOpen = false; }
     function refreshThemes() { if (!themesProc.running) themesProc.running = true; }
@@ -109,6 +146,7 @@ PanelWindow {
     property bool mapped: false
     property bool pickCurrentWall: true     // on open, start at what is in use
     property bool pickCurrentTheme: true
+    property bool pickFontOnLoad: true
     onOpenChanged: {
         if (open) {
             unmap.stop();
@@ -118,6 +156,8 @@ PanelWindow {
             pickCurrentTheme = true;
             refreshThemes();
             refreshWalls();
+            pickFontOnLoad = true;
+            refreshFonts();
             focusTimer.restart();
         } else unmap.restart();
     }
@@ -155,6 +195,28 @@ PanelWindow {
                 } catch (e) {}
             }
         }
+    }
+    Process {
+        id: fontsProc
+        command: [chooser.scripts + "fonts.sh", "list"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    const d = JSON.parse(this.text);
+                    const prev = chooser.fonts[chooser.fi];
+                    chooser.fontData = d;
+                    if (chooser.pickFontOnLoad) { chooser.pickFontOnLoad = false; chooser.pickCurrentFont(); }
+                    else if (prev) {           // keep the selection on the same font after a refresh
+                        const list = chooser.fonts;
+                        for (let i = 0; i < list.length; i++) if (list[i].id === prev.id) { chooser.fi = i; break; }
+                    }
+                } catch (e) {}
+            }
+        }
+    }
+    Process {
+        id: fontSetProc
+        onExited: { chooser.busyText = ""; chooser.refreshFonts(); }
     }
     Process {
         id: wallsProc
@@ -203,7 +265,12 @@ PanelWindow {
             else if (k === Qt.Key_End) chooser.select(chooser.count - 1);
             else if (k === Qt.Key_Return || k === Qt.Key_Enter) chooser.apply(false);
             else if (k === Qt.Key_Space) chooser.apply(true);
-            else if (k === Qt.Key_Tab || k === Qt.Key_Backtab || k === Qt.Key_T) chooser.switchMode();
+            else if (k === Qt.Key_Tab || k === Qt.Key_T) chooser.switchMode(1);
+            else if (k === Qt.Key_Backtab) chooser.switchMode(-1);
+            else if (chooser.mode === "fonts" && k === Qt.Key_1) chooser.setSlot("ui");
+            else if (chooser.mode === "fonts" && k === Qt.Key_2) chooser.setSlot("mono");
+            else if (chooser.mode === "fonts" && k === Qt.Key_3) chooser.setSlot("lock");
+            else if (k === Qt.Key_L && chooser.mode === "walls") chooser.setLockWallpaper();
             else if (k === Qt.Key_R) chooser.randomPick();
             else if (k === Qt.Key_A && chooser.mode === "walls" && Theme.themeId !== "auto") { chooser.showAll = !chooser.showAll; chooser.pickCurrentWall = true; chooser.refreshWalls(); }
             else if (k === Qt.Key_S && chooser.screenNames.length > 1) {
@@ -238,7 +305,9 @@ PanelWindow {
                 Row {
                     spacing: 2
                     Repeater {
-                        model: [{ id: "walls", label: "Wallpapers", cp: Theme.ic.imageMultiple }, { id: "themes", label: "Themes", cp: Theme.ic.palette }]
+                        model: [{ id: "walls", label: "Wallpapers", cp: Theme.ic.imageMultiple },
+                                { id: "themes", label: "Themes", cp: Theme.ic.palette },
+                                { id: "fonts", label: "Fonts", cp: Theme.ic.font }]
                         delegate: Chip {
                             required property var modelData
                             cp: modelData.cp
@@ -255,6 +324,24 @@ PanelWindow {
                     cp: chooser.showAll ? Theme.ic.imageMultiple : Theme.ic.palette
                     text: chooser.showAll ? "All wallpapers" : Theme.themeName + " wallpapers"
                     onClicked: { chooser.showAll = !chooser.showAll; chooser.pickCurrentWall = true; chooser.refreshWalls(); }
+                }
+            }
+            GlassPill {
+                visible: chooser.mode === "fonts"
+                Row {
+                    spacing: 2
+                    Repeater {
+                        model: [{ id: "ui", label: "Interface", cp: Theme.ic.appWindow },
+                                { id: "mono", label: "Terminal", cp: Theme.ic.console },
+                                { id: "lock", label: "Lock screen", cp: Theme.ic.lock }]
+                        delegate: Chip {
+                            required property var modelData
+                            cp: modelData.cp
+                            text: modelData.label
+                            checked: chooser.fontSlot === modelData.id
+                            onClicked: chooser.setSlot(modelData.id)
+                        }
+                    }
                 }
             }
             GlassPill {
@@ -302,9 +389,12 @@ PanelWindow {
                     readonly property bool selected: rel === 0
                     readonly property bool shown: Math.abs(rel) <= chooser.reach && chooser.mapped
                     readonly property bool isTheme: chooser.mode === "themes"
-                    readonly property bool isCurrent: isTheme ? !!modelData.active : modelData.path === Theme.wallpaper
+                    readonly property bool isFont: chooser.mode === "fonts"
+                    readonly property bool isCurrent: isTheme ? !!modelData.active
+                                                    : isFont ? modelData.family === chooser.currentFont
+                                                    : modelData.path === Theme.wallpaper
                     readonly property string thumb: modelData.thumb || ""
-                    readonly property string full: isTheme ? (modelData.image || "") : (modelData.path || "")
+                    readonly property string full: isFont ? "" : isTheme ? (modelData.image || "") : (modelData.path || "")
                     readonly property real cx: strip.width / 2
 
                     visible: shown
@@ -367,6 +457,15 @@ PanelWindow {
                                 }
 
                                 Rectangle { anchors.fill: parent; color: Theme.surfaceContainer }
+                                // fonts: a live specimen instead of a picture
+                                FontCard {
+                                    anchors.fill: parent
+                                    visible: card.isFont
+                                    entry: card.isFont ? card.modelData : null
+                                    slot: chooser.fontSlot
+                                    selected: card.selected
+                                    skew: chooser.skew
+                                }
                                 Image {
                                     id: thumbImg
                                     anchors.fill: parent
@@ -472,7 +571,10 @@ PanelWindow {
                 anchors.centerIn: parent
                 Label {
                     leftPadding: 8; rightPadding: 8
-                    text: chooser.loading ? "Loading…" : (chooser.mode === "themes" ? "No themes found" : "No wallpapers here yet. Add images to ~/Pictures/Wallpapers")
+                    text: chooser.loading ? "Loading…"
+                        : chooser.mode === "themes" ? "No themes found"
+                        : chooser.mode === "fonts" ? "Loading fonts…"
+                        : "No wallpapers here yet. Add images to ~/Pictures/Wallpapers"
                     size: 13
                     color: Theme.fgSurface
                 }
@@ -501,8 +603,13 @@ PanelWindow {
                         width: Math.min(implicitWidth, chooser.cardW * 0.7)
                     }
                     Label {
-                        text: chooser.mode === "themes"
+                        text: chooser.busyText !== "" ? chooser.busyText
+                              : chooser.mode === "themes"
                               ? (info.cur ? (info.cur.desc || "") : "")
+                              : chooser.mode === "fonts"
+                              ? (info.cur ? ({ ui: "Interface", mono: "Terminal", lock: "Lock screen" }[chooser.fontSlot]
+                                   + "  ·  " + (info.cur.installed ? "installed" : "not installed, downloads when applied")
+                                   + "  ·  " + (chooser.sel + 1) + " of " + chooser.count) : "")
                               : (chooser.sel + 1) + " of " + chooser.count
                                 + (chooser.output !== "" ? "  ·  " + chooser.output : (chooser.screenNames.length > 1 ? "  ·  all screens" : ""))
                         size: 12
@@ -534,14 +641,22 @@ PanelWindow {
             y: info.y + info.height + 14
             spacing: 16
             Repeater {
-                model: [
+                model: chooser.mode === "fonts" ? [
+                    { k: "← →", t: "browse" },
+                    { k: "1 2 3", t: "interface · terminal · lock" },
+                    { k: "Enter", t: "apply" },
+                    { k: "Space", t: "try" },
+                    { k: "Tab", t: "wallpapers" },
+                    { k: "Esc", t: "close" }
+                ] : [
                     { k: "← →", t: "browse" },
                     { k: "Enter", t: "apply" },
                     { k: "Space", t: "try" },
-                    { k: "Tab", t: chooser.mode === "themes" ? "wallpapers" : "themes" },
+                    { k: "Tab", t: chooser.mode === "themes" ? "fonts" : "themes" },
                     { k: "R", t: "random" },
+                    { k: "L", t: chooser.mode === "walls" ? "lock screen" : "" },
                     { k: "Esc", t: "close" }
-                ]
+                ].filter(h => h.t !== "")
                 delegate: Row {
                     required property var modelData
                     spacing: 6

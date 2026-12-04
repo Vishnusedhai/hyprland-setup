@@ -147,25 +147,6 @@ else
     ok "fzf-tab already present"
 fi
 
-# ── Google Sans Flex (Pixel's UI font, open source under OFL) ─
-step "Google Sans Flex font"
-if fc-list 2>/dev/null | grep -qi "Google Sans Flex"; then
-    ok "already installed"
-else
-    fdir="$HOME/.local/share/fonts/GoogleSansFlex"
-    tmp="$(mktemp -d)"
-    if git clone --depth 1 --filter=blob:none --sparse https://github.com/google/fonts "$tmp/gf" >/dev/null 2>&1 \
-        && git -C "$tmp/gf" sparse-checkout set ofl/googlesansflex >/dev/null 2>&1 \
-        && compgen -G "$tmp/gf/ofl/googlesansflex/*.ttf" >/dev/null; then
-        mkdir -p "$fdir" && cp "$tmp/gf/ofl/googlesansflex/"*.ttf "$fdir/" && fc-cache -f "$fdir" >/dev/null 2>&1
-        ok "installed to ~/.local/share/fonts/GoogleSansFlex"
-    else
-        warn "couldn't download it automatically — get it from fonts.google.com/specimen/Google+Sans+Flex"
-        warn "and put the .ttf in ~/.local/share/fonts (Inter is used until then)"
-    fi
-    rm -rf "$tmp"
-fi
-
 # ── Backup ──────────────────────────────────────────────────
 step "Backing up your current configs → ${BACKUP/#$HOME/~}"
 mkdir -p "$BACKUP"
@@ -205,6 +186,16 @@ fi
 # Old small thumbnails (before the sliding chooser) are no longer used
 find "$HOME/.cache/hyprisland/thumbs" -maxdepth 1 -name '*.jpg' ! -name '*-960.jpg' -delete 2>/dev/null || true
 grep -q '^THEME=' "$CFG/hyprisland/settings.env" || printf '\n# Theme: "auto" (from wallpaper) or a theme id from ~/.config/hyprisland/themes\nTHEME="auto"\n' >> "$CFG/hyprisland/settings.env"
+grep -q '^LOCK_FONT=' "$CFG/hyprisland/settings.env" || printf '\n# Lock screen clock font (Super+Shift+F → Lock screen)\nLOCK_FONT="Inter Display"\n' >> "$CFG/hyprisland/settings.env"
+grep -q '^LOCK_WALLPAPER=' "$CFG/hyprisland/settings.env" || printf '\n# Lock screen picture: "" = same as the desktop (or press L in the wallpaper chooser)\nLOCK_WALLPAPER=""\nCLOCK_24H=1\n' >> "$CFG/hyprisland/settings.env"
+
+# ── Fonts: the recommended set from the font catalog (Google Fonts go to ~/.local/share/fonts) ──
+step "Fonts"
+if bash "$CFG/hypr/scripts/fonts.sh" install --defaults >/dev/null 2>&1; then
+    ok "$(python3 -c 'import json,sys; print(sum(1 for f in json.load(open(sys.argv[1]))["fonts"] if f.get("default")))' "$CFG/hyprisland/font-catalog.json") fonts ready (more in Super+Shift+F)"
+else
+    warn "some fonts couldn't be downloaded; get them later from the font chooser (Super+Shift+F)"
+fi
 # If Google Sans Flex isn't installed, fall back to Inter
 if ! fc-list 2>/dev/null | grep -qi "Google Sans Flex"; then
     sed -i 's/^UI_FONT="Google Sans Flex"/UI_FONT="Inter"/' "$CFG/hyprisland/settings.env"

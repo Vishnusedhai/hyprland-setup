@@ -26,9 +26,15 @@ chooser) is written from scratch in [Quickshell](https://quickshell.org).
 - **Bar** (built in Quickshell): a floating glass pill with launcher and chooser buttons (palette: left click wallpapers, right click themes), workspace dots (the active one stretches into a pill), system tray, notification bell, **Wi-Fi**, **Bluetooth**, **volume**, **brightness** and **battery** (laptop), control center and power. Click Wi-Fi, Bluetooth, volume, battery or power to open a drop-down panel: pick and join Wi-Fi networks (with password), connect Bluetooth devices, change output device and mic, power profiles, and lock/sleep/restart.
 - **Sliding chooser** (`Super + W` wallpapers, `Super + Ctrl + W` themes, `Tab` switches): Omarchy-style. A row of slanted slices floats over your blurred desktop, the selected one opens into a big preview, and the rest slide past as you browse with the arrows or the mouse wheel. Themes: 12 hand-tuned ones (Catppuccin Mocha & Latte, Tokyo Night, Gruvbox, Nord, Rosé Pine & Dawn, Dracula, Everforest, Kanagawa, One Dark, Monochrome) plus **Auto**, which builds a Material You palette from your wallpaper. Every theme has its own wallpaper folder (two matching wallpapers are included for each), and each theme remembers which wallpaper you last used with it. On the PC you can set a different wallpaper per monitor.
 - **Live theming**: Hyprland borders, the bar, the island, rofi, kitty, Ghostty, the lock screen, the SDDM login, GTK and Qt apps, starship, fzf, btop and cava all follow the wallpaper. Light and dark modes are supported.
-- **Custom fonts**: `Super + Shift + F` changes the interface and terminal fonts everywhere at once.
+- **Apple-style lock screen**: your wallpaper sharp and full-screen, the date and a big clock at the top in an Apple-like font (Inter Display by default), now playing under the clock, and your picture, name and a frosted password pill at the bottom. Sleep / Restart / Shut Down are one click away. It is generated for each screen at lock time, so the 1440p and 768p monitors both get a properly sized clock. Use your desktop wallpaper or pick a separate one (`L` in the wallpaper chooser).
+- **48 popular fonts, one chooser**: the Fonts tab of the sliding chooser (`Super + Shift + F`) shows each font as a live specimen. Pick separate fonts for the **interface** (Inter, Inter Display, Google Sans, Geist, Manrope, Plus Jakarta Sans, Poppins, Outfit, Figtree…), the **terminal** (JetBrains Mono, Fira Code, Cascadia Code, Geist Mono, Commit Mono, Iosevka, Victor Mono… all Nerd Fonts with icons) and the **lock-screen clock** (plus display fonts like Bricolage Grotesque, Unbounded and Bebas Neue). Fonts you don't have yet download when you pick them.
 - **zsh**: starship prompt in wallpaper colors, autosuggestions, syntax highlighting, fzf-tab, zoxide, eza and bat. fastfetch shows **your wallpaper** as its logo.
 - **Extras**: hyprlock and hypridle, the SDDM theme, clipboard history, emoji picker, color picker, screenshots with freeze and annotate, a hardware screen recorder (iGPU), game mode, night light, a keybind cheatsheet, a power menu, and **session restore after a power cut or crash**.
+
+<p align="center">
+  <img src="docs/assets/lockscreen.png" alt="Lock screen" width="90%">
+  <br><sub>The lock screen (a preview drawn from the same layout; the real one is rendered by hyprlock).</sub>
+</p>
 
 <p align="center">
   <img src="docs/assets/themes.png" alt="The 12 themes with their wallpapers and palettes" width="90%">
@@ -100,7 +106,7 @@ Set `MAIN` (1440p) and `SIDE` (small screen), then run `hyprctl reload`. If the 
 | `Super + Ctrl + W` | **Theme chooser** (same keys) |
 | `Super + Shift + W` / `Super + Alt + W` | Random / next wallpaper |
 | `Super + Shift + T` | Light ↔ dark theme |
-| `Super + Shift + F` | Change fonts |
+| `Super + Shift + F` | **Font chooser** (`1` interface, `2` terminal, `3` lock screen; ←→ browse, Enter apply) |
 | `Super + A` | Island control center |
 | `Super + N` | Island notifications (`Shift` = do not disturb) |
 | `Super + I` | Island system monitor + calendar |
@@ -124,7 +130,7 @@ Set `MAIN` (1440p) and `SIDE` (small screen), then run `hyprctl reload`. If the 
 
 | What | Where |
 |---|---|
-| Fonts, theme, wallpaper folder, transition, light/dark, Auto color style | `~/.config/hyprisland/settings.env` |
+| Fonts, theme, lock wallpaper, 12/24-hour clock, wallpaper folder, transition, light/dark, Auto color style | `~/.config/hyprisland/settings.env` |
 | Themes | `~/.config/hyprisland/themes/*.json` |
 | Your own Hyprland binds and options (never overwritten) | `~/.config/hypr/user.lua` |
 | Monitors, GPU settings, gestures | `~/.config/hypr/host.lua` |
@@ -138,6 +144,10 @@ Set `MAIN` (1440p) and `SIDE` (small screen), then run `hyprctl reload`. If the 
 **More wallpapers:** drop images (jpg/png/webp/gif) into `~/Pictures/Wallpapers` (shown in Auto), or into a theme's folder `~/Pictures/Wallpapers/themes/<theme-id>/` (for example `themes/tokyo-night/`) so they appear when that theme is active. Thumbnails are made automatically.
 
 **Themes:** pick one with `Super + Ctrl + W` (or `Tab` in the wallpaper chooser). Fixed themes keep their colors whatever the wallpaper, and Auto re-colors from the wallpaper. `Super + Shift + T` flips light/dark: in Auto it switches mode, and for themes with a twin it jumps to it (Mocha ↔ Latte, Rosé Pine ↔ Dawn). Every theme is checked so text always passes WCAG AA contrast.
+
+**Fonts:** `Super + Shift + F` opens the Fonts tab. From a terminal: `fonts.sh set ui manrope`, `fonts.sh set mono geist-mono`, `fonts.sh set lock bricolage`, `fonts.sh size ui 12`. Any font you install yourself works too: `fonts.sh set ui "Font Family Name"`. The list lives in `~/.config/hyprisland/font-catalog.json`.
+
+**Lock screen:** `Super + L`. In the wallpaper chooser, `L` puts the selected picture on the lock screen (`lock.sh wallpaper reset` goes back to the desktop wallpaper). Put a square photo at `~/.face` to replace the letter avatar. `CLOCK_24H=0` in `settings.env` gives a 12-hour clock. The layout is in `~/.config/hypr/scripts/render-lock.py`.
 
 **Make your own theme:** copy any file in `~/.config/hyprisland/themes/`, change the colors (`base`, `surface0-2`, `text`, `accent` ...), save it as `my-theme.json`, and create `~/Pictures/Wallpapers/themes/my-theme/`. It shows up in the theme chooser.
 
