@@ -93,7 +93,7 @@ check "Auto lists every wallpaper" '[[ $(bash $S/wall-list.sh current | wc -l) -
 check "unknown theme is rejected" '! bash $S/theme.sh set nope >/dev/null 2>&1'
 
 echo "== chooser data"
-check "thumbnails are 960x600" 'bash $S/wall-list.sh all | head -1 | cut -f2 | grep -q -- "-960.jpg$"'
+check "thumbnails are 960x600" 'bash $S/wall-list.sh all 2>/dev/null | head -1 | cut -f2 | grep -q -- "-960.jpg$"'
 check "theme list gives each theme a full-size image" 'bash $S/theme.sh list | python3 -c "import json,sys,os; t=json.load(sys.stdin); assert all(x[\"image\"] and os.path.exists(x[\"image\"]) for x in t[1:]), t"'
 check "theme list thumbs exist" 'bash $S/theme.sh list | python3 -c "import json,sys,os; t=json.load(sys.stdin); assert all(os.path.exists(x[\"thumb\"]) for x in t[1:])"'
 echo "== toasts"
@@ -129,7 +129,8 @@ bash $S/lock.sh prepare >/dev/null 2>&1
 check "lock pictures made for both screens at their resolution" '[[ -s $C/lock/DP-1.jpg && -s $C/lock/HDMI-A-1.jpg ]] && [[ $(magick identify -format %w $C/lock/HDMI-A-1.jpg 2>/dev/null || identify -format %w $C/lock/HDMI-A-1.jpg) == 1366 ]]'
 bash $S/lock.sh >/dev/null 2>&1
 check "lock.sh renders a per-monitor config and starts hyprlock with it" 'grep -q "hyprlock --config $C/lock/hyprlock.conf" $LOG && grep -q "monitor = HDMI-A-1" $C/lock/hyprlock.conf'
-check "lock screen uses the chosen lock font" 'grep -q "font_family = Inter Display" $C/lock/hyprlock.conf'
+lockfont=$(sed -n 's/^LOCK_FONT="\(.*\)"$/\1/p' $HOME/.config/hyprisland/settings.env)
+check "lock screen uses the chosen lock font ($lockfont)" 'grep -q "font_family = $lockfont" $C/lock/hyprlock.conf'
 if python3 -c 'import PIL' 2>/dev/null; then
   check "glass clock: a picture per screen, redrawn by lock-clock.sh" '[[ -s $C/lock/clock-DP-1.png && -s $C/lock/clock-HDMI-A-1.png ]] && grep -q "reload_cmd = .*lock-clock.sh DP-1" $C/lock/hyprlock.conf'
   h1=$(python3 -c "from PIL import Image; print(Image.open(\"$C/lock/clock-DP-1.png\").size[1])")
