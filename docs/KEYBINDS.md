@@ -111,6 +111,9 @@ Press `Super + /` on the desktop for a searchable version.
 | `Audio Mic Mute` | Mute mic |
 | `Mon Brightness Up` | Brightness up |
 | `Mon Brightness Down` | Brightness down |
+| `Kbd Brightness Up` | Keyboard light up |
+| `Kbd Brightness Down` | Keyboard light down |
+| `Kbd Light On Off` | Keyboard light on/off |
 | `Audio Play` | Play / pause |
 | `Audio Pause` | Play / pause |
 | `Audio Next` | Next track |

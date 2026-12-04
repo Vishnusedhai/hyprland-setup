@@ -20,6 +20,18 @@ case "\$1" in
 esac
 exit 0
 H
+# fake laptop keyboard light with 3 levels (like most ThinkPads/Dells)
+cat > "$T/bin/brightnessctl" <<B
+#!/bin/sh
+st=$T/kbd-level; [ -f \$st ] || echo 1 > \$st
+case "\$*" in
+  *--list*) [ -f $T/no-kbd ] || echo "tpacpi::kbd_backlight,leds,\$(cat \$st),33%,3" ;;
+  *" get") cat \$st ;;
+  *" max") echo 3 ;;
+  *" set "*) eval "v=\\\${\$#}"; echo "\$v" > \$st ;;
+esac
+exit 0
+B
 chmod +x "$T/bin"/*
 export PATH="$T/bin:$PATH"
 S=$HOME/.config/hypr/scripts; C=$HOME/.cache/hyprisland
@@ -133,6 +145,25 @@ bash $S/lock.sh wallpaper "$custom" >/dev/null 2>&1
 check "custom lock wallpaper is saved and used" 'grep -q "^LOCK_WALLPAPER=\"$custom\"" $HOME/.config/hyprisland/settings.env && grep -q "01-aurora-teal" $C/lock/DP-1.jpg.key'
 bash $S/lock.sh wallpaper reset >/dev/null 2>&1
 check "reset goes back to the desktop wallpaper" 'grep -q "^LOCK_WALLPAPER=\"\"" $HOME/.config/hyprisland/settings.env && ! grep -q "01-aurora-teal" $C/lock/DP-1.jpg.key'
+
+echo "== keyboard light"
+K=$S/kbd-light.sh; lvl() { cat $T/kbd-level; }
+check "finds the keyboard light and reports level/max" '[[ "$(bash $K)" == "1 3" && "$(bash $K device)" == "tpacpi::kbd_backlight" ]]'
+: > $LOG; bash $K up
+check "up: one hardware step brighter, shown in the island" '[[ $(lvl) == 2 ]] && grep -q "ipc call island kbdLight 2 3" $LOG'
+bash $K up; bash $K up
+check "never goes past the maximum" '[[ $(lvl) == 3 ]]'
+bash $K toggle; a=$(lvl); bash $K toggle; b=$(lvl)
+check "toggle: off, then back to the last level" '[[ $a == 0 && $b == 3 ]]'
+bash $K cycle
+check "cycle wraps from max to off" '[[ $(lvl) == 0 ]]'
+bash $K set 2; bash $K save-off; a=$(lvl); bash $K restore; b=$(lvl)
+check "idle turns it off and activity brings it back" '[[ $a == 0 && $b == 2 ]]'
+bash $K set 100%
+check "set accepts percentages" '[[ $(lvl) == 3 ]]'
+touch $T/no-kbd; : > $LOG
+check "no keyboard light: exits non-zero with a friendly toast on key press" '! bash $K up && grep -q "No keyboard backlight" $LOG'
+rm -f $T/no-kbd
 
 echo
 echo "$pass passed, $fail failed"

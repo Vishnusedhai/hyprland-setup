@@ -138,6 +138,17 @@ Item {
                 value: Power.brightness
                 onMoved: v => Power.setBrightness(v)
             }
+            // keyboard backlight (only on laptops that have one); click the icon to switch it off/on
+            Slider {
+                visible: Power.hasKbd
+                width: parent.width
+                dark: true
+                cp: Power.kbdLevel > 0 ? Theme.ic.kbdLight : Theme.ic.kbdLightOff
+                value: Power.kbdValue
+                muted: Power.kbdLevel === 0
+                onMoved: v => Power.setKbd(v)
+                onIconClicked: Power.toggleKbd()
+            }
         }
 
         // ── Notifications ──

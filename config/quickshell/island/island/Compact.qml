@@ -109,7 +109,7 @@ Item {
         }
         // volume / brightness / mic / charging / workspace: icon (+ word)
         Row {
-            visible: ["volume", "brightness", "mic", "charging", "workspace"].indexOf(c.kind) >= 0
+            visible: ["volume", "brightness", "kbd", "mic", "charging", "workspace"].indexOf(c.kind) >= 0
             anchors.verticalCenter: parent.verticalCenter
             spacing: 6
             Icon {
@@ -118,6 +118,7 @@ Item {
                 color: c.kind === "charging" ? Theme.green : (c.kind === "mic" && Shell.activityFlag) ? Theme.red : Theme.islandFg
                 cp: c.kind === "volume" ? Theme.volumeIcon(Shell.activityValue, Shell.activityFlag)
                   : c.kind === "brightness" ? Theme.ic.brightness
+                  : c.kind === "kbd" ? (Shell.activityFlag ? Theme.ic.kbdLightOff : Theme.ic.kbdLight)
                   : c.kind === "mic" ? (Shell.activityFlag ? Theme.ic.micOff : Theme.ic.mic)
                   : c.kind === "charging" ? (Shell.activityFlag ? Theme.ic.bolt : Theme.ic.batFull)
                   : Theme.ic.monitor
@@ -164,7 +165,7 @@ Item {
         }
         // level bar
         Rectangle {
-            visible: c.kind === "volume" || c.kind === "brightness"
+            visible: c.kind === "volume" || c.kind === "brightness" || c.kind === "kbd"
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             width: 86; height: 5; radius: 2.5

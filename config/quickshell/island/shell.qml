@@ -68,6 +68,7 @@ ShellRoot {
         function closeWallpapers(): void { Shell.rollerOpen = false; }
         function popout(name: string): void { Shell.togglePopout(name, Shell.focusedScreen, 99999); }
         function brightness(percent: int): void { Power.showBrightness(percent); }
+        function kbdLight(level: int, max: int): void { Power.showKbd(level, max); }
         function mic(muted: bool): void { Shell.flash("mic", muted ? 0 : 1, muted); }
         function setRecording(on: bool): void { Toggles.recording = on; }
         function setGamemode(on: bool): void { Toggles.game = on; }

@@ -110,7 +110,7 @@ Singleton {
         home: 0xF02DC, monitor: 0xF0379, eye: 0xF0208, image: 0xF02E9,
         auto: 0xF0068, shuffle: 0xF049D, imageMultiple: 0xF02F9, sunMoon: 0xF050E, monitors: 0xF0379,
         info: 0xF02FC, alert: 0xF0028, font: 0xF06D6, checkCircle: 0xF05E0, swatch: 0xF08B5, video: 0xF0567,
-        download: 0xF01DA, console: 0xF018D, appWindow: 0xF0614, letterCase: 0xF0B34, trash: 0xF0A79, copy: 0xF018F, wallpaper: 0xF0E09, screenshot: 0xF0E51
+        download: 0xF01DA, kbdLight: 0xF030C, kbdLightOff: 0xF0310, console: 0xF018D, appWindow: 0xF0614, letterCase: 0xF0B34, trash: 0xF0A79, copy: 0xF018F, wallpaper: 0xF0E09, screenshot: 0xF0E51
     })
 
     // Icon for a notification: our own hint, a Theme.ic key, or a freedesktop icon name

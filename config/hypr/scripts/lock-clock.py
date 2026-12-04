@@ -3,7 +3,7 @@
 that fades a little toward the bottom (so the wallpaper glows through) and a soft light halo.
 hyprlock shows it with an image widget and reloads it when the minute changes (see lock-clock.sh).
 
-  lock-clock.py OUT.png TEXT --family Poppins --weight 700 --height 180 [--tint '#c6a0f6'] [--scale 2]
+  lock-clock.py OUT.png TEXT --family Nunito --weight 900 --height 180 [--tint '#c6a0f6'] [--scale 2]
 """
 import argparse, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -11,8 +11,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ap = argparse.ArgumentParser()
 ap.add_argument("out")
 ap.add_argument("text")
-ap.add_argument("--family", default="Poppins")
-ap.add_argument("--weight", type=int, default=700)
+ap.add_argument("--family", default="Nunito")
+ap.add_argument("--weight", type=int, default=900)
 ap.add_argument("--height", type=int, default=180, help="digit height in logical px")
 ap.add_argument("--tint", default="#c6a0f6")
 ap.add_argument("--scale", type=float, default=2.0, help="render this many times larger for sharpness")

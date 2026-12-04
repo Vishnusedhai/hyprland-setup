@@ -155,7 +155,7 @@ case ${1:-} in
         "$SCRIPTS/apply-fonts.sh"; notify "Font size" "${2/ui/Interface}: ${3}pt" font ;;
     reset)
         set_setting UI_FONT "Google Sans Flex"; set_setting MONO_FONT "JetBrainsMono Nerd Font"
-        set_setting LOCK_FONT "Poppins"; set_setting UI_SIZE 11; set_setting MONO_SIZE 12
-        "$SCRIPTS/apply-fonts.sh"; notify "Fonts reset" "Google Sans Flex · JetBrains Mono · Poppins" font ;;
+        set_setting LOCK_FONT "Nunito"; set_setting LOCK_CLOCK_WEIGHT 900; set_setting UI_SIZE 11; set_setting MONO_SIZE 12
+        "$SCRIPTS/apply-fonts.sh"; notify "Fonts reset" "Google Sans Flex · JetBrains Mono · Nunito" font ;;
     *) sed -n '2,13p' "$0"; exit 1 ;;
 esac

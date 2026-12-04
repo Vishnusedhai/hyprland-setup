@@ -23,11 +23,17 @@ First public release.
 - Hyprland, the shell, kitty, Ghostty, rofi, GTK, Qt, hyprlock, SDDM, starship, fzf, btop and cava follow the theme live.
 
 ### Lock screen
-- Apple-style hyprlock: sharp wallpaper, date and a big glass clock at the top (bold digits with a white-to-accent
+- Apple-style hyprlock: sharp wallpaper, date and a big glass clock at the top (rounded Nunito Black digits with a white-to-accent
   gradient and soft glow, drawn by `lock-clock.py` and redrawn each minute), now playing, avatar, name and a frosted
   password pill at the bottom, clickable Sleep / Restart / Shut Down, battery status.
 - Generated per monitor at lock time (`lock.sh` + `render-lock.py`) so every screen gets a properly sized clock.
 - Separate lock wallpaper (`L` in the chooser), `~/.face` avatar or a letter avatar in the theme color, 12/24-hour clock.
+
+### Keyboard light
+- Laptop keyboard backlight in the island: a slider on the Home page (snaps to the keyboard's real levels,
+  icon click toggles), an OSD when you use the Fn keys, and `XF86KbdBrightnessUp/Down/LightOnOff` binds.
+- Turns off after 2 idle minutes and comes back when you touch the laptop. `kbd-light.sh` works with any
+  `*::kbd_backlight` LED through brightnessctl; the doctor explains missing drivers.
 
 ### Fonts
 - Catalog of 48 popular fonts: 23 interface, 6 display, 19 Nerd Font terminal fonts.

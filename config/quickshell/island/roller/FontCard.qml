@@ -166,7 +166,7 @@ Item {
                     text: Qt.formatTime(clock.now, "hh:mm")
                     font.family: fc.family
                     font.pixelSize: Math.round(fc.height * 0.36)
-                    font.weight: Font.Bold
+                    font.weight: Font.Black
                     color: "white"
                 }
                 MultiEffect {

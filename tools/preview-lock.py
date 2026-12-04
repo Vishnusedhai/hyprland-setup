@@ -36,11 +36,14 @@ def ctext(y_top, s, font, fill, tracking=0):
     else:
         d.text((W / 2, y_top), s, font=font, fill=fill, anchor="ma")
 # date + clock (top), sizes from render-lock.py at k=1 (pt → px ≈ 1.33)
-ctext(96, "Friday 4 December", ImageFont.truetype(fc("Poppins:weight=180"), 29), (255, 255, 255, 220))
+datef = ImageFont.truetype(fc("Nunito:weight=200"), 29)
+try: datef.set_variation_by_axes([700])        # variable font: semibold-ish like hyprlock's font_weight=600 markup
+except Exception: pass
+ctext(96, "Friday 4 December", datef, (255, 255, 255, 220))
 # the glass clock is the real lock-clock.py picture
 clock_png = "/tmp/hyprisland-preview-clock.png"
 subprocess.run([sys.executable, os.path.join(root, "config/hypr/scripts/lock-clock.py"), clock_png, "22:41",
-                "--family", "Poppins", "--weight", "700", "--height", "158", "--tint", TINT], check=True)
+                "--family", "Nunito", "--weight", "900", "--height", "158", "--tint", TINT], check=True)
 clk = Image.open(clock_png); clk = clk.resize((clk.width // 2, clk.height // 2), Image.LANCZOS)
 digits_top = 96 + round(22 * 2.0) + 12          # same as render-lock.py
 img.alpha_composite(clk, ((W - clk.width) // 2, digits_top - round(158 * 0.22)))

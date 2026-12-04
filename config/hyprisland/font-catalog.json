@@ -106,7 +106,7 @@
    "family": "Poppins",
    "kind": "sans",
    "src": "gf:ofl/poppins",
-   "note": "Bold geometric digits; the lock clock default",
+   "note": "The most popular geometric sans",
    "default": true
   },
   {
@@ -151,7 +151,7 @@
    "family": "Nunito",
    "kind": "sans",
    "src": "gf:ofl/nunito",
-   "note": "Fully rounded, soft",
+   "note": "Fully rounded and soft; the lock clock default (Black)",
    "default": true
   },
   {

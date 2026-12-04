@@ -10,7 +10,7 @@ source "$LOCKDIR/clock.env" 2>/dev/null
 if [[ ${H12:-0} == 1 ]]; then now=$(date +%-I:%M); else now=$(date +%H:%M); fi
 stamp="$now|$h|${FAMILY:-}|${WEIGHT:-}|${TINT:-}"
 if [[ ! -s $png || "$(cat "$png.stamp" 2>/dev/null)" != "$stamp" ]]; then
-    python3 "$(dirname "$0")/lock-clock.py" "$png" "$now" --family "${FAMILY:-Poppins}" --weight "${WEIGHT:-700}" \
+    python3 "$(dirname "$0")/lock-clock.py" "$png" "$now" --family "${FAMILY:-Nunito}" --weight "${WEIGHT:-900}" \
         --height "$h" --tint "${TINT:-#c6a0f6}" 2>/dev/null && echo "$stamp" > "$png.stamp"
 fi
 echo "$png"

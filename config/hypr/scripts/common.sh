@@ -7,8 +7,8 @@ SETTINGS="$HOME/.config/hyprisland/settings.env"
 mkdir -p "$CACHE"
 
 # Defaults, then user settings
-UI_FONT="Google Sans Flex"; MONO_FONT="JetBrainsMono Nerd Font"; LOCK_FONT="Poppins"; UI_SIZE=11; MONO_SIZE=12
-LOCK_WALLPAPER=""; CLOCK_24H=1; LOCK_CLOCK_STYLE="glass"; LOCK_CLOCK_WEIGHT=700
+UI_FONT="Google Sans Flex"; MONO_FONT="JetBrainsMono Nerd Font"; LOCK_FONT="Nunito"; UI_SIZE=11; MONO_SIZE=12
+LOCK_WALLPAPER=""; CLOCK_24H=1; LOCK_CLOCK_STYLE="glass"; LOCK_CLOCK_WEIGHT=900
 WALLPAPER_DIR="$HOME/Pictures/Wallpapers"
 TRANSITION="grow"; TRANSITION_FPS=60; TRANSITION_DURATION=1.4
 THEME_MODE="dark"; SCHEME="scheme-tonal-spot"; THEME="auto"

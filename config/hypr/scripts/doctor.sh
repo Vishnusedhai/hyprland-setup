@@ -54,7 +54,7 @@ for f in "${fonts[@]}"; do
     fc-list 2>/dev/null | grep -qi "$name" && good "$name" || { bad "$name missing → package: $pkg"; missing_pkgs+=("$pkg"); }
 done
 # the fonts you picked (Super+Shift+F)
-UI_FONT="Google Sans Flex"; MONO_FONT="JetBrainsMono Nerd Font"; LOCK_FONT="Poppins"
+UI_FONT="Google Sans Flex"; MONO_FONT="JetBrainsMono Nerd Font"; LOCK_FONT="Nunito"
 [[ -r $HOME/.config/hyprisland/settings.env ]] && source "$HOME/.config/hyprisland/settings.env"
 for pair in "Interface:$UI_FONT" "Terminal:$MONO_FONT" "Lock screen:$LOCK_FONT"; do
     slot=${pair%%:*}; fam=${pair#*:}
@@ -80,6 +80,14 @@ if [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]]; then
     pgrep -x awww-daemon >/dev/null || pgrep -x swww-daemon >/dev/null && good "wallpaper daemon running" || meh "wallpaper daemon not running (starts with the next wallpaper change)"
 else
     meh "not inside Hyprland, skipping live checks"
+fi
+if compgen -G "/sys/class/power_supply/BAT*" >/dev/null; then
+    if kd=$("$(dirname "$0")/kbd-light.sh" device 2>/dev/null); then good "keyboard light: $kd"
+    else
+        meh "no keyboard light found. If your keyboard lights up, its driver may be missing:"
+        meh "  ThinkPad thinkpad_acpi · Dell dell_laptop · ASUS asus_nb_wmi (or asusctl) · Lenovo ideapad_laptop · HP hp_wmi"
+        meh "  check with: ls /sys/class/leds   (some laptops only control it in firmware with the Fn key)"
+    fi
 fi
 if command -v rofi >/dev/null; then
     if out=$(rofi -dump-theme 2>&1 >/dev/null) && [[ -z $out ]]; then good "rofi theme loads"

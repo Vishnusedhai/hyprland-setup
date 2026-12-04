@@ -54,7 +54,7 @@ for host, mons in setups.items():
         out = os.path.join(t, "lock.conf")
         for extra in (["--clock-style", "glass"], ["--clock-style", "plain"], ["--clock-style", "plain", "--h12"], ["--h12"]):
             res = subprocess.run([sys.executable, render, out, "--monitors", mj, "--main", mons[0]["name"],
-                            "--avatar", "/tmp/a.png", "--name", "Ada #1 <Lovelace>", "--font", "Poppins",
+                            "--avatar", "/tmp/a.png", "--name", "Ada #1 <Lovelace>", "--font", "Nunito",
                             "--ui-font", "Inter"] + [a for m in mons for a in ("--wall", f"{m['name']}=/tmp/{m['name']}.jpg")] + extra,
                            check=True, capture_output=True, text=True)
             glass = "plain" not in extra

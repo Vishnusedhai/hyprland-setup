@@ -3,7 +3,7 @@
 
   render-lock.py <out.conf> --monitors monitors.json --main NAME
                  --wall NAME=/path/to/image ... --avatar PATH --name "Full Name"
-                 --font "Poppins" --ui-font "Google Sans Flex" [--colors colors.json] [--h12] [--blur N]
+                 --font "Nunito" --ui-font "Google Sans Flex" [--colors colors.json] [--h12] [--blur N]
                  [--clock-style glass|plain]
 
 Prints one "CLOCK <monitor> <digit height>" line per screen for the glass clock, so lock.sh can draw the
@@ -21,7 +21,7 @@ ap.add_argument("--main", default="")
 ap.add_argument("--wall", action="append", default=[])
 ap.add_argument("--avatar", default="")
 ap.add_argument("--name", default="")
-ap.add_argument("--font", default="Poppins")
+ap.add_argument("--font", default="Nunito")
 ap.add_argument("--ui-font", default="Inter")
 ap.add_argument("--colors", default="")
 ap.add_argument("--h12", action="store_true")
