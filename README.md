@@ -59,16 +59,24 @@ cd hyprland-setup
 
 The installer:
 1. Asks whether this is the **PC** or the **laptop** (it guesses from the battery).
-2. Installs packages from the official repos and the AUR. It installs `yay` if needed, plus AMD or Intel video drivers.
+2. Installs **every dependency** (~95 packages from [`packages/`](packages)) from the official repos and the AUR. It installs `yay` if needed, plus AMD or Intel video drivers, and turns on NetworkManager, power profiles and (if you want) Bluetooth.
 3. Backs up your current configs to `~/.config/hyprisland-backup-<date>/`.
 4. Copies the configs, the 8 bundled wallpapers, and `.zshrc`.
 5. Generates fonts and colors, and offers to make zsh your shell and to install the SDDM login theme.
+6. Runs the **doctor** to confirm nothing is missing.
 
 Then **reboot** and choose **Hyprland** at the login screen.
 
-**Update an existing install:** `git pull && bash install.sh --update`.
+**Update an existing install:** `git pull && bash install.sh --update`. This also installs any packages added since your last install.
 
-**Options:** `--host pc|laptop`, `--no-packages`, `--update` (re-copies configs and keeps your `host.lua`, `user.lua` and settings), `-y` (accept the defaults).
+**Options:** `--host pc|laptop`, `--no-packages`, `--update` (installs missing packages, re-copies configs, keeps your `host.lua`, `user.lua` and settings), `-y` (accept the defaults).
+
+### Doctor
+
+```bash
+~/.config/hypr/scripts/doctor.sh          # checks programs, Qt modules, fonts, services, config errors, rofi theme
+~/.config/hypr/scripts/doctor.sh --fix    # installs whatever is missing
+```
 
 ### PC: set your monitor names (1 minute)
 ```bash
@@ -141,6 +149,8 @@ Set `MAIN` (1440p) and `SIDE` (small screen), then run `hyprctl reload`. If the 
 
 | Problem | Fix |
 |---|---|
+| Anything doesn't open or work | Run `~/.config/hypr/scripts/doctor.sh`. It lists what's missing; `--fix` installs it |
+| App launcher (`Super + Space`) doesn't open | The island shows the reason as a toast. Full error: `~/.cache/hyprisland/rofi.log` |
 | Anything in Hyprland | `hyprctl configerrors`. Every module is isolated, so one mistake shows a notification and the rest still loads |
 | Bar or island missing / broken | Run `pkill qs; qs -c island` in a terminal. It prints the exact QML error. `Super + Shift + B` restarts the shell |
 | Wi-Fi panel empty | It uses NetworkManager. Check `systemctl status NetworkManager` |

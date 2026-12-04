@@ -23,7 +23,7 @@
 | Theme engine | `scripts/theme.sh`, `render-theme.py` | A theme is a small JSON palette (`config/hyprisland/themes/`). `render-theme.py` maps it onto ~58 Material roles, pushes any role that fails WCAG AA contrast until it passes, and renders the same templates matugen uses. So fixed themes and Auto go through one pipeline. |
 | Shell | `config/quickshell/island/` | Quickshell (QML). `services/` are singletons (theme, audio, network, Bluetooth, notifications, media, power). `bar/`, `island/`, `popouts/` and `roller/` (the sliding chooser) are the visible parts. `shell.qml` exposes an IPC target `island` that the scripts call. |
 | Templates | `config/matugen/` | One template per app; output paths are in `config.toml`. |
-| Installer | `install.sh`, `packages/*.txt` | Installs packages for the chosen host, backs up existing configs, copies everything, keeps per-machine files on `--update`. |
+| Installer | `install.sh`, `packages/*.txt`, `scripts/doctor.sh` | Installs every package for the chosen host (repos + AUR), backs up existing configs, copies everything, keeps per-machine files on `--update`, then runs the doctor, which checks programs, Qt modules, fonts and services and can install anything missing. |
 
 ## Shell IPC
 

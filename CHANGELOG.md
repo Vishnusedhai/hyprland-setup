@@ -28,6 +28,13 @@ First public release.
   session restore after a power cut or crash.
 - zsh with starship, autosuggestions, syntax highlighting, fzf-tab, zoxide, eza and bat; fastfetch with your wallpaper as its logo.
 
+### Install
+- One installer for everything: ~95 packages (repos + AUR), drivers, fonts, services. `--update` also installs
+  anything added since the last install.
+- `doctor.sh` checks programs, Qt modules, fonts, services, Hyprland config errors and the rofi theme; `--fix`
+  installs what's missing. The installer runs it at the end.
+- The app launcher reports its error as a toast and falls back to a plain rofi instead of failing silently.
+
 ### Project
 - Test suite and CI: script syntax, Lua syntax, QML lint against three Quickshell versions, unit tests,
-  icon check and an end-to-end test of the theme and wallpaper scripts.
+  icon check, package-list check and an end-to-end test of the theme and wallpaper scripts.

@@ -9,9 +9,13 @@ xdg-desktop-portal-hyprland
 xdg-desktop-portal-gtk
 qt5-wayland
 qt6-wayland
-# ── Bar, island, launcher, wallpaper
-waybar
+xdg-utils
+xdg-user-dirs
+# ── Shell (bar, island, chooser) and the Qt modules it uses
 quickshell
+qt6-declarative
+qt6-svg
+qt6-imageformats
 awww
 rofi
 rofi-emoji
@@ -67,6 +71,8 @@ wireplumber
 pavucontrol
 playerctl
 brightnessctl
+upower
+power-profiles-daemon
 # ── Network + Bluetooth
 networkmanager
 network-manager-applet
@@ -90,7 +96,6 @@ libnotify
 file
 pacman-contrib
 git
+base-devel
 # ── Login screen
 sddm
-qt6-svg
-qt6-declarative

@@ -4,9 +4,10 @@
 # │                                                              │
 # │  ./install.sh                 full install (asks questions)   │
 # │  ./install.sh --host laptop   skip the PC/laptop question     │
-# │  ./install.sh --update        re-copy configs only, keeps     │
-# │                               host.lua, user.lua, settings    │
-# │  ./install.sh --no-packages   don't install packages          │
+# │  ./install.sh --update        update: installs any missing    │
+# │                               packages, re-copies configs,    │
+# │                               keeps host.lua/user.lua/settings│
+# │  ./install.sh --no-packages   don't touch packages            │
 # ╰──────────────────────────────────────────────────────────────╯
 set -uo pipefail
 
@@ -24,7 +25,7 @@ while (( $# )); do
     case "$1" in
         --host=*) HOST="${1#*=}" ;;
         --host) HOST="${2:-}"; shift ;;
-        --update) UPDATE=1; PACKAGES=0 ;;
+        --update) UPDATE=1 ;;
         --no-packages) PACKAGES=0 ;;
         -y|--yes) ASSUME_YES=1 ;;
         -h|--help) sed -n '2,10p' "$0"; exit 0 ;;
@@ -79,9 +80,10 @@ ok "Installing for: ${B}$HOST${R}"
 CPU_VENDOR="$(grep -m1 -o -E 'AuthenticAMD|GenuineIntel' /proc/cpuinfo || true)"
 
 # ── Packages ────────────────────────────────────────────────
+FAILED_PKGS=()
 install_packages() {
     step "Updating system"
-    sudo pacman -Syu --noconfirm || die "pacman -Syu failed"
+    sudo pacman -Syu --noconfirm || die "pacman -Syu failed (fix this first, then run the installer again)"
 
     if ! command -v yay >/dev/null && ! command -v paru >/dev/null; then
         step "Installing yay (AUR helper)"
@@ -118,15 +120,16 @@ install_packages() {
         step "Installing from official repos"
         sudo pacman -S --needed --noconfirm "${repo[@]}" || {
             warn "Batch install failed, retrying one by one"
-            for p in "${repo[@]}"; do sudo pacman -S --needed --noconfirm "$p" || warn "skipped $p"; done
+            for p in "${repo[@]}"; do sudo pacman -S --needed --noconfirm "$p" || { warn "could not install $p"; FAILED_PKGS+=("$p"); }; done
         }
     fi
     if (( ${#aur[@]} )); then
         step "Installing from AUR: ${aur[*]}"
         for p in "${aur[@]}"; do
-            "$AUR" -S --needed --noconfirm "$p" || warn "skipped $p (install it later with: $AUR -S $p)"
+            "$AUR" -S --needed --noconfirm "$p" || { warn "could not install $p"; FAILED_PKGS+=("$p"); }
         done
     fi
+    fc-cache -f >/dev/null 2>&1
 
     # Special case: swww → awww rename. If awww is unavailable, fall back to swww
     command -v awww >/dev/null || command -v swww >/dev/null || \
@@ -267,11 +270,16 @@ else
 fi
 
 # ── Services ────────────────────────────────────────────────
+step "Services"
+sudo systemctl enable --now NetworkManager >/dev/null 2>&1 && ok "NetworkManager"
+# battery / power profiles in the bar and island (conflicts with tlp; skip if tlp is used)
+if pacman -Qq power-profiles-daemon >/dev/null 2>&1 && ! systemctl is-enabled --quiet tlp 2>/dev/null; then
+    sudo systemctl enable --now power-profiles-daemon >/dev/null 2>&1 && ok "power-profiles-daemon"
+fi
 if (( ! UPDATE )); then
-    step "Services"
-    sudo systemctl enable --now NetworkManager >/dev/null 2>&1 && ok "NetworkManager"
     if ask "Enable Bluetooth?" y; then sudo systemctl enable --now bluetooth >/dev/null 2>&1 && ok "bluetooth"; fi
 fi
+xdg-user-dirs-update >/dev/null 2>&1 || true
 systemctl --user daemon-reload 2>/dev/null
 systemctl --user enable hyprisland-session-mark.service >/dev/null 2>&1 && ok "session restore helper"
 
@@ -313,6 +321,16 @@ if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
     ok "reloaded"
 fi
 
+# ── Final check ─────────────────────────────────────────────
+step "Checking everything (doctor)"
+if (( ${#FAILED_PKGS[@]} )); then
+    warn "These packages could not be installed: ${B}${FAILED_PKGS[*]}${R}"
+fi
+doc_out=$("$CFG/hypr/scripts/doctor.sh" 2>&1); doc_rc=$?
+printf '%s\n' "$doc_out" | grep -E '✗|!' || true
+if (( doc_rc == 0 )); then ok "all dependencies present"
+else warn "something is still missing (listed above). Run ${B}~/.config/hypr/scripts/doctor.sh --fix${R} to install it."; fi
+
 cat <<EOF
 
 ${GR}${B}  ✓ hyprisland is installed.${R}
@@ -322,11 +340,10 @@ ${GR}${B}  ✓ hyprisland is installed.${R}
    • ${B}PC:${R} run ${B}hyprctl monitors${R} and put your two monitor names in
      ${B}~/.config/hypr/host.lua${R} (MAIN / SIDE), then ${B}hyprctl reload${R}.
    • Press ${B}Super + /${R} for every shortcut. Start with:
-       Super+Space apps · Super+W wallpapers · Super+N notifications
-       Super+Shift+F fonts · Super+Shift+T light/dark · Super+G game mode
-       Super+W opens Style: pick one of 12 themes (or Auto) and a wallpaper
+       Super+Space apps · Super+W wallpapers · Super+Ctrl+W themes
+       Super+N notifications · Super+Shift+F fonts · Super+G game mode
 
   Backup of your old configs: ${BACKUP/#$HOME/~}
-  Something broken? ${B}hyprctl configerrors${R} · ${B}qs -c island${R} (shows island errors)
+  Something broken? ${B}~/.config/hypr/scripts/doctor.sh${R} checks everything (${B}--fix${R} installs what's missing)
 
 EOF

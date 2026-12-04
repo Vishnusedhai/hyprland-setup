@@ -27,6 +27,9 @@ else
     run python3 tests/luacheck.py "${lua_files[@]}"
 fi
 
+step "Package lists match what doctor.sh checks"
+run python3 tests/packages.py
+
 step "Quickshell QML: lint against Quickshell 0.3.0, 0.3.1 and master"
 for api in tests/qml/api/*.json; do
     echo "  -- $(basename "$api" .json)"
