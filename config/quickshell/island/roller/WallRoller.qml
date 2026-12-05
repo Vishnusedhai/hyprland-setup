@@ -246,7 +246,7 @@ PanelWindow {
         anchors.fill: parent
         color: "#000000"
         opacity: chooser.open ? 0.32 : 0
-        Behavior on opacity { NumberAnimation { duration: 240 } }
+        Behavior on opacity { Anim { token: "effectsDefault" } }
         MouseArea { anchors.fill: parent; onClicked: chooser.close() }
     }
 
@@ -288,8 +288,8 @@ PanelWindow {
         anchors.fill: parent
         opacity: chooser.open ? 1 : 0
         scale: chooser.open ? 1 : 0.96
-        Behavior on opacity { NumberAnimation { duration: 220 } }
-        Behavior on scale { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }
+        Behavior on opacity { Anim { token: "effectsDefault" } }
+        Behavior on scale { Anim { token: "effectsSlow" } }
 
         readonly property real blockH: top.height + 22 + chooser.cardH + 22 + info.height + 14 + hints.height
         readonly property real y0: Math.max(16, (height - blockH) / 2)
@@ -408,10 +408,10 @@ PanelWindow {
 
                     // the slide: only animate cards that stay on screen (wrapped ones just appear)
                     readonly property bool animate: Math.abs(rel) < chooser.reach
-                    Behavior on x { enabled: card.animate; NumberAnimation { duration: 280; easing.type: Easing.OutCubic } }
-                    Behavior on width { enabled: card.animate; NumberAnimation { duration: 280; easing.type: Easing.OutCubic } }
-                    Behavior on height { enabled: card.animate; NumberAnimation { duration: 280; easing.type: Easing.OutCubic } }
-                    Behavior on y { enabled: card.animate; NumberAnimation { duration: 280; easing.type: Easing.OutCubic } }
+                    Behavior on x { enabled: card.animate; Anim { token: "spatialDefault" } }
+                    Behavior on width { enabled: card.animate; Anim { token: "spatialDefault" } }
+                    Behavior on height { enabled: card.animate; Anim { token: "spatialDefault" } }
+                    Behavior on y { enabled: card.animate; Anim { token: "spatialDefault" } }
 
                     // parallelogram corners
                     readonly property real tl: chooser.skew
@@ -476,7 +476,7 @@ PanelWindow {
                                     asynchronous: true
                                     smooth: true
                                     opacity: status === Image.Ready ? 1 : 0
-                                    Behavior on opacity { NumberAnimation { duration: 160 } }
+                                    Behavior on opacity { Anim { token: "effectsFast" } }
                                 }
                                 // full-resolution picture for the big preview
                                 Image {
@@ -490,7 +490,7 @@ PanelWindow {
                                     mipmap: true
                                     cache: false
                                     opacity: status === Image.Ready ? 1 : 0
-                                    Behavior on opacity { NumberAnimation { duration: 200 } }
+                                    Behavior on opacity { Anim { token: "effectsDefault" } }
                                 }
                                 // themes: the palette as a band along the bottom of the big card
                                 Row {
@@ -514,7 +514,7 @@ PanelWindow {
                                     anchors.fill: parent
                                     color: "#000000"
                                     opacity: card.selected ? 0 : (cardMouse.containsMouse ? 0.18 : 0.42)
-                                    Behavior on opacity { NumberAnimation { duration: 200 } }
+                                    Behavior on opacity { Anim { token: "effectsDefault" } }
                                 }
                             }
 

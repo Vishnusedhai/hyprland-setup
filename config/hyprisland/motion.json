@@ -1,0 +1,11 @@
+{
+  "_about": "One motion system for Hyprland (motion springs in modules/look.lua) and the shell (services/Motion.qml). Material 3 Expressive springs: stiffness k, damping ratio z, mass 1. Hyprland wants the damping coefficient c = 2*z*sqrt(k). QML uses the fitted bezier/duration for fixed transitions and the fitted Qt spring/damping for motion that can change target mid-flight. tests/motion.py checks that all three places agree.",
+  "tokens": {
+    "spatialFast":    { "k": 800,  "z": 0.6, "c": 33.9,  "bezier": [0.42, 1.67, 0.21, 0.90, 1, 1], "ms": 350, "qtSpring": 8.2, "qtDamping": 0.39 },
+    "spatialDefault": { "k": 380,  "z": 0.8, "c": 31.2,  "bezier": [0.38, 1.21, 0.22, 1.00, 1, 1], "ms": 500, "qtSpring": 4.0, "qtDamping": 0.35 },
+    "spatialSlow":    { "k": 200,  "z": 0.8, "c": 22.6,  "bezier": [0.39, 1.29, 0.35, 0.98, 1, 1], "ms": 650, "qtSpring": 2.4, "qtDamping": 0.28 },
+    "effectsFast":    { "k": 3800, "z": 1.0, "c": 123.3, "bezier": [0.31, 0.94, 0.34, 1.00, 1, 1], "ms": 150 },
+    "effectsDefault": { "k": 1600, "z": 1.0, "c": 80.0,  "bezier": [0.34, 0.80, 0.34, 1.00, 1, 1], "ms": 200 },
+    "effectsSlow":    { "k": 800,  "z": 1.0, "c": 56.6,  "bezier": [0.34, 0.88, 0.34, 1.00, 1, 1], "ms": 300 }
+  }
+}

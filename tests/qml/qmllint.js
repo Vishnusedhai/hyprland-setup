@@ -15,6 +15,19 @@ const path = require("path");
 
 const ROOT = process.argv[2];
 const API = JSON.parse(fs.readFileSync(process.argv[3], "utf8"));
+// Members the source extractor misses (multi-line Q_PROPERTY with a class base it can't follow,
+// `Q_INVOKABLE [[nodiscard]] static`): checked by hand against the 0.3.0 / 0.3.1 / master sources.
+const API_FIX = {
+  GlobalShortcut: { props: ["pressed", "appid", "name", "description", "triggerDescription"], signals: ["pressed", "released"] },
+  DesktopEntries: { methods: ["byId", "heuristicLookup"] },
+};
+// the QML GlobalShortcut (global_shortcuts/qml.hpp) shares its C++ name with the protocol class
+API.__QmlGlobalShortcut = { bases: ["QObject"], qml: "GlobalShortcut", module: "Quickshell.Hyprland", singleton: false, props: [], methods: [], signals: ["pressedChanged", "appidChanged", "nameChanged", "descriptionChanged", "triggerDescriptionChanged"], enums: {}, attached: null };
+for (const [key, c] of Object.entries(API)) {
+  const fix = (c.qml && API_FIX[c.qml]) || (key === "__QmlGlobalShortcut" ? API_FIX.GlobalShortcut : null) || (!c.qml && key !== "GlobalShortcut" ? API_FIX[key] : null);
+  if (!fix) continue;
+  for (const f of ["props", "methods", "signals"]) if (fix[f]) c[f] = Array.from(new Set((c[f] || []).concat(fix[f])));
+}
 const errors = [];
 const warns = [];
 function err(file, line, msg) { errors.push(`${path.relative(ROOT, file)}:${line}: ${msg}`); }
@@ -65,6 +78,9 @@ const QT = {
   Shape: { base: "Item", p: "rendererType preferredRendererType asynchronous vendorExtensionsEnabled status containsMode boundingRect fillMode horizontalAlignment verticalAlignment data".split(" "), s: [] },
   ShapePath: { p: "strokeColor strokeWidth fillColor fillRule joinStyle miterLimit capStyle strokeStyle dashOffset dashPattern fillGradient fillItem fillTransform scale startX startY pathElements pathHints".split(" "), s: [] },
   PathLine: { p: ["x", "y", "relativeX", "relativeY"], s: [] },
+  PathAngleArc: { p: ["centerX", "centerY", "radiusX", "radiusY", "startAngle", "sweepAngle", "moveToStart"], s: [] },
+  PathArc: { p: ["x", "y", "relativeX", "relativeY", "radiusX", "radiusY", "useLargeArc", "direction", "xAxisRotation"], s: [] },
+  GridView: { base: "Flickable", p: "model delegate cellWidth cellHeight currentIndex currentItem count flow highlight highlightItem highlightFollowsCurrentItem highlightRangeMode highlightMoveDuration snapMode cacheBuffer keyNavigationEnabled keyNavigationWraps layoutDirection verticalLayoutDirection reuseItems header footer add displaced remove move populate".split(" "), s: [], m: ["positionViewAtIndex", "positionViewAtBeginning", "positionViewAtEnd", "itemAtIndex", "indexAt", "itemAt", "forceLayout", "moveCurrentIndexUp", "moveCurrentIndexDown", "moveCurrentIndexLeft", "moveCurrentIndexRight"], attached: ["isCurrentItem", "view", "delayRemove"] },
   Gradient: { p: ["orientation", "stops"], s: [] },
   GradientStop: { p: ["position", "color"], s: [] },
   Rotation: { p: ["origin", "axis", "angle"], s: [] },
@@ -94,7 +110,8 @@ function qsMembers(key, seen = new Set()) {
   c.props.forEach(x => out.p.add(x)); c.signals.forEach(x => out.s.add(x)); c.methods.forEach(x => out.m.add(x));
   Object.values(c.enums || {}).forEach(v => v.forEach(x => out.e.add(x)));
   for (const b of c.bases) {
-    const bm = qsMembers(b, seen);
+    // QQuickItem-based types (ScreencopyView …) have every Item member
+    const bm = b === "QQuickItem" ? qtMembers("Item") : qsMembers(b, seen);
     for (const t of ["p", "s", "m", "e"]) bm[t].forEach(x => out[t].add(x));
   }
   return out;
@@ -281,18 +298,27 @@ class P {
     }
   }
   file() {
-    const imports = [];
+    const imports = [], qualifiers = [];
     let singleton = false;
     for (;;) {
       this.ws();
       const rest = this.s.slice(this.i);
       let m;
       if ((m = /^pragma\s+(\w+)[^\n]*/.exec(rest))) { if (m[1] === "Singleton") singleton = true; this.i += m[0].length; continue; }
-      if ((m = /^import\s+([^\s\n]+)(?:\s+[\d.]+)?(?:\s+as\s+(\w+))?[^\n]*/.exec(rest))) { imports.push(m[1].replace(/"/g, "")); this.i += m[0].length; continue; }
+      if ((m = /^import\s+([^\s\n]+)(?:\s+[\d.]+)?(?:\s+as\s+(\w+))?[^\n]*/.exec(rest))) {
+        imports.push(m[1].replace(/"/g, ""));
+        if (m[2]) {
+          qualifiers.push(m[2]);
+          // a JS library import must exist next to the file
+          if (/\.js"?$/.test(m[1]) && this.f && !fs.existsSync(path.join(path.dirname(this.f), m[1].replace(/"/g, ""))))
+            err(this.f, 1, `imported JS file not found: ${m[1]}`);
+        }
+        this.i += m[0].length; continue;
+      }
       break;
     }
     const root = this.object();
-    return { imports, singleton, root };
+    return { imports, singleton, root, qualifiers };
   }
 }
 
@@ -360,6 +386,7 @@ function check(file) {
     while ((m = re.exec(stripped))) {
       const [_, host, mem] = m;
       if (QT_ENUM_HOSTS.has(host)) continue;
+      if (pf.qualifiers && pf.qualifiers.includes(host)) continue;   // import "x.js" as Host
       if (ids[host]) {
         const t = typeOf(ids[host]);
         if (t) {

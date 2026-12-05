@@ -86,26 +86,48 @@ set({
 
 set({ cursor = { hide_on_key_press = false, no_warps = false } })
 
--- ── Animations ─────────────────────────────────────────────
+-- ── Animations: one motion system ─────────────────────────
+-- Material 3 Expressive springs, the same table as ~/.config/hyprisland/motion.json and the shell's
+-- services/Motion.qml (tests/motion.py keeps them in sync). damping here is the coefficient
+-- c = 2·ζ·√k, not the ratio. settings.env: MOTION_SPEED (0.25–3) and REDUCED_MOTION=1.
+local function setting(name, default)
+    local ok, f = pcall(io.open, os.getenv("HOME") .. "/.config/hyprisland/settings.env", "r")
+    if not ok or not f then return default end
+    local text = f:read("*a"); f:close()
+    local v = text:match("\n" .. name .. '="?([%w%.]+)"?') or text:match("^" .. name .. '="?([%w%.]+)"?')
+    return v or default
+end
+local SPEED   = math.max(0.25, math.min(3, tonumber(setting("MOTION_SPEED", "1")) or 1))
+local REDUCED = setting("REDUCED_MOTION", "0") == "1"
+
+local M3 = {   -- name = { stiffness k, damping c }
+    m3SpatialFast    = { 800,  33.9 },
+    m3SpatialDefault = { 380,  31.2 },
+    m3SpatialSlow    = { 200,  22.6 },
+    m3EffectsFast    = { 3800, 123.3 },
+    m3EffectsDefault = { 1600, 80.0 },
+    m3EffectsSlow    = { 800,  56.6 },
+}
+for name, kc in pairs(M3) do
+    -- faster motion: stiffness × speed², damping × speed (keeps the same feel, just quicker)
+    hl.curve(name, { type = "spring", mass = 1, stiffness = kc[1] * SPEED * SPEED, damping = kc[2] * SPEED })
+end
+hl.curve("linear", { type = "bezier", points = { {0.0, 0.0}, {1.0, 1.0} } })
+
 set({ animations = { enabled = true } })
-
-hl.curve("fluent",   { type = "bezier", points = { {0.0, 0.0}, {0.2, 1.0} } })
-hl.curve("snap",     { type = "bezier", points = { {0.05, 0.9}, {0.1, 1.05} } })
-hl.curve("smooth",   { type = "bezier", points = { {0.25, 1.0}, {0.5, 1.0} } })
-hl.curve("linear",   { type = "bezier", points = { {0.0, 0.0}, {1.0, 1.0} } })
-hl.curve("bouncy",   { type = "spring", mass = 1, stiffness = 190, damping = 18 })
-
-hl.animation({ leaf = "windows",          enabled = true, speed = 5,  spring = "bouncy" })
-hl.animation({ leaf = "windowsIn",        enabled = true, speed = 5,  spring = "bouncy", style = "popin 80%" })
-hl.animation({ leaf = "windowsOut",       enabled = true, speed = 4,  bezier = "smooth", style = "popin 80%" })
-hl.animation({ leaf = "windowsMove",      enabled = true, speed = 5,  spring = "bouncy" })
-hl.animation({ leaf = "layersIn",         enabled = true, speed = 4,  bezier = "snap",   style = "slide" })
-hl.animation({ leaf = "layersOut",        enabled = true, speed = 3,  bezier = "smooth", style = "fade" })
-hl.animation({ leaf = "fade",             enabled = true, speed = 6,  bezier = "smooth" })
-hl.animation({ leaf = "border",           enabled = true, speed = 8,  bezier = "smooth" })
-hl.animation({ leaf = "borderangle",      enabled = true, speed = 60, bezier = "linear", style = "loop" })
-hl.animation({ leaf = "workspaces",       enabled = true, speed = 5,  bezier = "fluent", style = "slide" })
-hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 5,  bezier = "fluent", style = "slidevert" })
+local spatial = not REDUCED
+hl.animation({ leaf = "windows",          enabled = spatial, speed = 1, spring = "m3SpatialDefault" })
+hl.animation({ leaf = "windowsIn",        enabled = spatial, speed = 1, spring = "m3SpatialFast",    style = "popin 85%" })
+hl.animation({ leaf = "windowsOut",       enabled = spatial, speed = 1, spring = "m3EffectsFast",    style = "popin 85%" })
+hl.animation({ leaf = "windowsMove",      enabled = spatial, speed = 1, spring = "m3SpatialDefault" })
+hl.animation({ leaf = "layersIn",         enabled = spatial, speed = 1, spring = "m3SpatialFast",    style = "slide" })
+hl.animation({ leaf = "layersOut",        enabled = true,    speed = 1, spring = "m3EffectsFast",    style = "fade" })
+hl.animation({ leaf = "fade",             enabled = true,    speed = 1, spring = "m3EffectsDefault" })
+hl.animation({ leaf = "border",           enabled = true,    speed = 1, spring = "m3EffectsDefault" })
+-- a looping border-angle animation redraws every frame: skipped to save the integrated GPUs
+hl.animation({ leaf = "borderangle",      enabled = false,   speed = 1, bezier = "linear" })
+hl.animation({ leaf = "workspaces",       enabled = spatial, speed = 1, spring = "m3SpatialDefault", style = "slide" })
+hl.animation({ leaf = "specialWorkspace", enabled = spatial, speed = 1, spring = "m3SpatialFast",    style = "slidevert" })
 
 -- ── Game mode (scripts/gamemode.sh creates this flag) ─────
 local okio, gm = pcall(function() return io.open(os.getenv("HOME") .. "/.cache/hyprisland/gamemode", "r") end)

@@ -20,7 +20,7 @@ Row {
             anchors.bottom: parent ? parent.bottom : undefined
             color: eq.color
             height: eq.maxHeight * 0.3
-            Behavior on height { NumberAnimation { duration: 170; easing.type: Easing.OutQuad } }
+            Behavior on height { Anim { token: "effectsFast" } }
             Timer {
                 interval: 160 + bar.index * 41
                 repeat: true

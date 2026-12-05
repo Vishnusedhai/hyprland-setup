@@ -47,6 +47,8 @@ Singleton {
         imageSupported: true
         bodyMarkupSupported: true
         persistenceSupported: true
+        // KDE Connect then sends the phone app's clean title/body and its name in this hint
+        extraHints: ["x-kde-display-appname"]
 
         onNotification: n => {
             // Our own status messages become a small island toast, not a card in the list
@@ -56,14 +58,37 @@ Singleton {
                 Shell.toast(Theme.iconFor(h["x-hyprisland-icon"] || n.appIcon) || Theme.ic.info, n.summary, n.body, tone);
                 return;
             }
+            // Incoming phone call (KDE Connect telephony): its own island activity
+            if (store.isCall(n)) {
+                n.tracked = true;
+                Phone.callStarted(n);
+                return;
+            }
             n.tracked = true;
             store.times[n.id] = Date.now();
             store.now = Date.now();
             store.unread++;
             if (store.dnd && n.urgency !== NotificationUrgency.Critical) return;
+            // screenshots and timers make their own sound
+            if (n.appName !== "Screenshot" && n.appName !== "Timer") Sfx.play(store.fromPhone(n) ? "phone" : "notify");
             if (store.current === null) store.show(n);
             else store.queue = store.queue.concat([n]);
         }
+    }
+
+    // ── Phone (KDE Connect) helpers ──
+    function hint(n, k) { return n && n.hints ? n.hints[k] : undefined; }
+    function fromPhone(n) { return !!hint(n, "x-kdeconnect-source-device"); }
+    function phoneName(n) { return hint(n, "x-kde-origin-name") || hint(n, "x-kdeconnect-source-device") || ""; }
+    // the app's name as people know it ("WhatsApp" rather than "KDE Connect")
+    function displayApp(n) { return (n && (hint(n, "x-kde-display-appname") || n.appName)) || ""; }
+    function isCall(n) {
+        if (!n || !n.actions) return false;
+        const who = (n.appName || "") + " " + (n.desktopEntry || "");
+        if (!/kde ?connect/i.test(who)) return false;
+        for (let i = 0; i < n.actions.length; i++)
+            if (/mute/i.test(n.actions[i].text || "") || /mute/i.test(n.actions[i].identifier || "")) return true;
+        return false;
     }
 
     function show(n) {

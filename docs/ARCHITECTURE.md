@@ -25,6 +25,14 @@
 | Lock screen | `scripts/lock.sh`, `scripts/render-lock.py`, `hyprlock.conf` | Every lock goes through `lock.sh` (Super+L, hypridle, before sleep). It scales each screen's wallpaper (or the lock wallpaper) to that screen once and caches it, finds the avatar, and has `render-lock.py` write a hyprlock config sized for each monitor. `hyprlock.conf` is only a fallback. `tests/lockscreen.py` checks the output against the option list taken from the hyprlock source. |
 | Fonts | `config/hyprisland/font-catalog.json`, `scripts/fonts.sh`, `apply-fonts.sh` | The catalog lists each font's family, kind (sans, display, mono) and source (a Google Fonts folder, installed per-user with a sparse clone, or an Arch package). `fonts.sh set <slot> <font>` installs if needed, saves `UI_FONT` / `MONO_FONT` / `LOCK_FONT`, and `apply-fonts.sh` pushes them to rofi, kitty, Ghostty, GTK, Qt, the island and hyprlock. |
 | Templates | `config/matugen/` | One template per app; output paths are in `config.toml`. |
+| Search | `island/launcher/` | `Launcher.qml` is one layer window; `search.js` ranks apps (fuzzy, usage-weighted), parses prefixes, cliphist lines and colors. Calculator = `qalc`, files = `fd`, clipboard = `cliphist` (image thumbnails decoded one at a time into `~/.cache/hyprisland/cliphist`), emoji = bundled `emoji.json`. |
+| Overview + Alt-Tab | `island/overview/` | `ScreencopyView` previews of `HyprlandToplevel.wayland`. Only the current workspace (overview) or the selected card (Alt-Tab) is live; the rest take one frame. Window moves and focus go through `services/Hypr.qml`, which writes Lua dispatchers (`hl.dsp.*`). Alt-Tab is a `GlobalShortcut` bound with `hl.dsp.global("quickshell:altTab")`; it commits on the Alt key release. |
+| Live activities | `services/Timers.qml`, `Transfers.qml`, `Phone.qml` | Timers are stored as absolute end times (`~/.local/state/hyprisland/timers.json`). Downloads are found by watching the Downloads folder (`inotifywait`) for browser partial files; `scripts/copy.sh` writes real progress to `~/.cache/hyprisland/transfers/`. Phone data comes from `scripts/phone.sh` (busctl → KDE Connect's D-Bus API); calls arrive as KDE Connect notifications with a "Mute" action. |
+| Clock-driven | `services/Schedule.qml`, `sun.js` | Sunrise and sunset are computed offline (NOAA formulas) from the weather city or `LATITUDE`/`LONGITUDE`, and `theme.sh set-mode` switches light/dark; a manual switch holds until the next change. Also rotates wallpapers (`WALL_ROTATE`). |
+| Weather + agenda | `scripts/weather.sh`, `agenda.sh`, `services/Weather.qml`, `Agenda.qml` | Open-Meteo (no key), cached so the last forecast shows offline. Calendar events come from `khal` (see [CALENDAR.md](CALENDAR.md)). |
+| Motion | `config/hyprisland/motion.json`, `services/Motion.qml`, `modules/look.lua` | One Material 3 Expressive spring table: Hyprland springs, QML bezier/spring tokens (`Anim`, `CAnim`, `Spring` components). `tests/motion.py` keeps the three copies in sync. |
+| Sounds | `config/hyprisland/sounds/`, `services/Sfx.qml`, `tools/make-sounds.py` | Short synthesized WAVs played with `pw-play` as their own PipeWire stream (`hyprisland-sfx`, hidden from the mixer). |
+| Safety | `scripts/updates.sh`, `snapshots.sh`, `boot.sh` | The update checker never syncs the real pacman database (`checkupdates`), flags Arch news that needs manual steps, and only notifies on changes. `snapshots.sh` sets up snapper + snap-pac (+ grub-btrfs or limine-snapper-sync) on btrfs. `boot.sh` adds Plymouth and quiet kernel options and records exactly what it changed so `disable` restores it. |
 | Installer | `install.sh`, `packages/*.txt`, `scripts/doctor.sh` | Installs every package for the chosen host (repos + AUR), backs up existing configs, copies everything, keeps per-machine files on `--update`, then runs the doctor, which checks programs, Qt modules, fonts and services and can install anything missing. |
 
 ## Shell IPC
@@ -34,7 +42,9 @@ qs -c island ipc call island <function> [args]
 ```
 
 `toggleCenter`, `openCenter`, `closeCenter`, `notifications`, `system`, `toggleDnd`, `clearAll`, `wallpapers`, `themes`, `fonts`,
-`closeWallpapers`, `popout <name>`, `brightness <0-100>`, `mic <bool>`, `setRecording <bool>`, `setGamemode <bool>`, `ping`, `status`.
+`closeWallpapers`, `popout <name>`, `brightness <0-100>`, `mic <bool>`, `setRecording <bool>`, `setGamemode <bool>`, `ping`, `status`,
+`launcher <prefix>` (`""` apps, `";"` clipboard, `":"` emoji, `"="` calc, `"/"` files, `">"` commands, `"#"` colors, `"t "` timer),
+`overview`, `timer <10m|1:30|…>`, `pomodoro`, `stopwatch`, `cancelTimers`, `sound <name>`.
 
 ## Notifications
 
@@ -54,5 +64,8 @@ App notifications go to the island (banner, then the list). Notifications sent b
 - a check that every icon code point exists in Symbols Nerd Font (`tests/glyphs.py`)
 - an end-to-end run of the theme and wallpaper scripts in a throw-away `$HOME` with fake `awww`, `hyprctl` and `qs`
   pretending to be a two-monitor PC (`tests/e2e.sh`)
+- end-to-end runs of the v2 scripts with stubbed `curl`, `khal`, `busctl`, `tesseract`, `rsync`, `checkupdates`,
+  a fake Papirus tree and a fake GRUB system (`tests/features.sh`)
+- `tests/motion.py` (one spring table everywhere) and `tools/gen-keybinds.py --check`
 
 CI runs the same suite plus ShellCheck on every push.

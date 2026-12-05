@@ -15,7 +15,7 @@ Rectangle {
     implicitHeight: subtitle !== "" ? 52 : 44
     radius: 14
     color: active ? Theme.primaryContainer : mouse.containsMouse ? Theme.surfaceContainerHighest : "transparent"
-    Behavior on color { ColorAnimation { duration: 140 } }
+    Behavior on color { CAnim { token: "effectsFast" } }
 
     Icon {
         id: lead

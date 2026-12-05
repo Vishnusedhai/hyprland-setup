@@ -14,6 +14,8 @@ import qs.bar
 import qs.island
 import qs.popouts
 import qs.roller
+import qs.launcher
+import qs.overview
 
 ShellRoot {
     id: root
@@ -51,6 +53,14 @@ ShellRoot {
         delegate: Component { WallRoller {} }
     }
 
+    // Spotlight search, overview and Alt+Tab: one window each, opened on the focused monitor
+    Launcher {}
+    Overview {}
+    Switcher {}
+
+    // clock-driven things (light/dark by the sun, wallpaper rotation) start with the shell
+    Component.onCompleted: { Schedule.loaded; Timers.loaded; }
+
     // ── IPC: keybinds and scripts talk to the shell through these ──
     IpcHandler {
         target: "island"
@@ -72,6 +82,14 @@ ShellRoot {
         function mic(muted: bool): void { Shell.flash("mic", muted ? 0 : 1, muted); }
         function setRecording(on: bool): void { Toggles.recording = on; }
         function setGamemode(on: bool): void { Toggles.game = on; }
+        // search: launcher("") apps · launcher(";") clipboard · launcher(":") emoji · launcher("=") calc …
+        function launcher(prefix: string): void { Shell.toggleLauncher(prefix); }
+        function overview(): void { Shell.toggleOverview(); }
+        function timer(duration: string): void { if (!Timers.startText(duration)) Shell.toast(Theme.ic.timerOutline, "Timer", "Try 10m, 1h30m or 1:30", "error"); }
+        function pomodoro(): void { Timers.startPomodoro(); }
+        function stopwatch(): void { Timers.startStopwatch(); }
+        function cancelTimers(): void { Timers.cancelAll(); }
+        function sound(name: string): void { Sfx.play(name); }
         function ping(): string { return "pong"; }
         function status(): string {
             const n = Notifs.count;

@@ -13,7 +13,7 @@ Rectangle {
     color: checked ? Theme.primary : Theme.surfaceContainerHighest
     border.width: checked ? 0 : 2
     border.color: Theme.outline
-    Behavior on color { ColorAnimation { duration: 160 } }
+    Behavior on color { CAnim { token: "effectsFast" } }
 
     Rectangle {
         width: sw.checked ? 20 : 14
@@ -22,8 +22,8 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         x: sw.checked ? sw.width - width - 4 : 7
         color: sw.checked ? Theme.fgPrimary : Theme.outline
-        Behavior on x { SpringAnimation { spring: 5; damping: 0.45 } }
-        Behavior on width { NumberAnimation { duration: 120 } }
+        Behavior on x { Spring { token: "spatialFast" } }
+        Behavior on width { Anim { token: "effectsFast" } }
     }
 
     MouseArea {

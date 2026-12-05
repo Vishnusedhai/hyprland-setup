@@ -91,6 +91,22 @@ tumbler
 ffmpegthumbnailer
 unzip
 p7zip
+# ── Search, tools and live activities (Spotlight, OCR, timers, downloads, weather, calendar)
+libqalculate
+wtype
+inotify-tools
+rsync
+curl
+zenity
+micro
+tesseract
+tesseract-data-eng
+tesseract-data-nep
+translate-shell
+khal
+vdirsyncer
+# ── Phone link (Android notifications, calls, battery, files)
+kdeconnect
 # ── Helpers used by the scripts
 jq
 python

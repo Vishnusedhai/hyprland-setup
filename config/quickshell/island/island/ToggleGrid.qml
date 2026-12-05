@@ -39,9 +39,9 @@ Grid {
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: 50; height: 50
                 radius: mouse.pressed ? 16 : 25
-                Behavior on radius { SpringAnimation { spring: 6; damping: 0.45 } }
+                Behavior on radius { Spring { token: "spatialFast" } }
                 color: cell.modelData.on ? (cell.modelData.id === "record" ? Theme.red : Theme.primary) : Theme.islandRaised
-                Behavior on color { ColorAnimation { duration: 180 } }
+                Behavior on color { CAnim { token: "effectsFast" } }
                 Icon {
                     anchors.centerIn: parent
                     cp: cell.modelData.cp

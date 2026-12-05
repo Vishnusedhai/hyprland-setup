@@ -10,14 +10,15 @@ def pretty(keys):
     names = {"SUPER": "Super", "SHIFT": "Shift", "CTRL": "Ctrl", "ALT": "Alt", "Return": "Enter",
              "period": ".", "slash": "/", "comma": ",", "escape": "Esc", "Escape": "Esc", "Print": "Print",
              "space": "Space", "Space": "Space", "mouse:272": "Left drag", "mouse:273": "Right drag",
-             "left": "←", "right": "→", "up": "↑", "down": "↓", "mouse_down": "Scroll down", "mouse_up": "Scroll up", "grave": "`", "Tab": "Tab"}
+             "left": "←", "right": "→", "up": "↑", "down": "↓", "mouse_down": "Scroll down", "mouse_up": "Scroll up", "grave": "`", "Tab": "Tab",
+             "bracketleft": "[", "bracketright": "]"}
     parts = [p.strip() for p in keys.split("+")]
     out = []
     for p in parts:
         p = names.get(p, p)
         if p.startswith("XF86"): p = re.sub(r"(?<!^)([A-Z])", r" \1", p[4:])
         out.append(p)
-    return " + ".join(f"`{p}`" for p in out)
+    return " + ".join("`` ` ``" if p == "`" else f"`{p}`" for p in out)
 
 sections, cur = [], None
 for line in src.splitlines():
@@ -26,7 +27,8 @@ for line in src.splitlines():
         cur = (m.group(1), []); sections.append(cur); continue
     m = re.match(r"--\s*@cheat\s+(.+?)\s*\|\s*(.+)$", line)
     if m and cur: cur[1].append((m.group(1), m.group(2))); continue
-    m = re.match(r'\s*bind\("([^"]+)",.*?,\s*"([^"]*)"\s*(?:,.*)?\)\s*$', line)
+    # the description is the last string argument (before an optional { opts } table)
+    m = re.match(r'\s*bind\("([^"]+)",.*,\s*"([^"]*)"\s*(?:,\s*\{[^}]*\})?\s*\)\s*$', line)
     if m and cur and m.group(2): cur[1].append((m.group(1), m.group(2)))
 
 lines = ["# Keybinds", "",

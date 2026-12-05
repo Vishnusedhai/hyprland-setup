@@ -25,7 +25,7 @@ Item {
         width: s.fillW
         radius: height / 2
         color: s.fillColor
-        Behavior on width { enabled: !drag.pressed; SpringAnimation { spring: 5; damping: 0.5 } }
+        Behavior on width { enabled: !drag.pressed; Spring { token: "spatialFast" } }
     }
     Icon {
         x: 13

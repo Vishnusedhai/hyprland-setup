@@ -18,12 +18,39 @@ bind("SUPER + Return",         exec("kitty"),                              "Term
 bind("SUPER + SHIFT + Return", exec("ghostty"),                            "Terminal (Ghostty)")
 bind("SUPER + E",              exec("thunar"),                             "File manager")
 bind("SUPER + B",              exec("${BROWSER:-firefox}"),               "Web browser")
-bind("SUPER + Space",          exec(S .. "launcher.sh"),                   "App launcher")
+bind("SUPER + Space",          exec(S .. "launcher.sh"),                   "Search: apps, files (/), math (=), commands (>)")
 bind("SUPER + R",              exec(S .. "launcher.sh run"),               "Run command")
-bind("SUPER + V",              exec(S .. "clipboard.sh"),                  "Clipboard history")
+bind("SUPER + V",              exec(S .. "clipboard.sh"),                  "Clipboard history (with images)")
 bind("SUPER + period",         exec(S .. "emoji.sh"),                      "Emoji picker")
-bind("SUPER + C",              exec("hyprpicker -a -f hex"),               "Color picker (copies hex)")
+bind("SUPER + C",              exec(S .. "colorpick.sh"),                  "Color picker (copies hex, keeps history)")
+bind("SUPER + SHIFT + C",      exec(S .. "launcher.sh colors"),            "Picked colors history")
 bind("SUPER + slash",          exec(S .. "keybinds.sh"),                   "Show this cheatsheet")
+
+-- ── Overview, window switcher, scratchpads ─────────────────
+bind("SUPER + Tab",            exec(ISLAND .. "overview"),                 "Overview: all workspaces and windows")
+bind("ALT + Tab",              hl.dsp.global("quickshell:altTab"),         "Switch windows (hold Alt, tap Tab)")
+bind("ALT + SHIFT + Tab",      hl.dsp.global("quickshell:altTabPrev"),     "Switch windows backwards")
+
+-- Drop-down terminal / notes: first press opens them, then they slide in and out
+local function scratchpad(name, class, cmd)
+    return function()
+        for _, w in ipairs(hl.get_windows()) do
+            if w.class == class then
+                hl.dispatch(hl.dsp.workspace.toggle_special(name))
+                return
+            end
+        end
+        hl.dispatch(hl.dsp.exec_cmd(cmd))
+    end
+end
+bind("SUPER + grave",          scratchpad("term", "hyprisland-term", "kitty --class hyprisland-term"), "Drop-down terminal")
+bind("SUPER + O",              scratchpad("notes", "hyprisland-notes", S .. "notes.sh"),               "Notes scratchpad")
+
+-- ── Tools ───────────────────────────────────────────────────
+bind("SUPER + SHIFT + X",      exec(S .. "ocr.sh"),                        "Copy text from the screen (OCR)")
+bind("SUPER + ALT + X",        exec(S .. "ocr.sh --translate"),            "Copy + translate text from the screen")
+bind("SUPER + ALT + T",        exec(ISLAND .. "launcher 't '"),            "Start a timer (type 10m, 1:30 …)")
+bind("SUPER + CTRL + T",       exec(ISLAND .. "pomodoro"),                 "Pomodoro (25 min focus, 5 min break)")
 
 -- ── Look & theme ────────────────────────────────────────────
 bind("SUPER + W",              exec(S .. "wallpaper.sh"),                  "Wallpaper chooser")
@@ -88,8 +115,9 @@ for i = 1, 10 do
     pcall(hl.bind, "SUPER + " .. key, hl.dsp.focus({ workspace = tostring(i) }))
     pcall(hl.bind, "SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = tostring(i) }))
 end
-bind("SUPER + Tab",            hl.dsp.focus({ workspace = "e+1" }),         "Next workspace")
-bind("SUPER + SHIFT + Tab",    hl.dsp.focus({ workspace = "e-1" }),         "Previous workspace")
+bind("SUPER + bracketright",   hl.dsp.focus({ workspace = "e+1" }),         "Next workspace")
+bind("SUPER + bracketleft",    hl.dsp.focus({ workspace = "e-1" }),         "Previous workspace")
+bind("SUPER + SHIFT + Tab",    hl.dsp.focus({ workspace = "previous" }),    "Back to the last workspace")
 bind("SUPER + mouse_down",     hl.dsp.focus({ workspace = "e+1" }),         "Next workspace (scroll)")
 bind("SUPER + mouse_up",       hl.dsp.focus({ workspace = "e-1" }),         "Previous workspace (scroll)")
 bind("SUPER + S",              hl.dsp.workspace.toggle_special("magic"),    "Scratchpad show/hide")

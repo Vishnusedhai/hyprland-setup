@@ -38,7 +38,7 @@ PanelWindow {
             anchors.fill: parent
             radius: Theme.barRadius
             color: Theme.glass
-            Behavior on color { ColorAnimation { duration: 400 } }
+            Behavior on color { CAnim { token: "effectsSlow" } }
         }
         // subtle sheen: lighter at the top, fades out
         Rectangle {
@@ -90,6 +90,30 @@ PanelWindow {
         spacing: 6
 
         Tray { barWindow: bar; anchors.verticalCenter: parent.verticalCenter }
+
+        // updates waiting (from updates.sh); orange when Arch news needs reading first
+        BarGroup {
+            visible: Updates.count > 0 || Updates.importantNews > 0
+            BarButton {
+                cp: Updates.importantNews > 0 ? Theme.ic.alert : Theme.ic.download
+                text: Updates.count > 0 ? String(Updates.count) : ""
+                iconColor: Updates.importantNews > 0 ? Theme.orange : Updates.stale ? Theme.alpha(Theme.fgSurface, 0.5) : Theme.primary
+                onClicked: Updates.importantNews > 0 ? Updates.openNews() : Updates.run()
+                onRightClicked: Updates.importantNews > 0 ? Updates.dismiss() : Updates.checkNow()
+            }
+        }
+
+        // phone (KDE Connect): battery; click for phone actions, right-click rings it
+        BarGroup {
+            visible: Phone.connected
+            BarButton {
+                cp: Theme.ic.phone
+                text: Phone.charge >= 0 ? Phone.charge + "%" : ""
+                iconColor: Phone.charging ? Theme.green : Phone.charge >= 0 && Phone.charge <= 15 ? Theme.red : Theme.fgSurface
+                onClicked: Shell.toggleLauncher(">phone")
+                onRightClicked: Phone.ring()
+            }
+        }
 
         BarGroup {
             BarButton {

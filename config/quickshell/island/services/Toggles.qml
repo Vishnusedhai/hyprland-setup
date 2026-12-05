@@ -48,6 +48,7 @@ Singleton {
     }
 
     function toggle(id) {
+        if (["night", "game", "dark", "caffeine"].indexOf(id) >= 0) Sfx.play(toggleState(id) ? "toggle-off" : "toggle-on");
         switch (id) {
         case "night": night = !night; Shell.script("nightlight.sh"); break;
         case "game": game = !game; Shell.script("gamemode.sh"); break;
@@ -58,4 +59,5 @@ Singleton {
         }
         later.restart();
     }
+    function toggleState(id) { return id === "night" ? night : id === "game" ? game : id === "dark" ? dark : id === "caffeine" ? caffeine : false; }
 }

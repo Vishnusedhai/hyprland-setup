@@ -25,7 +25,7 @@ Item {
         radius: height / 2
         color: b.highlighted ? Theme.alpha(Theme.primary, 0.22)
              : mouse.containsMouse ? Theme.glassHover : "transparent"
-        Behavior on color { ColorAnimation { duration: 150 } }
+        Behavior on color { CAnim { token: "effectsFast" } }
     }
 
     Row {

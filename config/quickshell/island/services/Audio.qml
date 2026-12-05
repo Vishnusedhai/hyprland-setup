@@ -22,6 +22,17 @@ Singleton {
     readonly property var sinks: Pipewire.nodes.values.filter(n => n.isSink && !n.isStream)
     PwObjectTracker { objects: a.sinks }
 
+    // Apps playing sound right now (per-app mixer). Our own UI sounds and screen-share
+    // streams are left out.
+    readonly property var apps: Pipewire.nodes.values.filter(n => n.isStream && n.isSink && n.audio
+        && n.name !== "hyprisland-sfx" && !/xdpw-stream|xdph-streaming|cava|peak detect/i.test(n.name || ""))
+    PwObjectTracker { objects: a.apps }
+    function prop(n, k) { return n && n.properties ? n.properties[k] || "" : ""; }
+    function appName(n) { return prop(n, "application.name") || n.description || n.nickname || n.name || "App"; }
+    function appIcon(n) { return prop(n, "application.icon-name") || prop(n, "application.process.binary") || appName(n).toLowerCase(); }
+    function setAppVolume(n, v) { if (n && n.audio) { n.audio.muted = false; n.audio.volume = Math.max(0, Math.min(1.5, v)); } }
+    function toggleAppMute(n) { if (n && n.audio) n.audio.muted = !n.audio.muted; }
+
     function setVolume(v) {
         if (!sink || !sink.audio) return;
         sink.audio.muted = false;

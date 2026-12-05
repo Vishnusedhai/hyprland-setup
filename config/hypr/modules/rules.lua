@@ -29,6 +29,12 @@ for i, cls in ipairs(floaters) do
     rule({ name = "float-" .. i, match = { class = cls }, float = true, center = true })
 end
 
+-- Drop-down scratchpads (Super+` terminal, Super+O notes): float at the top, live on their own special workspace
+rule({ name = "scratch-term",  match = { class = "^(hyprisland-term)$" },  float = true, workspace = "special:term",
+       size = { "monitor_w * 0.72", "monitor_h * 0.55" }, move = { "monitor_w * 0.14", "monitor_h * 0.06" } })
+rule({ name = "scratch-notes", match = { class = "^(hyprisland-notes)$" }, float = true, workspace = "special:notes",
+       size = { "monitor_w * 0.46", "monitor_h * 0.70" }, move = { "monitor_w * 0.27", "monitor_h * 0.06" } })
+
 -- File pickers and dialogs
 rule({ name = "dialog-open",   match = { title = "^(Open File|Open Folder|Select a File|Choose Files?|Save As|Save File).*$" }, float = true, center = true })
 rule({ name = "dialog-confirm", match = { title = "^(Confirm to replace files|File Operation Progress)$" }, float = true })
@@ -79,6 +85,10 @@ layer({ name = "blur-island",     match = { namespace = "^hyprisland$" },       
 layer({ name = "blur-style",      match = { namespace = "hyprisland-style" },   blur = true, ignore_alpha = 0.3 })
 layer({ name = "blur-notify",     match = { namespace = "notifications" },      blur = true, ignore_alpha = 0.4 })
 layer({ name = "blur-rofi",       match = { namespace = "rofi" },               blur = true, ignore_alpha = 0.3 })
+layer({ name = "blur-launcher",   match = { namespace = "hyprisland-launcher" }, blur = true, ignore_alpha = 0.3 })
+layer({ name = "blur-switcher",   match = { namespace = "hyprisland-switcher" }, blur = true, ignore_alpha = 0.3 })
+-- the overview dims the whole screen at 42%, so the blur covers everything behind it
+layer({ name = "blur-overview",   match = { namespace = "hyprisland-overview" }, blur = true, ignore_alpha = 0.2 })
 -- The shell animates itself; stop Hyprland's layer slide from fighting it
 layer({ name = "noanim-shell",    match = { namespace = "hyprisland.*" },       no_anim = true })
 layer({ name = "noanim-select",   match = { namespace = "selection" },          no_anim = true })

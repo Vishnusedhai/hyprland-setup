@@ -1,0 +1,9 @@
+[Unit]
+Description=hyprisland: check for updates and Arch news
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.config/hypr/scripts/updates.sh check
+Nice=19
+IOSchedulingClass=idle

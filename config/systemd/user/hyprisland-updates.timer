@@ -1,0 +1,11 @@
+[Unit]
+Description=hyprisland: check for updates every 3 hours
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=3h
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

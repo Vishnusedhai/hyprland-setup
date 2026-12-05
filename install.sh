@@ -193,6 +193,25 @@ if grep -qE '^LOCK_FONT="(Inter Display|Poppins)"$' "$CFG/hyprisland/settings.en
 fi
 grep -q '^LOCK_CLOCK_STYLE=' "$CFG/hyprisland/settings.env" || printf '\n# Lock clock: "glass" (bold gradient digits with a glow) or "plain"; weight 600-900\nLOCK_CLOCK_STYLE="glass"\nLOCK_CLOCK_WEIGHT=900\n' >> "$CFG/hyprisland/settings.env"
 grep -q '^LOCK_WALLPAPER=' "$CFG/hyprisland/settings.env" || printf '\n# Lock screen picture: "" = same as the desktop (or press L in the wallpaper chooser)\nLOCK_WALLPAPER=""\nCLOCK_24H=1\n' >> "$CFG/hyprisland/settings.env"
+# search, sounds, weather, day/night, icons, timers, OCR (v2): add the keys an older settings.env lacks,
+# with the comments from the repo's settings.env, without touching anything you changed
+add_missing_settings() {
+    local f="$CFG/hyprisland/settings.env" src="$REPO/config/hyprisland/settings.env" key added=0 comment=""
+    while IFS= read -r line; do
+        if [[ $line =~ ^#\  ]] || [[ $line =~ ^#$ ]]; then comment+="$line"$'\n'; continue; fi
+        if [[ $line =~ ^([A-Z_][A-Z0-9_]*)= ]]; then
+            key=${BASH_REMATCH[1]}
+            if ! grep -q "^${key}=" "$f"; then
+                (( added )) || printf '\n# ── Added by the v2 update ──\n' >> "$f"
+                printf '%s%s\n' "$comment" "$line" >> "$f"; added=$((added + 1))
+            fi
+        fi
+        comment=""
+    done < "$src"
+    (( added )) && ok "settings.env: $added new setting(s) added"
+    return 0
+}
+add_missing_settings
 
 # ── Fonts: the recommended set from the font catalog (Google Fonts go to ~/.local/share/fonts) ──
 step "Fonts"
@@ -278,6 +297,7 @@ fi
 xdg-user-dirs-update >/dev/null 2>&1 || true
 systemctl --user daemon-reload 2>/dev/null
 systemctl --user enable hyprisland-session-mark.service >/dev/null 2>&1 && ok "session restore helper"
+systemctl --user enable --now hyprisland-updates.timer >/dev/null 2>&1 && ok "update checker (every 3 hours)"
 
 # ── GTK defaults ────────────────────────────────────────────
 gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark' 2>/dev/null
@@ -293,7 +313,8 @@ if (( ! UPDATE )) && ask "Install the matching SDDM login screen?" y; then
     sudo cp -a "$REPO/system/sddm/hyprisland/." /usr/share/sddm/themes/hyprisland/
     sudo install -m 755 "$REPO/system/bin/hyprisland-sddm-sync" /usr/local/bin/hyprisland-sddm-sync
     printf '[Theme]\nCurrent=hyprisland\n' | sudo tee /etc/sddm.conf.d/10-hyprisland.conf >/dev/null
-    [[ -f "$CACHE/current-wall.png" ]] && sudo /usr/local/bin/hyprisland-sddm-sync "$CACHE/current-wall.png" "$CACHE/sddm-colors.conf" "Inter"
+    UI_FONT="Inter"; source "$CFG/hyprisland/settings.env" 2>/dev/null || true
+    [[ -f "$CACHE/current-wall.png" ]] && sudo /usr/local/bin/hyprisland-sddm-sync "$CACHE/current-wall.png" "$CACHE/sddm-colors.conf" "$UI_FONT" "${LOCK_FONT:-Nunito}" "${LOCK_CLOCK_WEIGHT:-900}" 0 "$(fc-match -f '%{file}' "${LOCK_FONT:-Nunito}")" "$(fc-match -f '%{file}' "$UI_FONT")"
     ok "theme installed"
     if ask "Let the login screen follow your wallpaper automatically? (adds a sudo rule for ONE script)" y; then
         echo "$USER ALL=(root) NOPASSWD: /usr/local/bin/hyprisland-sddm-sync" | sudo tee /etc/sudoers.d/hyprisland-sddm >/dev/null
@@ -307,6 +328,33 @@ if (( ! UPDATE )) && ask "Install the matching SDDM login screen?" y; then
         sudo systemctl enable sddm.service >/dev/null 2>&1 && ok "SDDM enabled (active after reboot)"
     fi
 fi
+
+# ── System snapshots + quiet boot (optional, first install only) ──
+if (( ! UPDATE )); then
+    step "Safety net"
+    if [[ "$(findmnt -no FSTYPE / 2>/dev/null)" == btrfs ]]; then
+        if ask "Take automatic system snapshots before every update (undo a bad update from the boot menu)?" y; then
+            bash "$CFG/hypr/scripts/snapshots.sh" setup -y && ok "snapshots on (snapshots.sh status)" || warn "snapshot setup didn't finish: run ~/.config/hypr/scripts/snapshots.sh setup"
+        fi
+    else
+        ok "your disk is $(findmnt -no FSTYPE / 2>/dev/null || echo "not btrfs"): snapshots need btrfs. Save a recovery kit any time with: snapshots.sh backup"
+    fi
+    if ask "Smooth, quiet boot (logo + spinner instead of scrolling text)?" y; then
+        bash "$CFG/hypr/scripts/boot.sh" enable -y && ok "quiet boot on (undo: boot.sh disable)" || warn "boot splash not set up: run ~/.config/hypr/scripts/boot.sh enable"
+    fi
+fi
+
+# ── Phone link: let KDE Connect through the firewall (only if one is running) ──
+if command -v kdeconnect-cli >/dev/null; then
+    if command -v ufw >/dev/null && sudo -n true 2>/dev/null && sudo ufw status 2>/dev/null | grep -q "Status: active"; then
+        sudo ufw allow 1714:1764/udp >/dev/null && sudo ufw allow 1714:1764/tcp >/dev/null && ok "firewall: KDE Connect ports open"
+    elif command -v firewall-cmd >/dev/null && systemctl is-active --quiet firewalld; then
+        sudo firewall-cmd --permanent --add-service=kdeconnect >/dev/null 2>&1 && sudo firewall-cmd --reload >/dev/null 2>&1 && ok "firewall: KDE Connect allowed"
+    fi
+fi
+
+# icon folders + cursor follow the theme
+"$CFG/hypr/scripts/icons.sh" apply >/dev/null 2>&1 && ok "icons and cursor follow your theme"
 
 # ── Live reload if we are inside Hyprland ───────────────────
 if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
@@ -336,8 +384,11 @@ ${GR}${B}  ✓ hyprisland is installed.${R}
    • ${B}PC:${R} run ${B}hyprctl monitors${R} and put your two monitor names in
      ${B}~/.config/hypr/host.lua${R} (MAIN / SIDE), then ${B}hyprctl reload${R}.
    • Press ${B}Super + /${R} for every shortcut. Start with:
-       Super+Space apps · Super+W wallpapers · Super+Ctrl+W themes
-       Super+N notifications · Super+Shift+F fonts · Super+G game mode
+       Super+Space search · Super+Tab overview · Alt+Tab switch windows
+       Super+W wallpapers · Super+Ctrl+W themes · Super+Shift+F fonts
+       Super+\` drop-down terminal · Super+Shift+X copy text from screen
+   • Phone: install ${B}KDE Connect${R} on Android, then type ${B}>pair${R} in Super+Space.
+   • Weather: open the island (Super+A) and type your city.
 
   Backup of your old configs: ${BACKUP/#$HOME/~}
   Something broken? ${B}~/.config/hypr/scripts/doctor.sh${R} checks everything (${B}--fix${R} installs what's missing)

@@ -42,13 +42,32 @@ Singleton {
         popoutX = x;
         popout = name;
     }
-    function closeAll() { popout = ""; expanded = false; rollerOpen = false; }
+    function closeAll() { popout = ""; expanded = false; rollerOpen = false; launcherOpen = false; overviewOpen = false; }
+
+    // ── Search (Spotlight) ─────────────────────────────────
+    property bool launcherOpen: false
+    property string launcherPrefix: ""
+    function toggleLauncher(prefix) {
+        const p = prefix || "";
+        if (launcherOpen && launcherPrefix === p) { launcherOpen = false; return; }
+        popout = ""; expanded = false; rollerOpen = false; overviewOpen = false;
+        launcherPrefix = p;
+        if (launcherOpen) { launcherOpen = false; reopen.restart(); } else launcherOpen = true;
+    }
+    Timer { id: reopen; interval: 30; onTriggered: s.launcherOpen = true }
+
+    // ── Overview (all workspaces, live) ────────────────────
+    property bool overviewOpen: false
+    function toggleOverview() {
+        popout = ""; expanded = false; rollerOpen = false; launcherOpen = false;
+        overviewOpen = !overviewOpen;
+    }
 
     // ── Wallpaper sheet ────────────────────────────────────
     property bool rollerOpen: false
     property string rollerMode: "walls"     // walls | themes | fonts
     function toggleRoller(mode) {
-        popout = ""; expanded = false;
+        popout = ""; expanded = false; launcherOpen = false; overviewOpen = false;
         const m = mode || "walls";
         if (rollerOpen && rollerMode !== m) { rollerMode = m; return; }
         rollerMode = m;
@@ -82,6 +101,7 @@ Singleton {
     property var toastData: null          // { cp, title, body, tone }
     function toast(cp, title, body, tone) {
         toastData = { cp: cp, title: title || "", body: body || "", tone: tone || "normal" };
+        if (tone === "error" && armed) Sfx.play("error");
         toastTimer.restart();
     }
     Timer { id: toastTimer; interval: 2600; onTriggered: s.toastData = null }

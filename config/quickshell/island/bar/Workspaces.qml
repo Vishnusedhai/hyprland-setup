@@ -37,7 +37,7 @@ Item {
                 readonly property bool urgent: modelData.urgent
                 width: current ? 28 : 10
                 height: 18
-                Behavior on width { SpringAnimation { spring: 4.5; damping: 0.42 } }
+                Behavior on width { Spring { token: "spatialFast" } }
 
                 Rectangle {
                     anchors.centerIn: parent
@@ -48,8 +48,8 @@ Item {
                          : slot.current ? Theme.primary
                          : slot.occupied ? Theme.alpha(Theme.fgSurface, dotMouse.containsMouse ? 0.95 : 0.70)
                          : Theme.alpha(Theme.fgSurface, dotMouse.containsMouse ? 0.55 : 0.28)
-                    Behavior on width { SpringAnimation { spring: 4.5; damping: 0.42 } }
-                    Behavior on color { ColorAnimation { duration: 180 } }
+                    Behavior on width { Spring { token: "spatialFast" } }
+                    Behavior on color { CAnim { token: "effectsFast" } }
                 }
                 MouseArea {
                     id: dotMouse

@@ -13,7 +13,7 @@ Canvas {
     signal seek(real v)
 
     implicitHeight: 24
-    Behavior on amp { NumberAnimation { duration: 400 } }
+    Behavior on amp { Anim { token: "effectsSlow" } }
     NumberAnimation on phase { from: 0; to: Math.PI * 2; duration: 1100; loops: Animation.Infinite; running: c.playing && c.visible }
 
     onProgressChanged: requestPaint()

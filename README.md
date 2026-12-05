@@ -29,6 +29,13 @@ chooser) is written from scratch in [Quickshell](https://quickshell.org).
 - **Apple-style lock screen**: your wallpaper sharp and full-screen, the date and a big **glass clock** at the top (rounded Nunito Black digits with a white-to-accent gradient and a soft glow, tinted by your wallpaper's colors), now playing under the clock, and your picture, name and a frosted password pill at the bottom. Sleep / Restart / Shut Down are one click away. It is generated for each screen at lock time, so the 1440p and 768p monitors both get a properly sized clock. Use your desktop wallpaper or pick a separate one (`L` in the wallpaper chooser).
 - **48 popular fonts, one chooser**: the Fonts tab of the sliding chooser (`Super + Shift + F`) shows each font as a live specimen. Pick separate fonts for the **interface** (Inter, Inter Display, Google Sans, Geist, Manrope, Plus Jakarta Sans, Poppins, Outfit, Figtree…), the **terminal** (JetBrains Mono, Fira Code, Cascadia Code, Geist Mono, Commit Mono, Iosevka, Victor Mono… all Nerd Fonts with icons) and the **lock-screen clock** (plus display fonts like Bricolage Grotesque, Unbounded and Bebas Neue). Fonts you don't have yet download when you pick them.
 - **zsh**: starship prompt in wallpaper colors, autosuggestions, syntax highlighting, fzf-tab, zoxide, eza and bat. fastfetch shows **your wallpaper** as its logo.
+- **Spotlight search** (`Super + Space`): one glass box for apps (learns what you open most), a calculator (`=`, offline, units and percentages), files (`/`), clipboard history with **image previews** (`;`), emoji (`:`), web search (`?`), commands (`>`: lock, timers, OCR, phone, updates …) and your picked colors (`#`). Type `t 10m` to start a timer.
+- **Overview + Alt-Tab** (`Super + Tab`, `Alt + Tab`): every workspace of the monitor with its windows, live for the current workspace and still snapshots for the rest (easy on integrated GPUs). Click to go, drag a window onto another workspace to move it, middle-click to close, start typing to search. Alt-Tab shows previews in most-recently-used order.
+- **Phone link** (KDE Connect): Android notifications appear in the island with the real app name, incoming **calls** get their own island pill with mute, your phone's **battery** sits in the bar, and you can send files or the clipboard, or ring the phone, from search.
+- **More live activities**: timers, a stopwatch and **Pomodoro** (they survive a shell restart and power cuts), browser **downloads** and file copies with progress (`cpv` / `mvv` in the terminal), plus weather and your next calendar events on the dashboard.
+- **Polish**: one Material 3 Expressive **motion system** shared by Hyprland and the shell (`MOTION_SPEED`, `REDUCED_MOTION`), soft original **UI sounds** (off with `SOUNDS=0`), a per-app **volume mixer**, folder icons and the cursor that follow your theme, automatic **light by day / dark by night** from your city's sunrise and sunset, optional wallpaper rotation, a **login screen that matches the lock screen**, and a quiet boot splash.
+- **Safety net**: an update notifier in the bar that warns you about Arch news needing manual steps *before* you update, and (on btrfs) **automatic snapshots** before every update that you can boot from the boot menu.
+- **Tools**: drop-down terminal (`` Super + ` ``) and notes (`Super + O`), copy text from the screen with **OCR** (English + Nepali) and optional translation (`Super + Shift + X`), a color picker with history (`Super + C` / `Super + Shift + C`).
 - **Extras**: hyprlock and hypridle, the SDDM theme, clipboard history, emoji picker, color picker, screenshots with freeze and annotate, a hardware screen recorder (iGPU), game mode, night light, a keybind cheatsheet, a power menu, and **session restore after a power cut or crash**.
 
 <p align="center">
@@ -99,7 +106,11 @@ Set `MAIN` (1440p) and `SIDE` (small screen), then run `hyprctl reload`. If the 
 
 | Keys | Action |
 |---|---|
-| `Super + Space` | App launcher |
+| `Super + Space` | **Search**: apps · `=` math · `/` files · `;` clipboard · `:` emoji · `>` commands · `#` colors · `?` web |
+| `Super + Tab` / `Alt + Tab` | **Overview** / switch windows |
+| `` Super + ` `` / `Super + O` | Drop-down terminal / notes |
+| `Super + Shift + X` | Copy text from the screen (OCR; `Super + Alt + X` also translates) |
+| `Super + Alt + T` / `Super + Ctrl + T` | Timer / Pomodoro |
 | `Super + Return` / `Super + Shift + Return` | kitty / Ghostty |
 | `Super + Q` | Close window |
 | `Super + W` | **Wallpaper chooser** (←→ or wheel browse, Enter apply, Space try, Tab themes, R random, A this theme/all, S screen) |
@@ -119,6 +130,7 @@ Set `MAIN` (1440p) and `SIDE` (small screen), then run `hyprctl reload`. If the 
 | `Super + T` / `F` / `M` | Float / fullscreen / maximize |
 | `Super + 1…0`, `Super + Shift + 1…0` | Go to / move to workspace |
 | `Super + S` | Scratchpad |
+| `Super + [` / `Super + ]` / `Super + Shift + Tab` | Previous / next / last workspace |
 
 **Island mouse controls:** click to open the dashboard, right-click to open notifications, middle-click to play/pause, scroll to change volume, and hover while music plays for the mini player. Click anywhere outside or press Esc to close.
 
@@ -180,14 +192,15 @@ Set `MAIN` (1440p) and `SIDE` (small screen), then run `hyprctl reload`. If the 
 install.sh                 installer (pc / laptop hosts, --update keeps your per-machine files)
 packages/                  package lists (common, amd, intel)
 config/hypr/               hyprland.lua, modules/, hosts/, hyprlock, hypridle, scripts/
-config/quickshell/island/  the shell: bar/, island/, popouts/, roller/ (chooser), services/, components/
-config/hyprisland/         settings.env + themes/*.json
+config/quickshell/island/  the shell: bar/, island/, popouts/, roller/ (chooser), launcher/ (search),
+                           overview/ (overview + Alt-Tab), services/, components/
+config/hyprisland/         settings.env, themes/*.json, motion.json (animation springs), sounds/ (UI sounds)
 config/matugen/            color templates for every app
 config/rofi, kitty, ghostty, fastfetch, btop, gtk, qt …
 home/.zshrc                zsh
 system/sddm/               login screen theme + sync helper
 wallpapers/                8 starter wallpapers + themes/<id>/ (2 per theme), all original
-docs/                      keybinds, architecture, images
+docs/                      keybinds, architecture, calendar + phone setup, images
 tests/                     test suite (see below)
 tools/                     doc + banner generators
 ```
@@ -205,8 +218,9 @@ python3 tools/gen-keybinds.py   # regenerate docs/KEYBINDS.md after editing bind
 ```
 
 The suite runs without a Hyprland session: script and Lua syntax, a QML linter that checks the shell against the
-Quickshell 0.3.0, 0.3.1 and master APIs, unit tests for the QML logic, an icon check against Symbols Nerd Font, and an
-end-to-end test of the theme and wallpaper scripts on a fake two-monitor PC. GitHub Actions runs it (plus ShellCheck)
+Quickshell 0.3.0, 0.3.1 and master APIs, unit tests for the QML logic, an icon check against Symbols Nerd Font, an
+end-to-end test of the theme and wallpaper scripts on a fake two-monitor PC, and end-to-end tests for weather, calendar,
+phone, OCR, copy progress, icons, updates, the boot splash, snapshots and sounds with stubbed system tools. GitHub Actions runs it (plus ShellCheck)
 on every push. Visual changes still need a look on a real Hyprland desktop, so please describe how you tested in PRs.
 
 ---
@@ -216,6 +230,8 @@ on every push. Visual changes still need a look on a real Hyprland desktop, so p
 - [Hyprland](https://hypr.land), [Quickshell](https://quickshell.org), [matugen](https://github.com/InioX/matugen) and [awww](https://codeberg.org/LGFae/awww) do the heavy lifting.
 - The sliding chooser follows the design of the image picker in [Omarchy](https://github.com/basecamp/omarchy) (MIT).
 - The bar and island took ideas from [Noctalia](https://github.com/noctalia-dev/noctalia-shell) and [Caelestia](https://github.com/caelestia-dots/shell).
+- The emoji list in search comes from Noctalia's (MIT, see `launcher/EMOJI-CREDITS.md`); the overview layout follows ideas from [end-4's dots](https://github.com/end-4/dots-hyprland).
+- Motion uses the Material 3 Expressive spring tokens. UI sounds are synthesized by `tools/make-sounds.py` (MIT, ours).
 - Theme palettes come from their projects: Catppuccin, Tokyo Night, Gruvbox, Nord, Rosé Pine, Dracula, Everforest, Kanagawa and One Dark.
 - Icons: Material Design Icons via [Nerd Fonts](https://www.nerdfonts.com). UI font: Google Sans Flex.
 

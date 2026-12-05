@@ -27,6 +27,9 @@ need=(
   "upower:upower" "powerprofilesctl:power-profiles-daemon"
   "thunar:thunar" "jq:jq" "python3:python" "notify-send:libnotify" "xdg-open:xdg-utils"
   "checkupdates:pacman-contrib" "git:git" "fc-list:fontconfig"
+  "qalc:libqalculate" "fd:fd" "wtype:wtype" "inotifywait:inotify-tools" "rsync:rsync" "curl:curl"
+  "tesseract:tesseract" "trans:translate-shell" "khal:khal" "kdeconnect-cli:kdeconnect" "zenity:zenity"
+  "micro|nvim|vim|nano:micro"
 )
 
 sec "Programs"
@@ -37,6 +40,8 @@ for entry in "${need[@]}"; do
     if [[ -n $found ]]; then good "$found"; else bad "${alts[0]} is missing  → package: $pkg"; missing_pkgs+=("$pkg"); fi
 done
 
+tesseract --list-langs 2>/dev/null | grep -qx eng && good "OCR: English" || { bad "OCR English data missing → package: tesseract-data-eng"; missing_pkgs+=(tesseract-data-eng); }
+tesseract --list-langs 2>/dev/null | grep -qx nep && good "OCR: Nepali" || meh "OCR Nepali data not installed (optional: sudo pacman -S tesseract-data-nep)"
 python3 -c 'import PIL' 2>/dev/null && good "python-pillow (lock clock)" || { bad "python-pillow missing (glass lock clock) → package: python-pillow"; missing_pkgs+=(python-pillow); }
 
 sec "Qt modules the shell needs"
@@ -71,6 +76,15 @@ for s in NetworkManager power-profiles-daemon; do
     }
 done
 systemctl is-active --quiet bluetooth 2>/dev/null && good "bluetooth running" || meh "bluetooth not running (sudo systemctl enable --now bluetooth if you use it)"
+
+sec "Extras"
+[[ -n ${WEATHER_CITY:-} ]] && good "weather city: $WEATHER_CITY" || meh "no weather city yet (type it in the island, or WEATHER_CITY=\"Kathmandu\" in settings.env)"
+if command -v khal >/dev/null && khal printcalendars >/dev/null 2>&1; then good "calendar (khal) set up"
+else meh "calendar not set up (optional): see docs/CALENDAR.md"; fi
+if [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]] && command -v kdeconnect-cli >/dev/null; then
+    pgrep -x kdeconnectd >/dev/null && good "KDE Connect running" || meh "KDE Connect daemon not running (starts with Hyprland; or run kdeconnectd)"
+fi
+[[ -d "$HOME/.config/hyprisland/sounds" ]] && good "UI sounds installed (SOUNDS=0 in settings.env turns them off)" || meh "UI sounds missing → re-run install.sh --update"
 
 sec "Desktop"
 if [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]]; then

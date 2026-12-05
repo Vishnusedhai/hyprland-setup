@@ -11,12 +11,32 @@ Press `Super + /` on the desktop for a searchable version.
 | `Super` + `Shift` + `Enter` | Terminal (Ghostty) |
 | `Super` + `E` | File manager |
 | `Super` + `B` | Web browser |
-| `Super` + `Space` | App launcher |
+| `Super` + `Space` | Search: apps, files (/), math (=), commands (>) |
 | `Super` + `R` | Run command |
-| `Super` + `V` | Clipboard history |
+| `Super` + `V` | Clipboard history (with images) |
 | `Super` + `.` | Emoji picker |
-| `Super` + `C` | Color picker (copies hex) |
+| `Super` + `C` | Color picker (copies hex, keeps history) |
+| `Super` + `Shift` + `C` | Picked colors history |
 | `Super` + `/` | Show this cheatsheet |
+
+## Overview, window switcher, scratchpads
+
+| Keys | Action |
+|---|---|
+| `Super` + `Tab` | Overview: all workspaces and windows |
+| `Alt` + `Tab` | Switch windows (hold Alt, tap Tab) |
+| `Alt` + `Shift` + `Tab` | Switch windows backwards |
+| `Super` + `` ` `` | Drop-down terminal |
+| `Super` + `O` | Notes scratchpad |
+
+## Tools
+
+| Keys | Action |
+|---|---|
+| `Super` + `Shift` + `X` | Copy text from the screen (OCR) |
+| `Super` + `Alt` + `X` | Copy + translate text from the screen |
+| `Super` + `Alt` + `T` | Start a timer (type 10m, 1:30 …) |
+| `Super` + `Ctrl` + `T` | Pomodoro (25 min focus, 5 min break) |
 
 ## Look & theme
 
@@ -92,8 +112,9 @@ Press `Super + /` on the desktop for a searchable version.
 |---|---|
 | `Super` + `1…0` | Go to workspace 1-10 |
 | `Super` + `Shift` + `1…0` | Move window to workspace 1-10 |
-| `Super` + `Tab` | Next workspace |
-| `Super` + `Shift` + `Tab` | Previous workspace |
+| `Super` + `]` | Next workspace |
+| `Super` + `[` | Previous workspace |
+| `Super` + `Shift` + `Tab` | Back to the last workspace |
 | `Super` + `Scroll down` | Next workspace (scroll) |
 | `Super` + `Scroll up` | Previous workspace (scroll) |
 | `Super` + `S` | Scratchpad show/hide |

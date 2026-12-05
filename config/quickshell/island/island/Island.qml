@@ -34,24 +34,34 @@ PanelWindow {
     // What the pill should be showing right now (highest priority first)
     readonly property string mode: {
         if (Shell.expanded && Shell.expandedScreen === screenName) return "expanded";
+        if (Phone.call !== null && focused) return "call";
         if (Notifs.current !== null && focused) return "banner";
         if (Shell.toastData !== null && focused) return "toast";
         if (Shell.activity !== "" && focused) return "activity";
+        if (peek && live !== "") return "live";
         if (peek && Media.has) return "peek";
         if (Toggles.recording) return "rec";
+        if (live !== "") return live;
         if (Media.playing) return "media";
         return "idle";
     }
-    readonly property string compactKind: mode === "activity" ? Shell.activity : (mode === "rec" || mode === "media") ? mode : "idle"
+    // long-running live activities: a timer, then a download / copy
+    readonly property string live: Timers.active ? "timer" : Transfers.active ? "transfer" : ""
+    readonly property bool compactMode: ["idle", "rec", "media", "activity", "timer", "transfer"].indexOf(mode) >= 0
+    readonly property string compactKind: mode === "activity" ? Shell.activity : mode === "idle" ? "idle" : compactMode ? mode : "idle"
 
     readonly property real targetW: mode === "expanded" ? expanded.implicitWidth
                                   : mode === "banner" ? 420
                                   : mode === "toast" ? toast.implicitWidth
                                   : mode === "peek" ? peekView.implicitWidth
+                                  : mode === "live" ? liveCard.implicitWidth
+                                  : mode === "call" ? callView.implicitWidth
                                   : compact.implicitWidth
     readonly property real targetH: mode === "expanded" ? Math.min(expanded.implicitHeight, win.implicitHeight - 6)
                                   : mode === "banner" ? banner.implicitHeight + 16
                                   : mode === "peek" ? peekView.implicitHeight
+                                  : mode === "live" ? liveCard.implicitHeight
+                                  : mode === "call" ? callView.implicitHeight
                                   : mode === "toast" ? toast.implicitHeight
                                   : Theme.islandHeight
 
@@ -64,11 +74,11 @@ PanelWindow {
         height: win.targetH
 
         // Springy morph between shapes
-        Behavior on width  { SpringAnimation { spring: 3.6; damping: 0.32; epsilon: 0.25 } }
-        Behavior on height { SpringAnimation { spring: 3.2; damping: 0.34; epsilon: 0.25 } }
+        Behavior on width  { Spring { token: "spatialDefault"; epsilon: 0.25 } }
+        Behavior on height { Spring { token: "spatialDefault"; epsilon: 0.25 } }
 
-        property real r: win.mode === "expanded" ? 34 : (win.mode === "banner" || win.mode === "peek") ? 28 : height / 2
-        Behavior on r { SpringAnimation { spring: 4; damping: 0.5 } }
+        property real r: win.mode === "expanded" ? 34 : (win.mode === "banner" || win.mode === "peek" || win.mode === "live") ? 28 : height / 2
+        Behavior on r { Spring { token: "spatialDefault" } }
 
         Rectangle {
             anchors.fill: parent
@@ -77,8 +87,8 @@ PanelWindow {
             color: win.mode === "expanded" ? Theme.islandBgExpanded : Theme.islandBg
             border.width: 1
             border.color: Theme.glassEdge
-            Behavior on color { ColorAnimation { duration: 300 } }
-            layer.enabled: win.mode === "expanded" || win.mode === "banner" || win.mode === "peek" || win.mode === "toast"
+            Behavior on color { CAnim { token: "effectsSlow" } }
+            layer.enabled: ["expanded", "banner", "peek", "toast", "live", "call"].indexOf(win.mode) >= 0
             layer.effect: MultiEffect { shadowEnabled: true; shadowColor: "#50000000"; shadowBlur: 1.0; shadowVerticalOffset: 6 }
         }
 
@@ -91,11 +101,11 @@ PanelWindow {
                 anchors.centerIn: parent
                 width: implicitWidth
                 kind: win.compactKind
-                opacity: (win.mode === "idle" || win.mode === "rec" || win.mode === "media" || win.mode === "activity") ? 1 : 0
+                opacity: win.compactMode ? 1 : 0
                 visible: opacity > 0.01
                 scale: opacity > 0.5 ? 1 : 0.9
-                Behavior on opacity { NumberAnimation { duration: 160 } }
-                Behavior on scale { SpringAnimation { spring: 5; damping: 0.5 } }
+                Behavior on opacity { Anim { token: "effectsFast" } }
+                Behavior on scale { Spring { token: "spatialDefault" } }
             }
 
             Toast {
@@ -105,8 +115,8 @@ PanelWindow {
                 opacity: win.mode === "toast" ? 1 : 0
                 visible: opacity > 0.01
                 scale: opacity > 0.5 ? 1 : 0.92
-                Behavior on opacity { NumberAnimation { duration: 180 } }
-                Behavior on scale { SpringAnimation { spring: 5; damping: 0.5 } }
+                Behavior on opacity { Anim { token: "effectsFast" } }
+                Behavior on scale { Spring { token: "spatialDefault" } }
             }
 
             Peek {
@@ -116,7 +126,29 @@ PanelWindow {
                 opacity: win.mode === "peek" ? 1 : 0
                 visible: opacity > 0.01
                 enabled: win.mode === "peek"
-                Behavior on opacity { NumberAnimation { duration: 200 } }
+                Behavior on opacity { Anim { token: "effectsDefault" } }
+            }
+
+            LiveCard {
+                id: liveCard
+                anchors.horizontalCenter: parent.horizontalCenter
+                y: 0
+                kind: win.live === "transfer" ? "transfer" : "timer"
+                opacity: win.mode === "live" ? 1 : 0
+                visible: opacity > 0.01
+                enabled: win.mode === "live"
+                Behavior on opacity { Anim { token: "effectsDefault" } }
+            }
+
+            Call {
+                id: callView
+                anchors.centerIn: parent
+                opacity: win.mode === "call" ? 1 : 0
+                visible: opacity > 0.01
+                enabled: win.mode === "call"
+                scale: opacity > 0.5 ? 1 : 0.92
+                Behavior on opacity { Anim { token: "effectsFast" } }
+                Behavior on scale { Spring { token: "spatialFast" } }
             }
 
             NotifCard {
@@ -129,7 +161,7 @@ PanelWindow {
                 opacity: win.mode === "banner" ? 1 : 0
                 visible: opacity > 0.01
                 enabled: win.mode === "banner"
-                Behavior on opacity { NumberAnimation { duration: 200 } }
+                Behavior on opacity { Anim { token: "effectsDefault" } }
                 onActivated: Notifs.next()
             }
 
@@ -142,14 +174,14 @@ PanelWindow {
                 opacity: win.mode === "expanded" ? 1 : 0
                 visible: opacity > 0.01
                 enabled: win.mode === "expanded"
-                Behavior on opacity { NumberAnimation { duration: 220 } }
+                Behavior on opacity { Anim { token: "effectsDefault" } }
             }
         }
 
         // Click the pill to open the dashboard; middle = play/pause; scroll = volume
         MouseArea {
             anchors.fill: parent
-            enabled: win.mode !== "expanded" && win.mode !== "banner" && win.mode !== "peek"
+            enabled: ["expanded", "banner", "peek", "live", "call"].indexOf(win.mode) < 0
             acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
             cursorShape: Qt.PointingHandCursor
             onClicked: ev => {
@@ -163,7 +195,7 @@ PanelWindow {
         // Peek: click opens the full dashboard
         MouseArea {
             anchors.fill: parent
-            enabled: win.mode === "peek"
+            enabled: win.mode === "peek" || win.mode === "live"
             z: -1
             onClicked: Shell.expand("home", win.screenName)
         }
@@ -172,13 +204,13 @@ PanelWindow {
             id: hover
             onHoveredChanged: {
                 win.hovered = hovered;
-                if (hovered) { leaveTimer.stop(); if (Media.has) peekTimer.restart(); }
+                if (hovered) { leaveTimer.stop(); if (Media.has || win.live !== "") peekTimer.restart(); }
                 else { peekTimer.stop(); leaveTimer.restart(); }
                 Notifs.paused = (win.mode === "banner" && hovered);
             }
         }
     }
 
-    Timer { id: peekTimer; interval: 450; onTriggered: if (win.hovered && (win.mode === "media" || win.mode === "idle" || win.mode === "rec")) win.peek = true }
+    Timer { id: peekTimer; interval: 450; onTriggered: if (win.hovered && ["media", "idle", "rec", "timer", "transfer"].indexOf(win.mode) >= 0) win.peek = true }
     Timer { id: leaveTimer; interval: 500; onTriggered: if (!win.hovered) win.peek = false }
 }

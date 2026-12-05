@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 # Copies your current wallpaper + colors into the hyprisland SDDM theme.
 # Installed to /usr/local/bin and (optionally) allowed via sudoers without password.
-# usage: hyprisland-sddm-sync <image.png> <sddm-colors.conf> [font]
+# usage: hyprisland-sddm-sync <image> <sddm-colors.conf> [ui-font] [lock-font] [clock-weight] [12h:0|1] [font-file...]
+# Font files: the login screen runs as the sddm user and can't see ~/.local/share/fonts, so the lock-screen
+# and UI font files are copied to /usr/share/fonts/hyprisland-login (TTF/OTF only, under 20 MB each).
 set -euo pipefail
 THEME=/usr/share/sddm/themes/hyprisland
-img="${1:?image}"; colors="${2:?colors}"; font="${3:-Inter}"
+img="${1:?image}"; colors="${2:?colors}"; font="${3:-Inter}"; lockfont="${4:-Nunito}"; weight="${5:-900}"; h12="${6:-0}"
+shift $(( $# < 6 ? $# : 6 ))
 
 [[ -d "$THEME" ]] || exit 0
 [[ -f "$img" && -f "$colors" ]] || exit 1
@@ -13,6 +16,9 @@ case "$(file -b --mime-type "$img")" in image/png|image/jpeg|image/webp) ;; *) e
 (( $(stat -c %s "$img") < 40000000 )) || exit 1
 # Font names: letters, digits, spaces, dashes only
 [[ "$font" =~ ^[A-Za-z0-9\ \-]+$ ]] || font="Inter"
+[[ "$lockfont" =~ ^[A-Za-z0-9\ \-]+$ ]] || lockfont="Nunito"
+[[ "$weight" =~ ^[1-9]00$ ]] || weight=900
+[[ "$h12" == 1 ]] || h12=0
 
 install -m 644 "$img" "$THEME/background.jpg.new" && mv "$THEME/background.jpg.new" "$THEME/background.jpg"
 
@@ -21,6 +27,25 @@ install -m 644 "$img" "$THEME/background.jpg.new" && mv "$THEME/background.jpg.n
     echo "background=background.jpg"
     grep -E '^(primary|onPrimary|surface|surfaceContainer|onSurface|onSurfaceVariant|error)=#[0-9a-fA-F]{6,8}$' "$colors"
     echo "font=$font"
+    echo "lockFont=$lockfont"
+    echo "clockWeight=$weight"
+    echo "clock12=$h12"
 } > "$THEME/theme.conf.new"
 mv "$THEME/theme.conf.new" "$THEME/theme.conf"
 chmod 644 "$THEME/theme.conf"
+
+# fonts the greeter needs
+if (( $# )); then
+    fontdir=/usr/share/fonts/hyprisland-login
+    install -d -m 755 "$fontdir"
+    changed=0
+    for f in "$@"; do
+        [[ -f $f && $f =~ \.(ttf|otf|TTF|OTF)$ ]] || continue
+        (( $(stat -c %s "$f") < 20000000 )) || continue
+        case "$(file -b --mime-type "$f")" in font/*|application/font-sfnt|application/vnd.ms-opentype|application/x-font-ttf) ;; *) continue ;; esac
+        dst="$fontdir/$(basename "$f")"
+        cmp -s "$f" "$dst" 2>/dev/null && continue
+        install -m 644 "$f" "$dst" && changed=1
+    done
+    (( changed )) && fc-cache -f "$fontdir" >/dev/null 2>&1 || true
+fi

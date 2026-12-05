@@ -21,7 +21,7 @@ Singleton {
         const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
         return (h > 0 ? h + "h " : "") + m + "m " + (charging ? "until full" : "left");
     }
-    onChargingChanged: if (hasBattery) Shell.flash("charging", percent, charging)
+    onChargingChanged: if (hasBattery) { Shell.flash("charging", percent, charging); if (Shell.armed) Sfx.play(charging ? "plug" : "unplug"); }
 
     // ── Brightness ──
     property bool hasBacklight: false

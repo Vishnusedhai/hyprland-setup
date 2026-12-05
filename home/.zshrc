@@ -128,6 +128,8 @@ fi
 command -v bat >/dev/null && alias cat='bat --paging=never --style=plain'
 alias grep='grep --color=auto'
 alias cp='cp -iv' mv='mv -iv' rm='rm -Iv' mkdir='mkdir -pv'
+# copy / move with a progress bar in the island
+alias cpv='~/.config/hypr/scripts/copy.sh' mvv='~/.config/hypr/scripts/copy.sh -m'
 alias ..='cd ..' ...='cd ../..' ....='cd ../../..'
 alias c='clear'
 alias q='exit'

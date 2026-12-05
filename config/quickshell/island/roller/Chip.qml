@@ -13,7 +13,7 @@ Rectangle {
     width: chipRow.implicitWidth + 24
     radius: 14
     color: checked ? Theme.primary : chipMouse.containsMouse ? Theme.glassHover : "transparent"
-    Behavior on color { ColorAnimation { duration: 150 } }
+    Behavior on color { CAnim { token: "effectsFast" } }
     Row {
         id: chipRow
         anchors.centerIn: parent

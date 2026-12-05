@@ -11,6 +11,8 @@ import qs.components
 //   volume     →  🔊          ━━━━━━━━──
 //   charging   →  ⚡ Charging         86%
 //   workspace  →  ▣ Workspace           3
+//   timer      →  ⏳ Focus             24:13
+//   transfer   →  ⤓ episode-12.mp4      ◔ 45%
 Item {
     id: c
     property string kind: "idle"
@@ -34,7 +36,7 @@ Item {
         spacing: 7
         opacity: c.kind === "idle" ? 1 : 0
         visible: opacity > 0.01
-        Behavior on opacity { NumberAnimation { duration: 160 } }
+        Behavior on opacity { Anim { token: "effectsFast" } }
         Icon {
             visible: Notifs.dnd
             anchors.verticalCenter: parent.verticalCenter
@@ -72,7 +74,7 @@ Item {
         height: parent.height
         opacity: c.wide ? 1 : 0
         visible: opacity > 0.01
-        Behavior on opacity { NumberAnimation { duration: 160 } }
+        Behavior on opacity { Anim { token: "effectsFast" } }
 
         // media: album art
         ClippingRectangle {
@@ -106,6 +108,46 @@ Item {
                 }
             }
             Label { text: "REC"; color: Theme.red; size: 12; bold: true }
+        }
+        // timer / stopwatch / pomodoro
+        Row {
+            visible: c.kind === "timer"
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 6
+            Icon {
+                anchors.verticalCenter: parent.verticalCenter
+                size: 15
+                readonly property var t: Timers.primary
+                color: t && t.kind === "pomodoro" && t.phase === "break" ? Theme.green : Theme.orange
+                cp: !t ? Theme.ic.timerOutline : t.kind === "stopwatch" ? Theme.ic.timer : t.kind === "pomodoro" ? (t.phase === "break" ? Theme.ic.coffee : Theme.ic.hourglass) : Theme.ic.timerOutline
+            }
+            Label {
+                width: 86
+                text: Timers.primary ? Timers.primary.label : ""
+                color: Theme.islandFg
+                size: 12.5
+                bold: true
+            }
+        }
+        // download / copy
+        Row {
+            visible: c.kind === "transfer"
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 6
+            Icon {
+                anchors.verticalCenter: parent.verticalCenter
+                size: 15
+                color: Theme.primary
+                cp: Transfers.primary && Transfers.primary.kind === "copy" ? Theme.ic.copy : Theme.ic.download
+            }
+            Label {
+                width: 92
+                text: Transfers.primary ? Transfers.primary.name : ""
+                color: Theme.islandFg
+                size: 12.5
+                bold: true
+                elide: Text.ElideMiddle
+            }
         }
         // volume / brightness / mic / charging / workspace: icon (+ word)
         Row {
@@ -144,7 +186,7 @@ Item {
         height: parent.height
         opacity: c.wide ? 1 : 0
         visible: opacity > 0.01
-        Behavior on opacity { NumberAnimation { duration: 160 } }
+        Behavior on opacity { Anim { token: "effectsFast" } }
 
         EqBars {
             visible: c.kind === "media"
@@ -163,6 +205,40 @@ Item {
             size: 12.5
             bold: true
         }
+        // timer: time left (or elapsed), pomodoro break in green
+        Label {
+            visible: c.kind === "timer"
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            text: Timers.primary ? Timers.text(Timers.primary) : ""
+            color: Timers.primary && Timers.primary.paused ? Theme.islandDim
+                 : Timers.primary && Timers.primary.kind === "pomodoro" && Timers.primary.phase === "break" ? Theme.green : Theme.orange
+            size: 13
+            bold: true
+            font.features: { "tnum": 1 }
+        }
+        // transfer: ring + percent (a spinning ring when the size is unknown)
+        Row {
+            visible: c.kind === "transfer"
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 6
+            Label {
+                anchors.verticalCenter: parent.verticalCenter
+                visible: Transfers.primary && Transfers.primary.pct >= 0
+                text: Transfers.primary ? Transfers.primary.pct + "%" : ""
+                color: Theme.islandFg
+                size: 12.5
+                bold: true
+            }
+            Ring {
+                anchors.verticalCenter: parent.verticalCenter
+                width: 16; height: 16
+                thickness: 2.5
+                value: Transfers.primary && Transfers.primary.pct >= 0 ? Transfers.primary.pct / 100 : -1
+                track: Theme.islandRaised
+            }
+        }
         // level bar
         Rectangle {
             visible: c.kind === "volume" || c.kind === "brightness" || c.kind === "kbd"
@@ -175,7 +251,7 @@ Item {
                 radius: 2.5
                 width: parent.width * Math.min(1, (c.kind === "volume" && Shell.activityFlag) ? 0 : Shell.activityValue)
                 color: Theme.islandFg
-                Behavior on width { NumberAnimation { duration: 120 } }
+                Behavior on width { Anim { token: "effectsFast" } }
             }
         }
         Label {

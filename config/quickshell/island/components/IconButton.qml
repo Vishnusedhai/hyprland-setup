@@ -18,9 +18,9 @@ Rectangle {
     implicitWidth: size
     implicitHeight: size
     radius: mouse.pressed ? size * 0.32 : size / 2
-    Behavior on radius { SpringAnimation { spring: 6; damping: 0.45 } }
+    Behavior on radius { Spring { token: "spatialFast" } }
     color: (mouse.containsMouse && !checked && !filled) ? hoverColor : bgColor
-    Behavior on color { ColorAnimation { duration: 160 } }
+    Behavior on color { CAnim { token: "effectsFast" } }
 
     Icon {
         anchors.centerIn: parent

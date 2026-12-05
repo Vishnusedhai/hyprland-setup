@@ -110,7 +110,13 @@ Singleton {
         home: 0xF02DC, monitor: 0xF0379, eye: 0xF0208, image: 0xF02E9,
         auto: 0xF0068, shuffle: 0xF049D, imageMultiple: 0xF02F9, sunMoon: 0xF050E, monitors: 0xF0379,
         info: 0xF02FC, alert: 0xF0028, font: 0xF06D6, checkCircle: 0xF05E0, swatch: 0xF08B5, video: 0xF0567,
-        download: 0xF01DA, kbdLight: 0xF030C, kbdLightOff: 0xF0310, console: 0xF018D, appWindow: 0xF0614, letterCase: 0xF0B34, trash: 0xF0A79, copy: 0xF018F, wallpaper: 0xF0E09, screenshot: 0xF0E51
+        download: 0xF01DA, search: 0xF0349, calc: 0xF00EC, folder: 0xF024B, file: 0xF0214, web: 0xF059F,
+        emoji: 0xF01F2, clipboard: 0xF0A38, phone: 0xF011C, call: 0xF03F2, hangup: 0xF03F5, timer: 0xF13AB,
+        timerOutline: 0xF051B, hourglass: 0xF051F, ocr: 0xF113D, translate: 0xF05CA, eyedropper: 0xF020A,
+        overview: 0xF0570, note: 0xF039E, share: 0xF0496, send: 0xF048A, ring: 0xF009E, snapshot: 0xF006F,
+        enter: 0xF0311, arrowRight: 0xF0054, doc: 0xF09EE, place: 0xF034E, swap: 0xF04E1, humidity: 0xF058E,
+        wind: 0xF059D, thermo: 0xF050F, wCloudy: 0xF0590, wRain: 0xF0597, wSnow: 0xF0598, wStorm: 0xF0593,
+        wFog: 0xF0591, wPartly: 0xF0595, wSunny: 0xF0599, wNight: 0xF0594, wPour: 0xF0596, kbdLight: 0xF030C, kbdLightOff: 0xF0310, console: 0xF018D, appWindow: 0xF0614, letterCase: 0xF0B34, trash: 0xF0A79, copy: 0xF018F, wallpaper: 0xF0E09, screenshot: 0xF0E51, plus: 0xF0415
     })
 
     // Icon for a notification: our own hint, a Theme.ic key, or a freedesktop icon name

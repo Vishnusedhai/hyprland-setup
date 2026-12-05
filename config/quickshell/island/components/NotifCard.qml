@@ -58,7 +58,7 @@ Item {
         border.width: root.critical ? 1.5 : 0
         border.color: Theme.red
         opacity: 1 - Math.min(0.85, Math.abs(x) / width)
-        Behavior on x { enabled: !swipe.active; SpringAnimation { spring: 4; damping: 0.45 } }
+        Behavior on x { enabled: !swipe.active; Spring { token: "spatialFast" } }
 
         DragHandler {
             id: swipe
@@ -126,7 +126,7 @@ Item {
                     Label {
                         anchors.centerIn: parent
                         visible: !pic.visible && !appIco.visible && root.glyph === 0
-                        text: root.n && root.n.appName ? root.n.appName.charAt(0).toUpperCase() : "!"
+                        text: root.n && Notifs.displayApp(root.n) ? Notifs.displayApp(root.n).charAt(0).toUpperCase() : "!"
                         color: root.dark ? Theme.islandFg : Theme.fgPrimaryContainer
                         size: 18
                         bold: true
@@ -163,7 +163,10 @@ Item {
                         anchors.left: parent.left
                         anchors.verticalCenter: parent.verticalCenter
                         width: parent.width - 60
-                        text: root.n ? (root.n.appName || "Notification") : ""
+                        // phone notifications: "WhatsApp · Pixel 8" with a phone glyph
+                        text: root.n ? ((Notifs.fromPhone(root.n) ? String.fromCodePoint(Theme.ic.phone) + "  " : "")
+                                        + (Notifs.displayApp(root.n) || "Notification")
+                                        + (Notifs.fromPhone(root.n) && Notifs.phoneName(root.n) ? "  ·  " + Notifs.phoneName(root.n) : "")) : ""
                         color: root.fgDim
                         size: 11.5
                     }

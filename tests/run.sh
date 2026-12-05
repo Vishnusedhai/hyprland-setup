@@ -12,10 +12,10 @@ run()  { if "$@"; then :; else fail=$((fail + 1)); fi; }
 
 step "Shell scripts: syntax"
 bad=0
-for f in install.sh config/hypr/scripts/*.sh tests/*.sh; do
+for f in install.sh config/hypr/scripts/*.sh tests/*.sh system/bin/*; do
     bash -n "$f" || { echo "  FAIL $f"; bad=1; }
 done
-python3 -m py_compile config/hypr/scripts/*.py && echo "  ok   python scripts compile" || bad=1
+python3 -m py_compile config/hypr/scripts/*.py tools/*.py tests/*.py && echo "  ok   python scripts compile" || bad=1
 (( bad )) && fail=$((fail + 1)) || echo "  ok   all shell scripts parse"
 
 step "Hyprland Lua config: syntax"
@@ -43,6 +43,12 @@ done
 step "QML logic: unit tests"
 run node tests/unit.js
 
+step "Motion: one spring table for Hyprland, the shell and motion.json"
+run python3 tests/motion.py
+
+step "Keybind cheatsheet is up to date"
+run python3 tools/gen-keybinds.py --check
+
 step "Icons: every glyph exists in Symbols Nerd Font"
 FONT=${NERD_SYMBOLS_FONT:-}
 [[ -z $FONT ]] && FONT=$(fc-match -f '%{file}' 'Symbols Nerd Font' 2>/dev/null)
@@ -55,6 +61,8 @@ fi
 if [[ ${1:-} != --quick ]]; then
     step "Theme + wallpaper scripts: end-to-end (fake 2-monitor PC)"
     run bash tests/e2e.sh
+    step "v2 features: end-to-end (weather, calendar, phone, OCR, copy, icons, updates, boot, snapshots, sounds)"
+    run bash tests/features.sh
 fi
 
 echo

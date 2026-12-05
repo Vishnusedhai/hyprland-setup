@@ -61,10 +61,10 @@ PanelWindow {
         border.color: Theme.glassEdge
         opacity: pop.panelOpen ? 1 : 0
         visible: opacity > 0.01
-        Behavior on opacity { NumberAnimation { duration: 180 } }
-        Behavior on y { SpringAnimation { spring: 4; damping: 0.5 } }
-        Behavior on height { SpringAnimation { spring: 4; damping: 0.5 } }
-        Behavior on x { enabled: pop.panelOpen; SpringAnimation { spring: 4; damping: 0.5 } }
+        Behavior on opacity { Anim { token: "effectsFast" } }
+        Behavior on y { Spring { token: "spatialDefault" } }
+        Behavior on height { Spring { token: "spatialDefault" } }
+        Behavior on x { enabled: pop.panelOpen; Spring { token: "spatialDefault" } }
         layer.enabled: true
         layer.effect: MultiEffect { shadowEnabled: true; shadowColor: "#90000000"; shadowBlur: 0.9; shadowVerticalOffset: 4 }
 

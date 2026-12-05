@@ -42,6 +42,7 @@ esac
 
 [[ -f "$FILE" ]] || exit 1
 wl-copy --type image/png < "$FILE"
+island sound screenshot &
 
 # Notification with actions (answered in the island)
 (

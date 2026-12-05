@@ -64,7 +64,7 @@ Item {
                 Rectangle {
                     width: 40; height: 40
                     radius: Media.playing ? 13 : 20
-                    Behavior on radius { SpringAnimation { spring: 4; damping: 0.4 } }
+                    Behavior on radius { Spring { token: "spatialFast" } }
                     color: Theme.primary
                     Icon { anchors.centerIn: parent; cp: Media.playing ? Theme.ic.pause : Theme.ic.play; size: 22; color: Theme.fgPrimary }
                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Media.toggle() }

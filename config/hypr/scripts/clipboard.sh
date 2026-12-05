@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Clipboard history (Super+V). Alt+Delete removes an entry.
+# The island's search does this (with image previews); rofi is the fallback
+[[ -z ${HYPRISLAND_NO_ISLAND:-} ]] && qs -c island ipc call island launcher ";" >/dev/null 2>&1 && exit 0
 pkill -x rofi && exit 0
 sel=$(cliphist list | rofi -dmenu -i -display-columns 2 -p $'' \
       -mesg "Enter: copy · Alt+Del: delete entry · Ctrl+Shift+Del: wipe all" \

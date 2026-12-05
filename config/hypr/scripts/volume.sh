@@ -10,3 +10,5 @@ case "$1" in
         if wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED; then island mic true; else island mic false; fi ;;
     *) echo "usage: volume.sh up|down|mute|mic"; exit 1 ;;
 esac
+# a soft tick, like macOS (SOUNDS=0 turns all UI sounds off)
+[[ $1 == up || $1 == down ]] && { island sound volume & }

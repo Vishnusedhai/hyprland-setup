@@ -47,7 +47,7 @@ PanelBase {
                 width: (parent.width - 12) / 3
                 height: 40
                 radius: bp.profile === modelData.id ? 20 : 12
-                Behavior on radius { SpringAnimation { spring: 5; damping: 0.45 } }
+                Behavior on radius { Spring { token: "spatialFast" } }
                 color: bp.profile === modelData.id ? Theme.primary : Theme.surfaceContainerHighest
                 Label {
                     anchors.centerIn: parent

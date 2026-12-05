@@ -1,25 +1,48 @@
 #!/usr/bin/env bash
-# App launcher (press again to close)
-#   launcher.sh [drun|run|window]
+# Spotlight search (press again to close)
+#   launcher.sh            apps, commands, calculator, web
+#   launcher.sh files|clipboard|emoji|calc|commands|colors|web
+#   launcher.sh run|window  rofi's run / window modes
+# Opens the island's own search; falls back to rofi when the shell isn't running.
 source "$(dirname "$0")/common.sh"
-pkill -x rofi && exit 0
 
-if ! command -v rofi >/dev/null; then
-    notify "Launcher" "rofi isn't installed. Run: doctor.sh --fix" dialog-error
-    exit 1
+mode=${1:-apps}
+case $mode in
+    apps|drun) prefix="" ;;
+    files)     prefix="/" ;;
+    clipboard) prefix=";" ;;
+    emoji)     prefix=":" ;;
+    calc)      prefix="=" ;;
+    commands)  prefix=">" ;;
+    colors)    prefix="#" ;;
+    web)       prefix="?" ;;
+    run|window) prefix="" ;;
+    *) prefix="" ;;
+esac
+
+if [[ $mode != run && $mode != window ]] && qs -c island ipc call island launcher "$prefix" >/dev/null 2>&1; then
+    exit 0
 fi
 
-mode=${1:-drun}
-case $mode in drun|run|window) ;; *) mode=drun ;; esac
+# ── fallback: rofi ──
+pkill -x rofi && exit 0
+if ! command -v rofi >/dev/null; then
+    notify "Launcher" "The shell isn't running and rofi isn't installed. Run: doctor.sh --fix" dialog-error
+    exit 1
+fi
+case $mode in
+    clipboard) HYPRISLAND_NO_ISLAND=1 exec "$SCRIPTS/clipboard.sh" ;;
+    emoji)     HYPRISLAND_NO_ISLAND=1 exec "$SCRIPTS/emoji.sh" ;;
+    run|window) rmode=$mode ;;
+    *) rmode=drun ;;
+esac
 
 log="$CACHE/rofi.log"
-mkdir -p "$CACHE"
-rofi -show "$mode" 2>"$log"
+rofi -show "$rmode" 2>"$log"
 rc=$?
 # 0 = picked something, 1 = closed with Esc; anything else (or an error message) = rofi failed
 if (( rc > 1 )) || grep -qiE 'error|failed|cannot' "$log"; then
     msg=$(grep -iE 'error|failed|cannot' "$log" | head -1 | cut -c1-140)
     notify "Launcher failed" "${msg:-rofi exited with code $rc} (details: ~/.cache/hyprisland/rofi.log)" dialog-error
-    # fall back to rofi's built-in look so you can still launch apps
-    rofi -show "$mode" -no-config -theme-str 'window { width: 640px; }' 2>/dev/null
+    rofi -show "$rmode" -no-config -theme-str 'window { width: 640px; }' 2>/dev/null
 fi

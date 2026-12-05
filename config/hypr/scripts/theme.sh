@@ -3,6 +3,7 @@
 # theme.sh apply <wallpaper>     re-color for a wallpaper (called by wallpaper.sh)
 # theme.sh reload                re-apply the current theme
 # theme.sh toggle-mode           light ↔ dark (Auto), or jump to the paired theme (Latte ↔ Mocha ...)
+# theme.sh set-mode light|dark [--auto]   used by the day/night schedule (no-op when already there)
 # theme.sh list                  JSON list of themes for the Style panel
 # theme.sh current               print the active theme id
 source "$(dirname "$0")/common.sh"
@@ -64,8 +65,14 @@ reload_apps() {
         gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-dark 2>/dev/null
     fi
     if [[ -x /usr/local/bin/hyprisland-sddm-sync ]] && sudo -n -l /usr/local/bin/hyprisland-sddm-sync >/dev/null 2>&1; then
-        sudo -n /usr/local/bin/hyprisland-sddm-sync "$CACHE/current-wall.png" "$CACHE/sddm-colors.conf" "$UI_FONT" >/dev/null 2>&1 &
+        # the login screen matches the lock screen: same picture, fonts and clock
+        lockimg="$CACHE/current-wall.png"; [[ -n ${LOCK_WALLPAPER:-} && -f ${LOCK_WALLPAPER/#\~/$HOME} ]] && lockimg=${LOCK_WALLPAPER/#\~/$HOME}
+        sudo -n /usr/local/bin/hyprisland-sddm-sync "$lockimg" "$CACHE/sddm-colors.conf" "$UI_FONT" "${LOCK_FONT:-Nunito}" \
+            "${LOCK_CLOCK_WEIGHT:-900}" "$(( ${CLOCK_24H:-1} ? 0 : 1 ))" \
+            "$(fc-match -f '%{file}' "${LOCK_FONT:-Nunito}")" "$(fc-match -f '%{file}' "$UI_FONT")" >/dev/null 2>&1 &
     fi
+    # folder colors + cursor follow the theme (background: never slows the color change)
+    "$SCRIPTS/icons.sh" apply >/dev/null 2>&1 &
     # The shell (bar + island) watches colors.json and fades by itself
 }
 
@@ -97,7 +104,7 @@ set_theme() {
         apply "$wall"
     fi
     local name; name="$( [[ $id == auto ]] && echo "Auto · from wallpaper" || theme_field "$id" name )"
-    notify "Theme" "$name" palette
+    [[ -n ${QUIET:-} ]] || notify "Theme" "$name" palette
 }
 
 list_json() {
@@ -151,12 +158,37 @@ toggle_mode() {
     fi
 }
 
+current_mode() {
+    if [[ "$THEME" == auto ]]; then echo "$THEME_MODE"; else theme_field "$THEME" mode; fi
+}
+
+set_mode() { # set_mode light|dark [--auto]
+    local want="$1" quiet="${2:-}"
+    [[ $want == light || $want == dark ]] || { echo "theme.sh: set-mode light|dark" >&2; exit 1; }
+    [[ "$(current_mode)" == "$want" ]] && return 0
+    if [[ "$THEME" == auto ]]; then
+        THEME_MODE="$want"
+        set_setting THEME_MODE "$want"
+        apply "$(cat "$CACHE/wallpaper" 2>/dev/null)"
+    else
+        local pair; pair="$(theme_field "$THEME" pair)"
+        [[ -n "$pair" && "$(theme_field "$pair" mode)" == "$want" ]] || return 0   # no twin: keep the theme
+        QUIET=1 set_theme "$pair" >/dev/null
+    fi
+    if [[ $quiet == --auto ]]; then
+        notify "$([[ $want == light ]] && echo "Good morning" || echo "Good evening")" "Switched to $want mode" "$([[ $want == light ]] && echo sun || echo night)"
+    else
+        notify "Theme" "$want mode" sunMoon
+    fi
+}
+
 case "${1:-reload}" in
     set)         set_theme "${2:-auto}" ;;
     apply)       apply "$2" ;;
     reload)      apply "$(cat "$CACHE/wallpaper" 2>/dev/null)" ;;
     toggle-mode) toggle_mode ;;
+    set-mode)    set_mode "${2:-}" "${3:-}" ;;
     list)        list_json ;;
     current)     echo "$THEME" ;;
-    *) echo "usage: theme.sh set <id|auto> | apply <file> | reload | toggle-mode | list | current"; exit 1 ;;
+    *) echo "usage: theme.sh set <id|auto> | apply <file> | reload | toggle-mode | set-mode light|dark [--auto] | list | current"; exit 1 ;;
 esac

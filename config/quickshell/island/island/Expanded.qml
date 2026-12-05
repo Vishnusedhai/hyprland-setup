@@ -38,7 +38,7 @@ Item {
                 width: tabRow.implicitWidth + 26
                 radius: 17
                 color: sel ? Theme.primary : tabMouse.containsMouse ? Theme.islandRaised : Theme.islandCard
-                Behavior on color { ColorAnimation { duration: 150 } }
+                Behavior on color { CAnim { token: "effectsFast" } }
                 Row {
                     id: tabRow
                     anchors.centerIn: parent
@@ -80,7 +80,7 @@ Item {
             spacing: 16
             opacity: Shell.page === "home" ? 1 : 0
             visible: opacity > 0.01
-            Behavior on opacity { NumberAnimation { duration: 180 } }
+            Behavior on opacity { Anim { token: "effectsFast" } }
 
             Item {
                 width: parent.width
@@ -108,15 +108,73 @@ Item {
                             Label { anchors.verticalCenter: parent.verticalCenter; text: Math.round(Power.percent * 100) + "%"; color: Theme.islandFg; size: 12.5; bold: true }
                         }
                     }
+                    Rectangle {
+                        visible: Phone.connected
+                        height: 34
+                        width: phRow.implicitWidth + 22
+                        radius: 17
+                        color: phMouse.containsMouse ? Theme.islandRaised : Theme.islandCard
+                        Row {
+                            id: phRow
+                            anchors.centerIn: parent
+                            spacing: 6
+                            Icon { anchors.verticalCenter: parent.verticalCenter; cp: Theme.ic.phone; size: 16; color: Phone.charging ? Theme.green : Theme.islandFg }
+                            Label { anchors.verticalCenter: parent.verticalCenter; text: Phone.charge >= 0 ? Phone.charge + "%" : Phone.name; color: Theme.islandFg; size: 12.5; bold: true }
+                        }
+                        MouseArea { id: phMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Shell.toggleLauncher(">phone") }
+                    }
                     IconButton { size: 34; cp: Theme.ic.palette; fg: Theme.islandFg; bgColor: Theme.islandCard; hoverColor: Theme.islandRaised; onClicked: Shell.toggleRoller("themes") }
                     IconButton { size: 34; cp: Theme.ic.camera; fg: Theme.islandFg; bgColor: Theme.islandCard; hoverColor: Theme.islandRaised; onClicked: Toggles.toggle("screenshot") }
                     IconButton { size: 34; cp: Theme.ic.lock; fg: Theme.islandFg; bgColor: Theme.islandCard; hoverColor: Theme.islandRaised; onClicked: { Shell.closeAll(); Shell.script("session-action.sh", ["lock"]); } }
                 }
             }
 
+            Glance { width: parent.width }
+
             MediaBlock {
                 visible: Media.has
                 width: parent.width
+            }
+
+            // every running timer, with controls
+            Column {
+                visible: Timers.active
+                width: parent.width
+                spacing: 6
+                Repeater {
+                    model: Timers.list
+                    delegate: Rectangle {
+                        required property var modelData
+                        width: parent.width
+                        height: 46
+                        radius: 16
+                        color: Theme.islandCard
+                        Icon {
+                            id: tIco
+                            x: 14; anchors.verticalCenter: parent.verticalCenter
+                            size: 17
+                            color: modelData.kind === "pomodoro" && modelData.phase === "break" ? Theme.green : Theme.orange
+                            cp: modelData.kind === "stopwatch" ? Theme.ic.timer : modelData.kind === "pomodoro" ? Theme.ic.hourglass : Theme.ic.timerOutline
+                        }
+                        Label {
+                            anchors.left: tIco.right; anchors.leftMargin: 10
+                            anchors.right: tBtns.left; anchors.rightMargin: 8
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: modelData.label + (modelData.kind === "pomodoro" ? "  ·  round " + modelData.round : "") + (modelData.paused ? "  ·  paused" : "")
+                            color: Theme.islandFg; size: 12.5
+                        }
+                        Row {
+                            id: tBtns
+                            anchors.right: parent.right; anchors.rightMargin: 8
+                            anchors.verticalCenter: parent.verticalCenter
+                            spacing: 2
+                            Label { anchors.verticalCenter: parent.verticalCenter; text: { Timers.now; return Timers.text(modelData); } color: Theme.islandFg; size: 15; bold: true; font.features: { "tnum": 1 } }
+                            Item { width: 6; height: 1 }
+                            IconButton { size: 32; cp: modelData.paused ? Theme.ic.play : Theme.ic.pause; fg: Theme.islandFg; hoverColor: Theme.islandRaised; onClicked: Timers.toggle(modelData.id) }
+                            IconButton { size: 32; cp: Theme.ic.close; fg: Theme.islandFg; hoverColor: Theme.islandRaised; onClicked: Timers.cancel(modelData.id) }
+                        }
+                    }
+                }
             }
 
             ToggleGrid { width: parent.width }
@@ -158,7 +216,7 @@ Item {
             implicitHeight: Notifs.count === 0 ? 150 : Math.min(470, notifCol.implicitHeight) + 46
             opacity: Shell.page === "notifications" ? 1 : 0
             visible: opacity > 0.01
-            Behavior on opacity { NumberAnimation { duration: 180 } }
+            Behavior on opacity { Anim { token: "effectsFast" } }
 
             Item {
                 width: parent.width
@@ -210,7 +268,7 @@ Item {
             spacing: 14
             opacity: Shell.page === "system" ? 1 : 0
             visible: opacity > 0.01
-            Behavior on opacity { NumberAnimation { duration: 180 } }
+            Behavior on opacity { Anim { token: "effectsFast" } }
             onVisibleChanged: Sys.active = visible
             Component.onCompleted: Sys.active = visible
 

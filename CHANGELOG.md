@@ -1,5 +1,48 @@
 # Changelog
 
+## 2.0.0 — 2026-12-05
+
+### Search, overview and windows
+- **Spotlight search** in the shell (`Super + Space`): apps ranked by how often you use them, offline calculator (`=`),
+  files (`/`), clipboard history with image previews (`;`, Delete removes an entry), emoji (`:`), web (`?`, `SEARCH_ENGINE`),
+  commands (`>`), picked colors (`#`), and `t 10m` timers. rofi stays as the fallback when the shell isn't running.
+- **Overview** (`Super + Tab`): all workspaces with their windows; click to go, drag to move, middle-click to close,
+  type to search. Only the current workspace is live (`LIVE_PREVIEWS=0` for stills only).
+- **Alt + Tab** with previews, most recently used first; `Q` closes the selected window.
+- Drop-down **terminal** (`` Super + ` ``) and **notes** (`Super + O`) scratchpads.
+- Next / previous workspace moved to `Super + ]` / `Super + [`; `Super + Shift + Tab` goes back to the last one.
+
+### Island
+- **Phone link** (KDE Connect): phone notifications with the real app name, an incoming-call pill with mute,
+  phone battery in the bar and the dashboard, send files / clipboard, ring.
+- **Timers, stopwatch, Pomodoro** as live activities (hover for controls); they survive restarts and power cuts.
+- **Downloads and file copies** with progress (browsers' partial files; `cpv` / `mvv` for real percentages).
+- **Weather** (Open-Meteo, cached offline; type your city in the dashboard) and your **next events** (khal).
+- Per-app **volume mixer** in the sound panel.
+
+### Look and feel
+- One **motion system** (Material 3 Expressive springs) for Hyprland and the shell; `MOTION_SPEED`, `REDUCED_MOTION`.
+- Soft, original **UI sounds** (notifications, toggles, timers, screenshots, plug/unplug, volume); `SOUNDS=0` turns them off.
+- **Light by day, dark by night** (`AUTO_DARK=1`) from your city's sunrise/sunset, computed offline; a manual switch
+  holds until the next change. Optional wallpaper rotation (`WALL_ROTATE`).
+- Folder icons follow your theme color and the cursor follows light/dark (`ICON_FOLDERS`, `CURSOR_FOLLOWS_MODE`).
+- SDDM login screen redesigned to match the lock screen (same picture, glass clock, avatar, password pill).
+- Quiet boot with a Plymouth splash (`boot.sh enable`, fully undoable with `boot.sh disable`).
+
+### Safety
+- Update notifier in the bar: repo + AUR updates every 3 hours, and Arch news that needs manual steps shown in
+  orange *before* you update.
+- **Snapshots** on btrfs: snapper + snap-pac before every update, bootable from GRUB / Limine (`snapshots.sh setup`);
+  on ext4, `snapshots.sh backup` saves a recovery kit.
+
+### Tools
+- Copy text from the screen with **OCR** (English + Nepali), optionally translated (`Super + Shift + X`, `Super + Alt + X`).
+- Color picker keeps a history of 24 colors (`Super + Shift + C`).
+
+### Tests
+- `tests/features.sh`: end-to-end tests for every new script with stubbed system tools; more unit tests (search,
+  timers, sun times, overview layout, weather codes, phone notifications); `tests/motion.py`.
+
 ## 1.0.0 — 2026-12-04
 
 First public release.

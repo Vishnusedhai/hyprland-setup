@@ -19,6 +19,9 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
 
 
+    -- Phone link (KDE Connect): Android notifications, calls, battery and file sharing
+    hl.exec_cmd("sh -c 'for d in /usr/lib/kdeconnectd /usr/libexec/kdeconnectd \"$(command -v kdeconnectd)\"; do [ -x \"$d\" ] && exec \"$d\"; done'")
+
     -- Saves open apps every minute; offers to reopen them after a crash / power cut
     hl.exec_cmd(S .. "session.py start")
 end)
