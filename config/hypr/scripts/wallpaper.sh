@@ -88,10 +88,10 @@ restore() {
 
 case "${1:-}" in
     "")
-        # Style panel in the shell; if it isn't running, the rofi grid instead
-        qs -c island ipc call island wallpapers >/dev/null 2>&1 || exec "$SCRIPTS/wallpaper-picker.sh" ;;
+        # the sliding chooser in the shell (it restarts the shell if needed); the rofi grid only as a last resort
+        shell_call wallpapers || exec "$SCRIPTS/wallpaper-picker.sh" ;;
     themes)
-        qs -c island ipc call island themes >/dev/null 2>&1 || notify "Themes" "The shell isn't running. Press Super+Shift+B" dialog-warning ;;
+        shell_call themes ;;
     set)     set_wall "$2" "${3:-}" ;;
     next)    step 1 "${2:-}" ;;
     prev)    step -1 "${2:-}" ;;

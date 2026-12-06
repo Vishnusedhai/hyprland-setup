@@ -14,8 +14,6 @@ import qs.bar
 import qs.island
 import qs.popouts
 import qs.roller
-import qs.launcher
-import qs.overview
 
 ShellRoot {
     id: root
@@ -54,9 +52,10 @@ ShellRoot {
     }
 
     // Spotlight search, overview and Alt+Tab: one window each, opened on the focused monitor
-    Launcher {}
-    Overview {}
-    Switcher {}
+    // Loaded separately, so a problem in one of them can never take the bar and island down
+    LazyLoader { active: true; source: "launcher/Launcher.qml" }
+    LazyLoader { active: true; source: "overview/Overview.qml" }
+    LazyLoader { active: true; source: "overview/Switcher.qml" }
 
     // clock-driven things (light/dark by the sun, wallpaper rotation) start with the shell
     Component.onCompleted: { Schedule.loaded; Timers.loaded; }

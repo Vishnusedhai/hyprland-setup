@@ -7,7 +7,8 @@
 //  - checks every object type resolves (Qt, Quickshell modules, local components)
 //  - checks every assigned property / signal handler exists on the type
 //  - checks members of singletons (local + Quickshell) and enums
-//  - flags Qt 6.12 hazards: properties named on<Capital>, ids shadowing Item props
+//  - flags Qt 6.12 hazards: properties named on<Capital>, ids shadowing Item props,
+//    property declarations that redeclare an inherited property (Item.x …: a load error)
 //  - checks members accessed through ids
 "use strict";
 const fs = require("fs");
@@ -158,6 +159,11 @@ function stripQmlTypes(src) {
 }
 function jsOk(code) {
   const c = stripQmlTypes(code);
+  // QML reads a binding that starts with "{" as a code block, never an object literal:
+  // `font.features: { "tnum": 1 }` is a syntax error in Qt (write `({ ... })`)
+  if (/^\s*\{/.test(c)) {
+    try { new Function(c); return null; } catch (e) { return e.message + " (a binding starting with { is a code block; wrap object literals in parentheses)"; }
+  }
   try { new Function("return (" + c + "\n);"); return null; } catch (e1) {
     try { new Function(c); return null; } catch (e2) { return e2.message; }
   }
@@ -344,13 +350,13 @@ const memberCache = {};
 function localMembers(f, depth = 0) {
   if (memberCache[f]) return memberCache[f];
   const pf = parsed[f];
-  const out = { p: new Set(), s: new Set(), m: new Set(), e: new Set() };
+  const out = { p: new Set(), s: new Set(), m: new Set(), e: new Set(), ro: new Set() };
   if (!pf || depth > 10) return out;
-  pf.root.decls.forEach(d => out.p.add(d.name));
+  pf.root.decls.forEach(d => { out.p.add(d.name); if (d.readonly) out.ro.add(d.name); });
   pf.root.signals.forEach(s => out.s.add(s));
   pf.root.funcs.forEach(fn => out.m.add(fn.name));
   const base = resolveType(pf.root.type, f, depth + 1);
-  if (base) for (const t of ["p", "s", "m", "e"]) base.members[t].forEach(x => out[t].add(x));
+  if (base) for (const t of ["p", "s", "m", "e", "ro"]) if (base.members[t]) base.members[t].forEach(x => out[t].add(x));
   memberCache[f] = out;
   return out;
 }
@@ -371,8 +377,20 @@ function resolveType(name, file, depth = 0) {
 const ITEM_PROPS = new Set(ITEM_P.concat(["text", "color", "font", "model", "delegate", "source", "radius", "border"]));
 function check(file) {
   const pf = parsed[file];
+  // Loader / LazyLoader { source: "x.qml" }: the file must exist next to this one
+  {
+    const src = fs.readFileSync(file, "utf8");
+    for (const m of src.matchAll(/\bsource:\s*"([^"]+\.qml)"/g)) {
+      if (!fs.existsSync(path.join(path.dirname(file), m[1])))
+        err(file, src.slice(0, m.index).split("\n").length, `loaded file not found: ${m[1]}`);
+    }
+  }
   const ids = {};
-  (function collect(o) { if (o.id) ids[o.id] = o; o.children.forEach(collect); o.members.forEach(m => { if (m.value.kind === "object") collect(m.value.obj); if (m.value.kind === "list") m.value.objs.forEach(collect); }); })(pf.root);
+  (function collect(o) {
+    if (o.id) { if (ids[o.id]) err(file, o.idLine || o.line, `duplicate id '${o.id}'`); ids[o.id] = o; }
+    const seenDecl = new Set();
+    for (const d of o.decls) { if (seenDecl.has(d.name)) err(file, d.line, `property '${d.name}' declared twice`); seenDecl.add(d.name); }
+    o.children.forEach(collect); o.members.forEach(m => { if (m.value.kind === "object") collect(m.value.obj); if (m.value.kind === "list") m.value.objs.forEach(collect); }); })(pf.root);
 
   function typeOf(o) { return o.type === "__group__" ? null : resolveType(o.type, file); }
 
@@ -414,6 +432,8 @@ function check(file) {
     if (o.id && ITEM_PROPS.has(o.id)) err(file, o.idLine || o.line, `id '${o.id}' shadows an Item property name; bindings in child objects will resolve '${o.id}' to their own property`);
     for (const d of o.decls) {
       if (/^on[A-Z]/.test(d.name)) err(file, d.line, `property '${d.name}' starts with on+Capital: Qt 6.12 treats it as a signal handler`);
+      // redeclaring an inherited property: a hard load error for FINAL ones (Item.x, width, data …), confusing otherwise
+      if (t && t.members.p.has(d.name)) err(file, d.line, `property '${d.name}' redeclares a property ${o.type} already has (Qt: "Cannot override FINAL property"); rename it`);
       if (d.value && d.value.kind === "js") checkJs(d.value.code, d.value.line, `property ${d.name}`);
       if (d.value && d.value.kind === "object") checkObj(d.value.obj);
     }
@@ -444,6 +464,7 @@ function check(file) {
         continue;
       }
       if (!mm.p.has(name) && !own.has(name)) err(file, m.line, `${o.type} has no property '${name}'`);
+      else if (mm.ro && mm.ro.has(name) && !own.has(name)) err(file, m.line, `'${name}' is readonly in ${o.type}: assigning it is a load error`);
       else if (parts.length > 1 && !GROUPED.has(name) && t.kind !== "local") warn(file, m.line, `grouped '${m.name}' not verified`);
     }
     // child objects

@@ -144,7 +144,7 @@ for f in json.load(open(sys.argv[1]))["fonts"]:
 }
 
 case ${1:-} in
-    "")      qs -c island ipc call island fonts >/dev/null 2>&1 || rofi_menu ;;
+    "")      shell_call fonts || rofi_menu ;;
     menu)    rofi_menu ;;
     list)    list_json ;;
     install) shift; install_fonts "$@" ;;

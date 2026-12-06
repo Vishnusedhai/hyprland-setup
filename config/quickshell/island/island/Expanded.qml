@@ -129,7 +129,7 @@ Item {
                 }
             }
 
-            Glance { width: parent.width }
+            Loader { width: parent.width; source: "Glance.qml" }
 
             MediaBlock {
                 visible: Media.has
@@ -168,7 +168,14 @@ Item {
                             anchors.right: parent.right; anchors.rightMargin: 8
                             anchors.verticalCenter: parent.verticalCenter
                             spacing: 2
-                            Label { anchors.verticalCenter: parent.verticalCenter; text: { Timers.now; return Timers.text(modelData); } color: Theme.islandFg; size: 15; bold: true; font.features: { "tnum": 1 } }
+                            Label {
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: Timers.now > 0 ? Timers.text(modelData) : ""
+                                color: Theme.islandFg
+                                size: 15
+                                bold: true
+                                font.features: ({ "tnum": 1 })
+                            }
                             Item { width: 6; height: 1 }
                             IconButton { size: 32; cp: modelData.paused ? Theme.ic.play : Theme.ic.pause; fg: Theme.islandFg; hoverColor: Theme.islandRaised; onClicked: Timers.toggle(modelData.id) }
                             IconButton { size: 32; cp: Theme.ic.close; fg: Theme.islandFg; hoverColor: Theme.islandRaised; onClicked: Timers.cancel(modelData.id) }

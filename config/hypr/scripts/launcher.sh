@@ -20,7 +20,7 @@ case $mode in
     *) prefix="" ;;
 esac
 
-if [[ $mode != run && $mode != window ]] && qs -c island ipc call island launcher "$prefix" >/dev/null 2>&1; then
+if [[ $mode != run && $mode != window ]] && shell_call launcher "$prefix"; then
     exit 0
 fi
 

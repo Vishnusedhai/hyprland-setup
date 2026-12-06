@@ -215,7 +215,7 @@ Item {
                  : Timers.primary && Timers.primary.kind === "pomodoro" && Timers.primary.phase === "break" ? Theme.green : Theme.orange
             size: 13
             bold: true
-            font.features: { "tnum": 1 }
+            font.features: ({ "tnum": 1 })
         }
         // transfer: ring + percent (a spinning ring when the size is unknown)
         Row {

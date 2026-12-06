@@ -129,19 +129,21 @@ PanelWindow {
                 Behavior on opacity { Anim { token: "effectsDefault" } }
             }
 
-            LiveCard {
+            // v2 pieces load on their own: if one ever fails, the rest of the island and the bar keep working
+            Loader {
                 id: liveCard
+                source: "LiveCard.qml"
                 anchors.horizontalCenter: parent.horizontalCenter
                 y: 0
-                kind: win.live === "transfer" ? "transfer" : "timer"
                 opacity: win.mode === "live" ? 1 : 0
                 visible: opacity > 0.01
                 enabled: win.mode === "live"
                 Behavior on opacity { Anim { token: "effectsDefault" } }
             }
 
-            Call {
+            Loader {
                 id: callView
+                source: "Call.qml"
                 anchors.centerIn: parent
                 opacity: win.mode === "call" ? 1 : 0
                 visible: opacity > 0.01

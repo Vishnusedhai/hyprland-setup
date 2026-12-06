@@ -7,9 +7,9 @@ import "../services/timefmt.js" as TF
 // Hover the island while a timer or a download runs: big controls (like Peek for music).
 Item {
     id: lc
-    property string kind: "timer"     // timer | transfer
+    readonly property string kind: Timers.active ? "timer" : "transfer"     // same order as the island
     readonly property var t: Timers.primary
-    readonly property var x: Transfers.primary
+    readonly property var xfer: Transfers.primary
     implicitWidth: 380
     implicitHeight: 76
 
@@ -22,7 +22,7 @@ Item {
         Ring {
             anchors.fill: parent
             value: lc.kind === "timer" ? (lc.t && lc.t.kind !== "stopwatch" ? 1 - Timers.progress(lc.t) : 1)
-                 : (lc.x && lc.x.pct >= 0 ? lc.x.pct / 100 : -1)
+                 : (lc.xfer && lc.xfer.pct >= 0 ? lc.xfer.pct / 100 : -1)
             color: lc.kind === "timer" && lc.t && lc.t.kind === "pomodoro" && lc.t.phase === "break" ? Theme.green : Theme.primary
             track: Theme.islandRaised
         }
@@ -30,7 +30,7 @@ Item {
             anchors.centerIn: parent
             size: 20
             color: Theme.islandFg
-            cp: lc.kind === "transfer" ? (lc.x && lc.x.kind === "copy" ? Theme.ic.copy : Theme.ic.download)
+            cp: lc.kind === "transfer" ? (lc.xfer && lc.xfer.kind === "copy" ? Theme.ic.copy : Theme.ic.download)
               : lc.t && lc.t.kind === "stopwatch" ? Theme.ic.timer
               : lc.t && lc.t.kind === "pomodoro" ? (lc.t.phase === "break" ? Theme.ic.coffee : Theme.ic.hourglass)
               : Theme.ic.timerOutline
@@ -43,11 +43,11 @@ Item {
         spacing: 2
         Label {
             width: parent.width
-            text: lc.kind === "timer" ? (lc.t ? Timers.text(lc.t) : "") : (lc.x ? lc.x.name : "")
+            text: lc.kind === "timer" ? (lc.t ? Timers.text(lc.t) : "") : (lc.xfer ? lc.xfer.name : "")
             color: Theme.islandFg
             size: lc.kind === "timer" ? 20 : 14
             bold: true
-            font.features: { "tnum": 1 }
+            font.features: ({ "tnum": 1 })
         }
         Label {
             width: parent.width
@@ -56,7 +56,7 @@ Item {
             text: lc.kind === "timer"
                   ? (lc.t ? (lc.t.kind === "pomodoro" ? lc.t.label + "  ·  round " + lc.t.round : lc.t.label) + (lc.t.paused ? "  ·  paused" : "")
                           + (Timers.list.length > 1 ? "  ·  +" + (Timers.list.length - 1) + " more" : "") : "")
-                  : (lc.x ? lc.x.verb + (lc.x.pct >= 0 ? " " + lc.x.pct + "%" : "") + "  ·  " + lc.x.detail
+                  : (lc.xfer ? lc.xfer.verb + (lc.xfer.pct >= 0 ? " " + lc.xfer.pct + "%" : "") + "  ·  " + lc.xfer.detail
                           + (Transfers.items.length > 1 ? "  ·  +" + (Transfers.items.length - 1) + " more" : "") : "")
         }
     }

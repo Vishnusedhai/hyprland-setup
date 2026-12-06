@@ -35,6 +35,23 @@ notify() {
 # Talk to the island
 island() { qs -c island ipc call island "$@" >/dev/null 2>&1; }
 
+# Call the shell; if it isn't running, start it and try again (up to ~4 s).
+# If it still won't start, tell the user why (first error from ~/.cache/hyprisland/shell.log).
+shell_call() {
+    qs -c island ipc call island "$@" >/dev/null 2>&1 && return 0
+    [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]] || return 1
+    pgrep -f "qs -c island" >/dev/null || "$SCRIPTS/restart-ui.sh"
+    local i
+    for i in $(seq 1 20); do
+        sleep 0.2
+        qs -c island ipc call island "$@" >/dev/null 2>&1 && return 0
+    done
+    local why
+    why=$(grep -m1 -iE "error|cannot|failed|is not a type|not installed" "$CACHE/shell.log" 2>/dev/null | sed 's/\x1b\[[0-9;]*m//g' | cut -c1-200)
+    notify "The bar didn't start" "${why:-Unknown reason.} Run: qs -c island (in a terminal) to see the full error." dialog-error
+    return 1
+}
+
 # Update one KEY="value" line in settings.env
 set_setting() {
     local key="$1" value="$2"

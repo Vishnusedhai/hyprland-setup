@@ -11,7 +11,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd(S .. "wallpaper.sh restore")
 
     -- Bar + dynamic island + panels + notifications (all one Quickshell config), idle/lock
-    hl.exec_cmd("qs -c island")
+    hl.exec_cmd("sh -c 'mkdir -p ~/.cache/hyprisland; exec qs -c island >~/.cache/hyprisland/shell.log 2>&1'")
     hl.exec_cmd("hypridle")
 
     -- Clipboard history (text + images)
